@@ -1,4 +1,6 @@
-# Team Maan — MecCog Step 1, H1
+# Team Maan — MecCog Step 1
+
+## H1 evidence review
 
 This workbook records findings on whether human APOE4 is associated with lower endosomal pH than APOE3 in brain-cell models. The exact hypothesis is in `Submission!A2`.
 
@@ -33,3 +35,26 @@ Prasad and Rao's main Results report lower endosomal pH in patient fibroblasts a
 ## Code and prompts
 
 The procedure was to locate a primary panel, trace its numerical values to text or legend, record the exact comparison and experimental system, and apply the organizers’ directness classes. The official MecCog validator was used to check the resulting workbook. [Challenge format and directness rules](https://meccog-meccog-challenge.static.hf.space/rules.html)
+
+## H2–H5 evidence review
+
+Codex assigned one evidence extraction agent each to H2, H3, and H5. The coordinator extracted H4, reviewed the tables, and ran the organizers’ workbook validator. All four entries used the GPT-6 model family. The exact model builds are unavailable. Human review of the AI-entered rows is pending.
+
+We searched PubMed and the web using each hypothesis’s APOE4/APOE3 comparison and the assays below. We used starter citations and their references to locate primary studies, matched bibliographic identifiers in PubMed, and checked accessible publisher, PubMed Central, or institutional copies for the cited panels and legends. We recorded the genotype or isoform exposure, model, assay, and direction for each finding. Where available we recorded the reported numerical values and their source. We retained relevant null findings. The directness and strength ratings account for both the readout and its applicability to the specified human brain-cell context.
+
+### H2 — ARF6-related receptor recycling
+
+Searches combined `APOE4 APOE3` with `ARF6`, `ABCA1`, `endosomal recycling`, `receptor recycling`, `iPSC astrocyte`, and `transferrin`. We recorded surface abundance, ARF6 protein, colocalization, cholesterol efflux, and transferrin recycling as separate readouts. ARF6 protein abundance leaves GTPase activity unresolved. Human endothelial cells showed similar transferrin recycling kinetics between genotypes despite differences in sorting tubules. The selected human studies do not resolve whether ARF6 mediates receptor recycling differences in astrocytes. [Rawat et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC6880458/) · [Bell et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC12447338/pdf/#page=12) · [Xian et al.](https://elifesciences.org/articles/40048/figures#fig2) · [Narayan et al.](https://pubmed.ncbi.nlm.nih.gov/33027662/)
+
+### H3 — APOE aggregation in endolysosomes
+
+Searches paired `APOE4 APOE3` with `aggregation`, `lysosome`, `insolubility`, and `human cerebral organoids`. The day-90 human organoids show an isoform difference in detergent-insoluble ApoE. Fractionation measures insolubility and leaves its location unresolved. Cellular localization in the amyloidosis mouse study is complementary and lacks the human isoform comparison. We retained soluble-fraction and cell-free findings that delimit the positive measurements. [Zhao et al.](https://link.springer.com/article/10.1007/s00401-021-02361-9#Fig5) · [Rawat et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC6880458/) · [Kaji et al.](https://epub.ub.uni-muenchen.de/123269/1/PIIS1074761324004588.pdf)
+
+### H4 — Receptor binding and recycling
+
+Searches paired `APOE4 APOE3` with `ApoER2`, `insulin receptor`, `LRP1`, `binding affinity`, and `recycling`. We distinguished initial binding in cell-free assays, persistence of intracellular receptor-associated ApoE, and recovery of surface receptor. One ApoER2 assay showed similar initial isoform binding despite prolonged APOE4 retention in neurons. The insulin receptor study measured binding and recycling in separate assays. For LRP1 the numeric field gives the reported APOE4 kinetic dissociation constant in nM, and the description supplies both isoform values. The selected studies leave the causal link between affinity and recycling in human brain cells unresolved. [Xian et al.](https://elifesciences.org/articles/40048/figures) · [Zhao et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC5621659/) · [Cooper et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC8164048/)
+
+### H5 — Lipid metabolism and lysosomal function
+
+Searches paired `APOE4 APOE3` with `lysosomal cholesterol`, `acidification`, `proteolysis`, `DQ-BSA`, `cyclodextrin`, and `human astrocytes`. We distinguished genotype effects from cholesterol manipulation and recorded proteolysis, enzyme activity, and mixed-compartment pH as separate outcomes. A human astrocyte study reported that cholesterol manipulation restored APOE4 lysosomal proteolysis. Separate experiments reported similar APOE3 and APOE4 astrocyte lysosomal activity or greater cathepsin B activity with APOE4 under specific conditions. We identified the microglia study as a preprint. [Lee et al.](https://pubmed.ncbi.nlm.nih.gov/37777962/) · [Mesentier-Louro et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC13528747/) · [Revanna et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC13192593/) · [de Leeuw et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC8758949/)
+
