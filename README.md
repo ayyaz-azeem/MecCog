@@ -90,3 +90,26 @@ In the Guo and Ruiz rows the effect field gives the ApoE4 SPR Kd in nM and the d
 
 We retrieved Krogsaeter et al.’s official supplement from the NCBI archive and matched the human ApoE accession P02649 in Table S1D to the human comparison in Table S1E. The supplement also has a mouse ApoE entry. For human ApoE, exponentiating the reported lysosomal log2 fold change of 2.394582 gives 5.258-fold, and converting the reported −log10(P) of 1.639219 gives P = 0.02295. Table S1D lists three untreated, tagged lysosomal immunoprecipitation samples per isoform. The workbook marks the three values as supplementary. The whole-cell comparison is about 2.21-fold at P = 0.06452. Lysosomal protein abundance leaves the aggregation state and the role of whole-cell abundance unresolved. [Krogsaeter et al., Figure 3](https://doi.org/10.1080/15548627.2025.2576613) · [Supplementary Tables S1D–E](https://pmc-oa-opendata.s3.amazonaws.com/PMC12758178.1/KAUP_A_2576613_SM9712.xlsx)
 
+## H2 third version — December 17, 2026
+
+We looked for `ABCA1 Rab11 APOE3 APOE4 isogenic astrocytes` and `LRP6 APOE3 APOE4 surface human astrocytes`, and followed astrocyte-receptor references to the original studies. We retained two human astrocyte results for distinct receptors. Kerman et al.’s conference abstract reports less ABCA1 in Rab11-positive endosomes and at the membrane in isogenic APOE4/4 astrocytes. Total ABCA1 was also lower, and the abstract gives no numerical estimates. Chow et al. reported lower surface LRP6 after ectopic ApoE4 expression in human cortical progenitor-derived astrocytes. The Figure 7E caption reports six observations. These rows improve coverage of relevant human cells and use indirect readouts. The new experiments leave receptor recycling kinetics and ARF6 dependence unresolved. The workbook retains the earlier kinetic comparisons. [Kerman et al., Results](https://doi.org/10.1002/alz.080274) · [Chow et al., Figure 7E](https://doi.org/10.1002/advs.202004993)
+
+## H4 fourth version — December 17, 2026
+
+The LRP6 search also recovered an isoform-specific receptor association assay. Figure 7D shows greater ApoE4–LRP6 co-immunoprecipitation in HEK293T cells, and Figure 7E shows lower surface LRP6 with ApoE4 in human cortical progenitor-derived astrocytes. We recorded the two comparisons separately, with the reported N=6 for each. The association result leaves binding kinetics unresolved, and the astrocyte experiment measures receptor abundance. Together they add evidence about a distinct receptor in the two experimental systems. [Chow et al., Figure 7D–E](https://doi.org/10.1002/advs.202004993)
+
+## Retrieval comparison — December 17, 2026
+
+We compared four new configurations on 50 deduplicated title-and-excerpt candidates from the existing pilot, split into 21 H2 and 29 H5 documents. The table counts known relevant papers recovered at five and ten ranks. H2 contained four of five known positive papers and H5 contained five of five. Unlabeled papers were unjudged. This is a retrospective test in a fixed candidate pool. The script records the input digest, scoring configurations, and per-hypothesis rankings. [Trial code](daily_rank_trial.py) · [NCBI MedCPT](https://huggingface.co/ncbi/MedCPT-Cross-Encoder)
+
+| Configuration | H2 at 5 / 10 | H5 at 5 / 10 |
+| --- | --- | --- |
+| Search-list, BM25, and MedCPT reciprocal rank fusion | 2 / 3 | 3 / 3 |
+| Three-query MedCPT reciprocal rank fusion | 1 / 3 | 1 / 4 |
+| Aspect-diversified MedCPT reranking | 1 / 3 | 3 / 3 |
+| Normalized 50/50 BM25 and multi-query MedCPT score fusion | 1 / 3 | 2 / 3 |
+| Existing search-list reciprocal rank fusion | 3 / 4 | 1 / 3 |
+| Existing single-query MedCPT | 1 / 3 | 3 / 3 |
+
+Search-list fusion remains the most effective measured H2 setting on this pool. Single-query MedCPT remains the H5 setting for five papers, while three-query MedCPT improved H5 coverage at ten. That deeper ranking recovered a paper already in the workbook. The additions above came from targeted searches and inspection of the primary source. This comparison measures candidate prioritization and did not use a held-out test set or official competition scores.
+
