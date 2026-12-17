@@ -121,3 +121,11 @@ Mesentier-Louro et al. ranked sixth and supplied a new finding from the publishe
 
 Lin et al. ranked second and supplied independent human astrocyte evidence using Aβ42 as the substrate. Lysosomal inhibition increased intracellular Aβ42 accumulation more with APOE3 than APOE4. We separately identified the study’s cholesterol assay and lower APOE4 substrate uptake. The inhibition experiment leaves the contribution of uptake and lipid mediation unresolved. [Lin et al., Figure S3D and Results](https://pmc.ncbi.nlm.nih.gov/articles/PMC6023751/)
 
+## H5 fourth version — December 17, 2026
+
+We followed the cholesterol-intervention result in the published Mesentier-Louro study to its separate cargo-localization and washout experiments. We checked the assigned comparisons against the paper’s Results and the Figure 4 caption. We also screened independent studies of phagocytic cargo in human and mouse microglia. Their pH-sensitive uptake or retention signals could not isolate late endosomal and lysosomal activity or show that lipid changes drove the phenotype. [Human microglia study, Figure 2](https://www.nature.com/articles/s41467-026-80651-0) · [Mouse microglia study, Figure S4](https://pmc.ncbi.nlm.nih.gov/articles/PMC8934202/)
+
+In Figure S5F, less labeled α-synuclein overlapped with LysoTracker in human APOE4/4 than APOE3/3 astrocytes (P = 0.0395). Methyl-β-cyclodextrin increased overlap in APOE4/4 cells compared with vehicle (P = 0.0343). The treated APOE4/4 and vehicle APOE3/3 comparison gave P = 0.946. We retained this as a localization result because LysoTracker signal can vary with the abundance and acidity of the compartments. [Mesentier-Louro et al., Figure S5F and Results](https://doi.org/10.1016/j.stem.2026.08.001)
+
+In Figure 4C, intracellular α-synuclein fluorescence decreased after washout in APOE3/3 (P < 0.0001), while APOE4/4 showed no significant decrease (P = 0.694). The legend reports four biological replicates. These are within-genotype tests. A separate bafilomycin experiment supported lysosomal involvement (Figure S4C, P = 0.0241). The washout comparison leaves cholesterol mediation unresolved. [Mesentier-Louro et al., Figure 4C and Results](https://doi.org/10.1016/j.stem.2026.08.001)
+
