@@ -86,3 +86,7 @@ We searched for `ApoE3 ApoE4 LDLR`, `VLDLR`, `lipidated ApoE`, `surface plasmon 
 
 In the Guo and Ruiz rows the effect field gives the ApoE4 SPR Kd in nM and the descriptions supply the matched ApoE3 estimates. The Matsuura fold value gives ApoE3 relative to ApoE4. These additions characterize binding and association. The previous H4 recycling findings remain in the workbook, and the link from binding differences to recycling in human brain cells remains unresolved.
 
+## H3 third version — December 17, 2026
+
+We retrieved Krogsaeter et al.’s official supplement from the NCBI archive and matched the human ApoE accession P02649 in Table S1D to the human comparison in Table S1E. The supplement also has a mouse ApoE entry. For human ApoE, exponentiating the reported lysosomal log2 fold change of 2.394582 gives 5.258-fold, and converting the reported −log10(P) of 1.639219 gives P = 0.02295. Table S1D lists three untreated, tagged lysosomal immunoprecipitation samples per isoform. The workbook marks the three values as supplementary. The whole-cell comparison is about 2.21-fold at P = 0.06452. Lysosomal protein abundance leaves the aggregation state and the role of whole-cell abundance unresolved. [Krogsaeter et al., Figure 3](https://doi.org/10.1080/15548627.2025.2576613) · [Supplementary Tables S1D–E](https://pmc-oa-opendata.s3.amazonaws.com/PMC12758178.1/KAUP_A_2576613_SM9712.xlsx)
+
