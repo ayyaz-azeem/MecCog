@@ -151,3 +151,7 @@ We compared four ways to combine the saved top-ten lists from public search, sin
 
 Weighted RRF matched the strongest top-ten result across these inputs. Public-search RRF recovered more known papers in the first five on H2 and the newer H5 pool. Other papers were unjudged, and all three tests were retrospective. These trials did not determine the H3 inclusions. The saved trial report has SHA-256 `05950182459e788fb599c87ba3eff75cd76f27d8e6532c50bd0ad747fe065ac7`.
 
+## H1 fourth version — December 18, 2026
+
+We revisited Bell et al.’s Figure 5F because it tests endosomal acidity in two human isogenic brain endothelial cell pairs. We read the median lines against the five labeled axis ticks of the publisher’s figure. The dimensionless transferrin pHrodo Red/Alexa Fluor 647 medians were approximately 0.90 with APOE3/3 and 0.80 with APOE4/4 in the first pair, and 0.91 and 0.73 in the second. We used the relative decrease in the first pair (about 11%) in the effect-size field and recorded both pairs in the finding description. The figure caption reports a genotype main effect of P < 0.01 by two-way ANOVA and three independent differentiations. The authors interpreted the lower ratio as higher endosomal pH. The figure gives no calibration to absolute pH units. This brain endothelial cell result differs in direction from the mouse astrocyte measurement. [Bell et al., published Figure 5](https://ars.els-cdn.com/content/image/1-s2.0-S2213671125002115-gr5_lrg.jpg) · [Figure caption](https://pubmed.ncbi.nlm.nih.gov/40845853/#figures)
+
