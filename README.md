@@ -129,3 +129,25 @@ In Figure S5F, less labeled α-synuclein overlapped with LysoTracker in human AP
 
 In Figure 4C, intracellular α-synuclein fluorescence decreased after washout in APOE3/3 (P < 0.0001), while APOE4/4 showed no significant decrease (P = 0.694). The legend reports four biological replicates. These are within-genotype tests. A separate bafilomycin experiment supported lysosomal involvement (Figure S4C, P = 0.0241). The washout comparison leaves cholesterol mediation unresolved. [Mesentier-Louro et al., Figure 4C and Results](https://doi.org/10.1016/j.stem.2026.08.001)
 
+## H3 fourth version — December 18, 2026
+
+We searched the human aggregation literature and revisited Kaji et al. to compare which studies measured the structure, amount, or location of ApoE. In the primary paper, Figures 2B–C and S2G identify ApoE-immunogold-positive fibrils recovered from the cortex of people with sporadic Alzheimer’s disease in both APOE3/3 and APOE4/4 groups. Figure 2C documents Aβ immunodepletion in the APOE4/4 preparation. These representative human images establish fibrillar ApoE in both groups. The extraction does not establish the source compartment, and the panels give no quantitative genotype comparison. [Kaji et al., Figure 2](https://epub.ub.uni-muenchen.de/123269/1/PIIS1074761324004588.pdf#page=6)
+
+We also added the lipidated-particle control from the same paper. Neither recombinant ApoE3 nor ApoE4 showed detectable aggregation in the reported cell-free lipidated condition. The main text reports the result and describes equal-molar, phosphatidylcholine/cholesterol particles and the RT-QuIC assay. The supplemental panels’ sample sizes and P values remain unverified. We kept the unlipidated experiment as a separate comparison, and the human-cell endolysosomal hypothesis remains unresolved. [Kaji et al., Results and Figures S4G–H](https://epub.ub.uni-muenchen.de/123269/1/PIIS1074761324004588.pdf#page=8)
+
+## Retrieval comparison — December 18, 2026
+
+We compared four ways to combine the saved top-ten lists from public search, single-query MedCPT, and three-query MedCPT. We used the December 17 results for the 21-paper H2 pool, the 29-paper H5 pilot, and the newer 26-paper H5 pool. The fixed model revision was `71caf65d4927987813984f54c284405a13fcca49`. Weighted reciprocal rank fusion used weights 2:1:1 and rank constant 10. Borda awarded ten points for rank one down to one point for rank ten. Median rank assigned 11 to an absent paper. Pairwise Copeland scored majority wins minus losses across the three lists. All trials used the same saved rankings without tuning on the known-paper labels. [Code](rank_fusion_trial.py) · [Reciprocal Rank Fusion reference](https://cormack.uwaterloo.ca/cormacksigir09-rrf.pdf)
+
+| Configuration | H2 pilot at 5 / 10 | H5 pilot at 5 / 10 | Newer H5 at 5 / 10 |
+| --- | ---: | ---: | ---: |
+| Weighted RRF | 2 / 4 | 3 / 4 | 3 / 5 |
+| Truncated Borda | 2 / 4 | 3 / 3 | 2 / 4 |
+| Median rank | 1 / 3 | 2 / 4 | 1 / 4 |
+| Copeland pairwise | 1 / 3 | 3 / 4 | 1 / 4 |
+| Public-search RRF | 3 / 4 | 1 / 3 | 4 / 5 |
+| Single-query MedCPT | 1 / 3 | 3 / 3 | 1 / 3 |
+| Three-query MedCPT | 1 / 3 | 1 / 4 | 1 / 4 |
+
+Weighted RRF matched the strongest top-ten result across these inputs. Public-search RRF recovered more known papers in the first five on H2 and the newer H5 pool. Other papers were unjudged, and all three tests were retrospective. These trials did not determine the H3 inclusions. The saved trial report has SHA-256 `05950182459e788fb599c87ba3eff75cd76f27d8e6532c50bd0ad747fe065ac7`.
+
