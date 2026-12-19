@@ -169,3 +169,22 @@ We followed the human astrocyte endocytosis literature from Narayan et al. to th
 
 In Figure 5F, the preprint reports no detectable change in RAB11 staining after increasing PICALM or INPP5D expression relative to control APOE4/4 astrocytes. The separate Figure 5B assay found more inward transferrin uptake with either intervention (P = 0.0312 each). The uptake panel reports its own replicate range. The text and caption we checked provide no count specific to Figure 5F. These findings distinguish marker abundance from inward uptake and leave receptor return rates and ARF6 involvement unresolved. [Preprint Figure 5](https://pmc.ncbi.nlm.nih.gov/articles/PMC13228211/pdf/#page=31)
 
+## H5 fifth version — December 20, 2026
+
+We searched for ApoE isoforms, lysosomal proteolysis, cholesterol esters, lipid peroxidation, and cathepsin activity. We also traced primary sources on cholesterol retention and neuronal cargo handling. We tested four ranking methods on overlapping public-paper snapshots of 29 and 26 candidates. Each snapshot contained five known relevant papers. Other papers were unjudged. The table reports known papers recovered in the first five and ten results. These retrospective counts measure screening performance. The earlier MedCPT comparisons used NCBI revision `71caf65d4927987813984f54c284405a13fcca49`. The four new methods are deterministic and use no model weights. [Trial code](h5_rank_trial.py)
+
+| Method | 29-paper pool at 5 / 10 | 26-paper pool at 5 / 10 |
+| --- | --- | --- |
+| BM25F | 2 / 3 | 0 / 2 |
+| Evidence-facet coverage | 2 / 4 | 3 / 5 |
+| Lexical maximal marginal relevance | 2 / 4 | 3 / 4 |
+| Query-seeded lexical PageRank | 1 / 3 | 3 / 4 |
+| Prior weighted rank fusion | 3 / 4 | 3 / 5 |
+| Prior public-search rank fusion | 1 / 3 | 4 / 5 |
+
+Evidence-facet coverage was the strongest new method at ten results across these pools. It combines a public-search reciprocal rank prior (0.30), coverage of five evidence facets (0.55), and joint coverage of human brain-cell, lipid, and functional terms (0.15). Applied to a separate 12-paper shortlist of manually summarized titles and excerpts, it ranked Guo and Tcw third and fourth, the highest-ranked papers absent from H5 v4. The shortlist was assembled from assay searches and citation tracing before reranking. No relevance labels were supplied for this run. To reproduce the screening method, pass an H5 JSON record containing `query` and `documents` to `python h5_rank_trial.py --fresh-input h5-pool.json --output h5-rankings.json`. Each document contains `title`, `snippet`, `url`, and per-channel one-based `ranks`. The shortlist input SHA-256 was `2bb4b6b3d5612a7fdafabc020a16c4d9e904659bae831d08870f22abb698d01a`.
+
+Guo et al. compared two cholesteryl ester cargoes while holding ApoE4 fixed in human induced neurons. Cholesteryl arachidonate produced about 1.3 times the normalized pHrodo-tau signal of cholesteryl oleate, estimated from the Figure 6M group means (P < 0.05 from the plotted bracket). In the separate Figure 6I lipofuscin-positive subgroup, ApoE4 particles produced about 1.3 times the signal of ApoE3 carrying the same cholesteryl arachidonate (P < 0.01, three independent experiments). Signal can vary with uptake, acidification, and clearance. Figure S6H separately reports reduced cathepsin-probe activity in a human neuroglioma line treated with cholesteryl arachidonate carried by either ApoE isoform, compared with low-lipofuscin treatments. That comparison supports a lipid cargo effect in this cell line. [Guo et al., Figure 6 and Supplementary Figure S6](https://pmc.ncbi.nlm.nih.gov/articles/PMC11724755/#F6)
+
+Tcw et al. independently found about threefold greater colocalization of free cholesterol with a lysosomal dextran tracer in isogenic human APOE4 versus APOE3 astrocytes (P < 0.001). The legend lists N = 4 and three independent experiments. This measures cholesterol localization. The functional and lipid-intervention results from the prior version remain part of the evidence record. [Tcw et al., Figure 6H and Results](https://escholarship.org/content/qt3hm0v2gr/qt3hm0v2gr.pdf#page=12) · [Figure 6 legend](https://escholarship.org/content/qt3hm0v2gr/qt3hm0v2gr.pdf#page=49)
+
