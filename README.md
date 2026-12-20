@@ -8,6 +8,8 @@ This workbook records findings on whether human APOE4 is associated with lower e
 
 The team lead selected H1, started the official workbook, and entered the first paper and its initial finding description. OpenAI Codex coordinated the literature search, checked primary sources, and completed the workbook. Separate Codex agents checked the starter paper, searched for independent results, and tested the official validator.
 
+For H3, one Codex agent extracted the original findings. For the fifth version, a second agent checked the Guo paper and a third searched for independent isoform comparisons. The coordinator read the primary graph, checked the comparison against the caption and statistical key, selected the evidence, and updated the workbook. The team lead directed the work. No independent human review of the new H3 finding has been recorded.
+
 ## 2. Model and version
 
 The coordinator and the source-checking, literature-search, and validation agents used the GPT-6 model family in Codex. The exact model builds are unavailable in this session.
@@ -187,4 +189,12 @@ Evidence-facet coverage was the strongest new method at ten results across these
 Guo et al. compared two cholesteryl ester cargoes while holding ApoE4 fixed in human induced neurons. Cholesteryl arachidonate produced about 1.3 times the normalized pHrodo-tau signal of cholesteryl oleate, estimated from the Figure 6M group means (P < 0.05 from the plotted bracket). In the separate Figure 6I lipofuscin-positive subgroup, ApoE4 particles produced about 1.3 times the signal of ApoE3 carrying the same cholesteryl arachidonate (P < 0.01, three independent experiments). Signal can vary with uptake, acidification, and clearance. Figure S6H separately reports reduced cathepsin-probe activity in a human neuroglioma line treated with cholesteryl arachidonate carried by either ApoE isoform, compared with low-lipofuscin treatments. That comparison supports a lipid cargo effect in this cell line. [Guo et al., Figure 6 and Supplementary Figure S6](https://pmc.ncbi.nlm.nih.gov/articles/PMC11724755/#F6)
 
 Tcw et al. independently found about threefold greater colocalization of free cholesterol with a lysosomal dextran tracer in isogenic human APOE4 versus APOE3 astrocytes (P < 0.001). The legend lists N = 4 and three independent experiments. This measures cholesterol localization. The functional and lipid-intervention results from the prior version remain part of the evidence record. [Tcw et al., Figure 6H and Results](https://escholarship.org/content/qt3hm0v2gr/qt3hm0v2gr.pdf#page=12) · [Figure 6 legend](https://escholarship.org/content/qt3hm0v2gr/qt3hm0v2gr.pdf#page=49)
+
+## H3 fifth version — December 20, 2026
+
+We followed the Guo paper from the H5 screen to its separate aggregation experiment. We searched for ApoE4 and ApoE3 self-association at acidic pH and checked whether the study measured ApoE itself, which lipids the particles carried, and whether the comparison took place in a cell. The H5 ranking identified a paper to inspect. It was never evaluated as an H3 classifier.
+
+In [Guo et al., Figure 5Q](https://pmc.ncbi.nlm.nih.gov/articles/PMC11724755/#F5), we read the mean bar heights against the normalized pellet axis. At pH 4.5 the ApoE4 mean was about 1.05 and the ApoE3 mean about 0.75, giving an estimated ratio of 1.4. Both carried cholesteryl arachidonate in POPC particles. The right-hand bracket has two stars, defined as P < 0.01 in the paper’s statistical key. The caption specifies one-way ANOVA with Holm–Sidak comparisons and three independent experiments across two preparations. We used the stated experiment count. [Primary figure](https://cdn.ncbi.nlm.nih.gov/pmc/blobs/ba5d/11724755/1a49454a93d4/nihms-2034721-f0006.jpg)
+
+The raw percentages in Figure 5P varied by batch. Most protein remained soluble at pH 7.4. The Results describe minimal aggregation with POPC alone or cholesteryl oleate on ApoE4 at acidic pH. We used that text for context without deriving numerical comparisons from the supplementary graphs. We kept Kaji’s lipidated-particle null because the lipids and assays differ. Sedimentation is an indirect measure of aggregation, and acidic buffer leaves formation inside living human brain cells untested.
 
