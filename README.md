@@ -415,3 +415,39 @@ A separate agent recorded initial visual estimates and then checked the plotted 
 
 For the earlier [protein accession check](h3_accession_20261222.py), save [Supplementary Table S1](https://pmc-oa-opendata.s3.amazonaws.com/PMC12758178.1/KAUP_A_2576613_SM9712.xlsx) as `krogsaeter-KAUP_A_2576613_SM9712.xlsx` beside the script. Run `python h3_accession_20261222.py` with openpyxl 3.1.5 in a fresh directory. It writes the comparison audit there. The H3 sixth version section explains the reference assumptions.
 
+
+## December 24, 2026 — H1 version 7 and H2–H5 version 8
+
+### 1. Who did the work
+
+The team lead requested a broader literature search and more precise quotations. OpenAI Codex screened candidates, reviewed panels and text, coded the findings and prepared the files. Earlier work is described above.
+
+### 2. Model and version
+
+OpenAI Codex GPT-6 performed the review. The exact serving build was unavailable. We ran [ncbi/MedCPT-Cross-Encoder](https://huggingface.co/ncbi/MedCPT-Cross-Encoder/tree/71caf65d4927987813984f54c284405a13fcca49) locally on CPU at the linked revision with Python 3.14, PyTorch 2.9.0 and Transformers 4.57.1.
+
+### 3. How papers were found
+
+[Search and ranking](evidence_search.py) contains the exact Europe PMC queries and calls [the pair scorer](retrieval_pilot.py). Run `python evidence_search.py fetch` then `python evidence_search.py rank` with the model in the directory specified in the script. Ten queries through December 24 returned 916 records, 625 distinct by DOI or fallback identifier. We combined search ranks by reciprocal rank fusion with constant 60. We scored mentions and co-occurrence of experimental features including cell type, comparator and hypothesis-specific endpoints. We ran MedCPT on 64 candidates per hypothesis. A second ranking combined MedCPT, experimental features and search ranks with weights 2, 1 and 1 and reciprocal rank constant 20.
+
+Across the five top-ten lists the search and feature rankings each recovered 14 previously included hypothesis–paper pairs. MedCPT and the combined ranking each recovered 18. This retrospective overlap cannot establish which method finds more relevant papers. We read across rankings and retained studies according to the actual experiments.
+
+### 4. How full text was obtained
+
+We used NIH PMC text, article HTML, figures, supplements and the preprint PDF. Use [pmc_text.py](pmc_text.py) with PubMed IDs after fetching the search results. [quote_audit.py](quote_audit.py) finds passages and checks case and punctuation after whitespace normalization. We checked 151 new or revised excerpts, including the Results heading for [Cooper et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC8164048/). The location field distinguishes the heading from the kinetic values in Table 1. A passage can describe several panels. We left the quote unavailable where a figure or table lacked suitable prose.
+
+### 5. What a human checked
+
+The team lead directed the work. We have no record of an independent human check of these new extractions. A text match verifies wording only. Panel attribution, biological interpretation and estimated values remain subject to review.
+
+### 6. Other decisions and limitations
+
+- H1 and H5 use [Larramona-Arcas et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC7285605/) for acidic organelles and lysosomal lipid measurements in mouse astrocytes. The pH result goes in the opposite direction to early endosome acidification. The compartments differ.
+- H2 uses [Saroja et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC9407658/) as a control for neuronal LRP1 surface delivery. The experiment lacks an APOE3 arm and cannot establish ARF6 dependence.
+- H3 distinguishes [intracellular localization](https://pmc.ncbi.nlm.nih.gov/articles/PMC8917355/) from [particle size](https://pmc.ncbi.nlm.nih.gov/articles/PMC6617784/) and [light scattering](https://pmc.ncbi.nlm.nih.gov/articles/PMC10245438/). With Pillow 11.3.0, [trace_check.py](trace_check.py) reads the original supplement linked in the script. A single column and nine-column medians at thresholds 150, 175 and 200 gave an estimated wild-type E4/E3 ratio of 1.79 near 14 hours. Stability to these settings does not quantify experimental uncertainty.
+- H4 keeps [LRP1 cluster IV binding](https://pmc.ncbi.nlm.nih.gov/articles/PMC3663536/) and [LDLR fragment displacement](https://pmc.ncbi.nlm.nih.gov/articles/PMC2174959/) separate from full receptor assays, including results in the opposite direction.
+- H5 also includes [Ralhan et al.](https://www.biorxiv.org/content/10.64898/2026.09.01.748585v1), [Lu et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC11520887/) and [Cuní-López et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC13582944/). The preprint tests the reverse causal direction. The intervention has other effects and the droplet turnover comparison uses APOE2. Each limitation is attached to the corresponding finding.
+
+### Building and checking workbooks
+
+[rebuild.mjs](rebuild.mjs) uses the Codex spreadsheet runtime with `@oai/artifact-tool` 2.8.268. [verify_release.py](verify_release.py) independently compares saved cells and checks changed excerpts using openpyxl 3.1.5. Both take a local JSON manifest, a 40-character method commit and an output directory. The manifest maps hypothesis numbers to source and target filenames, model text, quotes keyed by prior finding ID as source-key and excerpt pairs, optional locations, new papers and the ordered paper IDs. Each new paper supplies id, doi, source, pmid, key and findings in columns F through S. Paper IDs are renumbered after insertion. Workbooks, local article copies and the working manifest remain private. We run the challenge validator in strict mode before transfer.
