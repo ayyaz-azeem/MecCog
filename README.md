@@ -451,3 +451,39 @@ The team lead directed the work. We have no record of an independent human check
 ### Building and checking workbooks
 
 [rebuild.mjs](rebuild.mjs) uses the Codex spreadsheet runtime with `@oai/artifact-tool` 2.8.268. [verify_release.py](verify_release.py) independently compares saved cells and checks changed excerpts using openpyxl 3.1.5. Both take a local JSON manifest, a 40-character method commit and an output directory. The manifest maps hypothesis numbers to source and target filenames, model text, quotes keyed by prior finding ID as source-key and excerpt pairs, optional locations, new papers and the ordered paper IDs. Each new paper supplies id, doi, source, pmid, key and findings in columns F through S. Paper IDs are renumbered after insertion. Workbooks, local article copies and the working manifest remain private. We run the challenge validator in strict mode before transfer.
+
+## December 26, 2026 · H1 version 8 and H2–H5 version 9
+
+### 1. Who did the work
+
+The team lead requested closer human-cell comparisons and source checks. OpenAI Codex reviewed the studies, generated candidates, checked the source data, prepared the workbooks and ran validation. The earlier entries above describe the retained findings.
+
+### 2. Model and version
+
+OpenAI Codex GPT-6 reviewed the evidence. The serving build is unavailable. We used [MedCPT-Cross-Encoder](https://huggingface.co/ncbi/MedCPT-Cross-Encoder/tree/71caf65d4927987813984f54c284405a13fcca49) with the local snapshot and Python environment from December 24. The scripts also use openpyxl 3.1.5 for reading source data and Pillow 11.3.0 for plot measurements.
+
+### 3. How papers were found
+
+Run `python human_screen.py fetch` and `python human_screen.py rank` with [human_screen.py](human_screen.py), [evidence_search.py](evidence_search.py) and [retrieval_pilot.py](retrieval_pilot.py). Five searches through December 26 returned 500 records and 239 distinct DOI or fallback identifiers. Preprints and journal versions can have separate identifiers. The search includes experiments in astrocytes, microglia, brain endothelium, neurons and organoids. We checked for direct comparator and assay matches in the primary text.
+
+We selected 48 candidates per hypothesis using experimental features, human-cell terms and search rank. Two MedCPT queries per hypothesis used the original question and a human isogenic comparison. Combining the two neural rankings with features and reciprocal search rank used weights 2, 2, 1 and 1 and constant 20. Across five top-ten lists the original query recovered 15 earlier hypothesis–paper pairs, the second query 9, features 14 and fusion 17. Within H2 the original query found one more than fusion. This check uses earlier workbook DOIs in optional local `.mec-work/human24/entries.json`. It measures overlap with an incomplete set.
+
+### 4. How full text was obtained
+
+We used NIH PMC text, author data, university copies, and publication metadata including the [Kerman conference abstract](https://doi.org/10.1002/alz.080274). The [Asaro PDF](https://pure.au.dk/ws/files/220345606/alz.12121.pdf) and [Lee PDF](https://biomed.au.dk/fileadmin/dandrite/Others/202408-YoungNeuroscienceNetwork_JCAugust.pdf) were read with line breaks removed, split words joined where verified and typographic fi and fl ligatures expanded. Locations specify when the excerpt summarizes a group of experiments and estimates come from the figure.
+
+[panel_lookup.py](panel_lookup.py) compares BM25 with a figure and table number bonus on 82-word windows at a 41-word stride. Give it the prior rows, a DOI-to-local-text map and a result filename. The prior rows are arrays in official column order keyed by hypothesis number. The query uses columns F, H and J. The bonus uses K. Column G is reserved for evaluation. Across 24 mapped sources, 114 earlier quotations could be found literally in the available text. The five highest-ranked windows contained the quotation in 41 cases with BM25 and 83 with the bonus. These are retrospective results on overlapping passages with known locations. We reviewed each candidate in context and left quotations missing where we could not substantiate a passage.
+
+### 5. What a human checked
+
+The team lead set the objective. No independent human verification of the new findings is claimed. Automated checks cover wording, numerical extraction, saved rows and workbook structure. Biological interpretation remains a separate judgment.
+
+### 6. Other decisions and limitations
+
+- [Somogyi et al., Figure 3C](https://pmc.ncbi.nlm.nih.gov/articles/PMC10112969/) measured endolysosomal pH in isogenic human cortical neurons. The authors report a null result. The plotted fluorescence ratio does not give absolute pH or isolate early endosomes.
+- [Kulkarni et al., Figure 4](https://pmc.ncbi.nlm.nih.gov/articles/PMC13855368/) measures receptor competition in human microglia. Figures 6 and 7 separate monomer uptake from fibril adhesion. The experiment leaves ApoE binding constants and recycling rates unresolved.
+- [Lee et al., Figure 4](https://doi.org/10.1016/j.celrep.2023.113183) pairs cholesterol localization with dye measurements under two interventions in human astrocytes. LysoTracker depends on compartment acidity and abundance. Stars lacking treatment brackets were left unassigned.
+
+Run `python human_panels.py DIRECTORY` using the two NIH files linked in [the script](human_panels.py). For Figure 3C, the mean-line estimates were 1.02 and 1.05 at three grayscale thresholds. The width of a pixel limits precision. For Figures 4b and 4d the plotted estimates of 0.57 and 0.65 for E4 relative to E3 were checked against arithmetic field means from the source workbook, yielding 0.570 and 0.658. Each condition used three cultures. The authors’ significance markers are retained without recalculating tests from pooled fields.
+
+The [builder](rebuild.mjs) and [verifier](verify_release.py) use the December 24 manifest format. An optional append mapping uses existing paper IDs with DOI, source key and additional findings. It checks the DOI before adding panels. Raw articles, working manifests and participant workbooks remain local.

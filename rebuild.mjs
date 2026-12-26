@@ -34,6 +34,15 @@ for (const [h, plan] of Object.entries(revisions)) {
     byId.get(id)[6] = quote;
   }
   for (const [id,loc] of Object.entries(plan.locations||{})) byId.get(id)[10] = loc;
+  // Additional panels from an existing article follow its original findings.
+  for (const [id, extra] of Object.entries(plan.append||{})) {
+    const block = groups.get(id);
+    if (!block || block[0][1].toLowerCase()!==extra.doi.toLowerCase()) throw Error('Paper mismatch '+id);
+    for (const f of extra.findings) {
+      if (f.length!==14 || f.some(x=>x==null || x==='')) throw Error('Incomplete panel '+id);
+      block.push([null,null,null,null,id+'.F'+block.length,...f]);
+    }
+  }
   for (const p of plan.papers) {
     if (groups.has(p.id) || !p.findings.length) throw Error(p.id);
     const rows = [[null,p.doi,p.source,p.pmid,p.id,...Array(14).fill(null)]];
@@ -45,7 +54,7 @@ for (const [h, plan] of Object.entries(revisions)) {
   }
   if (groups.size!==plan.order.length || new Set(plan.order).size!==groups.size) throw Error('Check paper order');
   const data = [], doi = new Set();
-  let sample = 3;
+  let sample = 4;
   for (const [i,key] of plan.order.entries()) {
     const block = groups.get(key);
     const paper = block[0][1].toLowerCase();

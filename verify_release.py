@@ -59,6 +59,15 @@ def verify(manifest, pin, out):
             if k in spec.get('locations', {}):
                 r[10] = spec['locations'][k]
             groups.setdefault(k.split('.')[0], []).append(r)
+        for group, extra in spec.get('append', {}).items():
+            block = groups[group]
+            require(block[0][1].lower()==extra['doi'].lower(), 'Paper mismatch '+group)
+            for f in extra['findings']:
+                require(len(f)==14 and all(x not in (None,'') for x in f), group)
+                item = f'{group}.F{len(block)}'
+                block.append([None]*4+[item]+f)
+                if f[1] != 'N/A':
+                    references[item] = extra['key']
         for p in spec['papers']:
             k = p['id']
             require(k not in groups, k)
