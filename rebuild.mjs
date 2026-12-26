@@ -34,6 +34,17 @@ for (const [h, plan] of Object.entries(revisions)) {
     byId.get(id)[6] = quote;
   }
   for (const [id,loc] of Object.entries(plan.locations||{})) byId.get(id)[10] = loc;
+  // Apply only documented corrections to previously reviewed finding fields.
+  for (const [id,fields] of Object.entries(plan.corrections||{})) {
+    const row=byId.get(id);
+    if (!row || !id.includes('.')) throw Error('Unknown finding '+id);
+    for (const [col,[before,after]] of Object.entries(fields)) {
+      const i=col.charCodeAt(0)-65;
+      if (!/^[FHJL-S]$/.test(col) || row[i]!==before || after==null || after==='')
+        throw Error('Check original value '+id+' '+col);
+      row[i]=after;
+    }
+  }
   // Additional panels from an existing article follow its original findings.
   for (const [id, extra] of Object.entries(plan.append||{})) {
     const block = groups.get(id);

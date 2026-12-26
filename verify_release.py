@@ -58,7 +58,13 @@ def verify(manifest, pin, out):
                 references[k], r[6] = spec['quotes'][k]
             if k in spec.get('locations', {}):
                 r[10] = spec['locations'][k]
+            for col, (before, after) in spec.get('corrections', {}).get(k, {}).items():
+                require('.' in k and len(col)==1 and col in 'FHJLMNOPQRS', 'Invalid change')
+                i = ord(col)-65
+                require(r[i]==before and after not in (None,''), 'Original value '+k+' '+col)
+                r[i] = after
             groups.setdefault(k.split('.')[0], []).append(r)
+        require(set(spec.get('corrections', {})) <= {r[4] for r in old[2:]}, 'Unknown correction')
         for group, extra in spec.get('append', {}).items():
             block = groups[group]
             require(block[0][1].lower()==extra['doi'].lower(), 'Paper mismatch '+group)

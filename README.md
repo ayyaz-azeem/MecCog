@@ -487,3 +487,41 @@ The team lead set the objective. No independent human verification of the new fi
 Run `python human_panels.py DIRECTORY` using the two NIH files linked in [the script](human_panels.py). For Figure 3C, the mean-line estimates were 1.02 and 1.05 at three grayscale thresholds. The width of a pixel limits precision. For Figures 4b and 4d the plotted estimates of 0.57 and 0.65 for E4 relative to E3 were checked against arithmetic field means from the source workbook, yielding 0.570 and 0.658. Each condition used three cultures. The authors’ significance markers are retained without recalculating tests from pooled fields.
 
 The [builder](rebuild.mjs) and [verifier](verify_release.py) use the December 24 manifest format. An optional append mapping uses existing paper IDs with DOI, source key and additional findings. It checks the DOI before adding panels. Raw articles, working manifests and participant workbooks remain local.
+
+## December 27, 2026 · H1 version 9 and H2–H5 version 10
+
+### 1. Who did the work
+
+OpenAI Codex searched papers, read figures and supplements, selected the excerpts, checked the exposure and comparison groups, and built the workbooks. The team leader authorized the work and delivery.
+
+### 2. Model and version
+
+OpenAI Codex GPT-6 handled the source review and implementation. A more specific build identifier was unavailable. The local reranker was ncbi/MedCPT-Cross-Encoder, revision 71caf65d4927987813984f54c284405a13fcca49.
+
+### 3. How papers were found
+
+[contrast_search.py](contrast_search.py) searches full text for a cell type, APOE4, an endpoint and a nearby mechanistic term. It prioritizes explicit APOE3 contrasts, human or isogenic models, results language and panel references. We used 108-word windows starting every 48 words. We limited each article to three windows per hypothesis, excluded nearby starts and passed up to 36 windows per hypothesis to MedCPT. The alternative ranking combines lexical and neural ranks by reciprocal rank fusion with a constant of 15.
+
+The local collection produced 80 source records, including some preprint and published versions of the same work. There were 2,139 eligible window–hypothesis pairs and 180 neural comparisons. Across five lists of the first ten distinct identifiers, 30 paper–hypothesis pairs matched the prior entries under neural ranking, 26 under lexical ranking and 27 under fusion. We reviewed results in both neural and combined order. This retrospective check depends on the existing collection and is not a test of scientific correctness. We screened for duplicate publications and excluded hits that measured aggregation of another protein in place of APOE.
+
+Run `python contrast_search.py` after populating the public article caches described above. The optional review27/articles.json added copies of PMC13003211, PMC13722068 and PMC5592654. Run `python contrast_search.py overlap` followed by the paths to five previous workbooks in order, H1 through H5, to calculate overlap locally. The retrieval step has no access to prior labels. The astrocyte follow-up also used the paper previously listed for H2 and matched its late endosome, lysosome and membrane lipid panels.
+
+### 4. How full text was obtained
+
+We used NIH article text, publisher supplements, public archive copies and a short transcript of the indexed [Andrieieva et al. Figure 3E legend](https://www.medrxiv.org/content/10.64898/2026.05.09.26352797v1.full). The direct preprint download was unavailable. The omnibus statistic covers all three isoforms. We also checked the [Kaji et al. Results on PDF page 8](https://pub.dzne.de/record/275846/files/DZNE-2025-00081.pdf#page=8) in column reading order.
+
+[table_spans.py](table_spans.py) reads the [McHugh supplement](https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-026-80275-4/MediaObjects/41467_2026_80275_MOESM4_ESM.xlsx) as h2v6-new-2026-S2.xlsx and the [Krogsaeter supplement](https://pmc-oa-opendata.s3.amazonaws.com/PMC12758178.1/KAUP_A_2576613_SM9712.xlsx) as krogsaeter-KAUP_A_2576613_SM9712.xlsx under .mec-work. Save the [Wheeler poster](https://www.bioatla.com/wp-content/uploads/2023/02/AAIC-ApoE-Poster-Final-070821.pdf) and Kaji PDF under review27 as wheeler.pdf and dzne.pdf. Run `python table_spans.py`. It checks file identity, preserves the original numeric tokens and uses tabs between spreadsheet cells. The bibliographic headers identify the documents and are excluded from quotes. Spaces replace tabs and line breaks during comparison. The recorded cells and columns make the raw precision and footnote markers traceable.
+
+### 5. What a human checked
+
+No participant review was recorded for this revision (0%). Codex compared each changed excerpt to the retrieved source or the manually transcribed preprint legend. The source check against that transcript does not independently verify the original PDF. The full workbook also retains earlier rows that were outside this review.
+
+### 6. Other decisions and limitations
+
+Of the 21 previously unquoted rows, ten now cite panel legends that specify the measurement or groups, eight cite table or supplementary cell text, and three cite a reported result or test. Where a caption only identifies a comparison, the location field explains which values came from the plot. A caption does not independently establish an effect. Shared comparisons may cite the same passage.
+
+- [TCW et al., Figure 6E](https://pmc.ncbi.nlm.nih.gov/articles/PMC9340815/) report increased LDL surface binding in human astrocytes. Receptor abundance and ligand binding could explain the signal. The experiment did not measure ARF6 activity or a receptor recycling rate. We could not verify the exact significance bracket and kept the numerical P value unavailable.
+- [Gevorgyan et al., Figures 2 and 3](https://pmc.ncbi.nlm.nih.gov/articles/PMC13228211/) report lower RAB7 and LAMP1 staining and a lower membrane unsaturation ratio in isogenic APOE4 astrocytes. Raman measurements were from one pair, while immunostaining covered two pairs. These are separate comparisons. Marker abundance cannot establish degradative flux or lipid mediation.
+- [Hellén et al., Figures 1 and 4 and supplementary Figures 3 and 4](https://pmc.ncbi.nlm.nih.gov/articles/PMC12131611/) separate basal substrate cleavage from uptake and lysosomal leakage under amyloid challenge. The study includes lines from different donor backgrounds and health histories. Counted points represent line means. The reported absence of a genotype effect on overall cholesterol and lipid droplets limits the causal interpretation. Neither assay establishes lysosomal lipid content.
+
+Run `python figure_ratios.py` to check the eight plotted comparisons using recorded coordinates. Varying the line positions by one or two pixels checks sensitivity to image resolution. Significance and sample counts were read separately. The [builder](rebuild.mjs) and [verifier](verify_release.py) accept a corrections map keyed by finding ID, then column letter, with the prior and replacement values in that order. Both check the original value before applying a correction. We used this to record the previously qualitative microglial substrate measurement and the visible line counts.
