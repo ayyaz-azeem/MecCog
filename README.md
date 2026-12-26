@@ -525,3 +525,39 @@ Of the 21 previously unquoted rows, ten now cite panel legends that specify the 
 - [Hellén et al., Figures 1 and 4 and supplementary Figures 3 and 4](https://pmc.ncbi.nlm.nih.gov/articles/PMC12131611/) separate basal substrate cleavage from uptake and lysosomal leakage under amyloid challenge. The study includes lines from different donor backgrounds and health histories. Counted points represent line means. The reported absence of a genotype effect on overall cholesterol and lipid droplets limits the causal interpretation. Neither assay establishes lysosomal lipid content.
 
 Run `python figure_ratios.py` to check the eight plotted comparisons using recorded coordinates. Varying the line positions by one or two pixels checks sensitivity to image resolution. Significance and sample counts were read separately. The [builder](rebuild.mjs) and [verifier](verify_release.py) accept a corrections map keyed by finding ID, then column letter, with the prior and replacement values in that order. Both check the original value before applying a correction. We used this to record the previously qualitative microglial substrate measurement and the visible line counts.
+
+## December 27, 2026 · H1 version 10 and H2–H5 version 11
+
+### 1. Who did the work
+
+OpenAI Codex searched the literature, checked the original figures and tables, calculated descriptive measurements, classified evidence and prepared the submissions. The team leader authorized the release.
+
+### 2. Model and version
+
+OpenAI Codex GPT-6 reviewed the studies and wrote the code. The exact build was unavailable. Ranking used the local ncbi/MedCPT-Cross-Encoder at revision 71caf65d4927987813984f54c284405a13fcca49 with four CPU threads.
+
+### 3. How papers were found
+
+Run `python direct_evidence.py fetch` and then `python direct_evidence.py rank` in the environment described for [evidence_search.py](evidence_search.py). Five Europe PMC searches returned 80, 34, 31, 100 and 100 records, respectively, before deduplication. The last two queries reached the request limit. The input also included 80 locally available full texts from [contrast_search.py](contrast_search.py).
+
+[direct_evidence.py](direct_evidence.py) looks near assay terms for a mechanistic link, a brain cell term and APOE4. It gives extra weight to an APOE3 comparison, a human system and an intervention or matched design. One passage per source enters a shortlist. Separate queries ask about the biological claim and the measurement method. The lower of the two neural rankings has twice as much weight as the higher one in the reciprocal-rank sum. The code scored 19, 5, 29, 27 and 25 passages. Some are preprints of the same experiment. These counts describe retrieval. They do not measure accuracy or count independent findings.
+
+### 4. How full text was obtained
+
+The primary sources include the [endothelial cell study](https://pmc.ncbi.nlm.nih.gov/articles/PMC12447338/), [astrocyte study](https://pmc.ncbi.nlm.nih.gov/articles/PMC13528747/), [publisher supplement](https://ars.els-cdn.com/content/image/1-s2.0-S1934590926003024-mmc1.pdf), [Kaji et al.](https://doi.org/10.1016/j.immuni.2024.09.014), [lysosomal proteomics](https://pmc.ncbi.nlm.nih.gov/articles/PMC12758178/) and [microglia source data](https://www.nature.com/articles/s41556-026-02118-0). Direct downloads failed for [Ruiz et al.](https://www.jlr.org/article/S0022-2275%2820%2932971-0/fulltext) and the [emulsion study](https://doi.org/10.1002/1873-3468.14803). For these papers we used indexed passages covering the relevant assay, table or result.
+
+### 5. What a human checked
+
+The team leader directed the review. No independent human verification of these individual measurements is claimed. The review distinguished the tested exposure, endpoint and model from the interpretation, checked figure brackets against the text, and retained negative and inconclusive results.
+
+### 6. Other decisions and limitations
+
+- H1 gives the endosome-specific comparison priority. The lower transferrin ratio in the two human endothelial cell pairs indicates higher endosomal pH. The overall genotype test and pair descriptions cover one experiment. The fluorescence scale cannot give a change in pH units. The neuronal dextran assay covers mixed compartments.
+- H2 integrates observed pulse-chase markers by trapezoids in minutes. Crowded symbols limit precision. The study reports similar recycling rates. Cargo retention alone cannot isolate ARF6-dependent receptor recycling.
+- H3 compares the published lysosomal and whole-cell APOE coefficients with ratios reconstructed from the untreated samples. The 2.38 ratio of fold changes is descriptive. No interaction test was reported. Neither abundance nor a cell-free dye trace establishes aggregation inside human brain endosomes.
+- H4 keeps immobilized and soluble ligand experiments separate. For tau, the unit of the descriptive analysis is an imaging field. We checked medians and removed the lowest and highest tenth of fields in each group, rounding the count down. Three cultures contributed to each condition. Only the paper's P values are recorded.
+- H5 treats cyclodextrin extraction as a direct lipid intervention and substrate cleavage as a direct measure of degradative function. The second donor shares one vehicle group across two treatments. Only the methyl compound has a reported within-genotype P value in that panel. Lipid measurements were separate. Alternative drug effects and donor differences limit attribution to cholesterol alone. Overlap with an acidic compartment is an indirect output. The dextran control uses the plotted area because the caption and displayed time range differ.
+
+Run `python panel_checks.py` for the underlying measurements. Input names under `.mec-work` are listed in the script. Store the Kaji PDF as `review27/dzne.pdf` and the astrocyte supplement as `review27/mes-supp1.pdf`. Coordinate sensitivity ranges describe pixel choices only. They are not confidence intervals. When two curves overlap, an unavailable trace value remains missing.
+
+Run `python evidence_screen.py WORKBOOK ...` to check exact source strings after text normalization and flag inconsistent estimate codes. The local source set includes indexed excerpts with their DOIs and article text extracted from PDFs. A text match can also come from a caption or a reference in another article. Treat matches as leads for checking the actual experiment. The public repository excludes workbooks, private manifests and article copies.
