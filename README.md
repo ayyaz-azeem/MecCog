@@ -607,3 +607,38 @@ The weaker-side detector still missed a bar by nearly half the axis. The wall de
 Figure 3H has a nonzero origin. Its plotted means imply an increase around 33%, while the Results report about 50%. We retained the published estimate and flagged the discrepancy. In Fig. 4C the two groups and the continued caption identify the three-star threshold. Unbracketed symbols over one of three or more groups do not establish a treatment-specific P value.
 
 The Methods include a donor with sporadic Alzheimer’s disease. The main figures lack unique line identifiers. Supplementary Fig. S6F–I explicitly identifies a healthy donor and an edit from APOE3 to APOE4. We treated the genotype comparison and the treatment comparison as sharing the untreated APOE4 group. The sample count comes from the imaging series in S6F. S6I was read from its own axis because G and H appear reversed between labels and caption. The tandem reporter measures autophagic flux indirectly. Class 1 remains reserved here for a direct intervention with a direct functional endpoint.
+
+## December 27, 2026 · H3 version 12
+
+### 1. Who did the work
+
+Team Maan set the research goal. OpenAI Codex identified the paper, checked its design, ran the source data analysis and prepared the four comparisons.
+
+### 2. Model and version
+
+OpenAI Codex (GPT-6) reviewed the evidence. The public verification script `organoid_check.py` uses Python 3.14, openpyxl 3.1.5 and SciPy 1.17.1. No model training was involved.
+
+### 3. How papers were found
+
+Targeted searches for insoluble ApoE, cerebral organoids and APOE genotype were cross-checked against [the references](https://www.ebi.ac.uk/europepmc/webservices/rest/MED/34453582/references?format=json&pageSize=1000) and [citing records](https://www.ebi.ac.uk/europepmc/webservices/rest/MED/34453582/citations?format=json&pageSize=1000) of the 2021 organoid study. Europe PMC returned 72 references and 50 citations at review. The Europe PMC record with citedOrder 4 linked to PMID 33139712. We required an ApoE measurement in a defined fraction and checked the separate soluble fraction to interpret differences in available protein. The search is incomplete.
+
+### 4. How full text was obtained
+
+Review [Zhao et al., 2020](https://doi.org/10.1038/s41467-020-19264-0), in particular Figures 5 and 7, the [PMC text](https://pmc-oa-opendata.s3.amazonaws.com/PMC7608683.1/PMC7608683.1.txt) and [Supplementary Table 1](https://pmc-oa-opendata.s3.amazonaws.com/PMC7608683.1/41467_2020_19264_MOESM1_ESM.pdf). Download the [source workbook](https://pmc-oa-opendata.s3.amazonaws.com/PMC7608683.1/41467_2020_19264_MOESM6_ESM.xlsx) without editing it. The script verifies its SHA-256 digest.
+
+```sh
+python -m pip install openpyxl==3.1.5 scipy==1.17.1
+python organoid_check.py 41467_2020_19264_MOESM6_ESM.xlsx results.json
+```
+
+The report lists APOE4 first. The script checks the 20 line identifiers and measurements from each fraction against the corresponding correlation sheet, separates the clinical groups and deletes one observation at a time to assess stability. The duplicated views agreed in 40/40 comparisons. These are repeated views of the same observations.
+
+### 5. What a human checked
+
+No independent human review was recorded. Codex reviewed the article, figure legends and data tables. This retrospective trial compares the results with published, rounded P values from the same study. No P values were used to choose observations or tune the calculations.
+
+### 6. Other decisions and limitations
+
+For each of nine reported two-sided Mann–Whitney comparisons in Fig. 7, we enumerated all 924 allocations of six of the twelve samples to one group. This matched all nine printed values to four decimals, tying SciPy's automatic method (9/9). The continuity-corrected normal approximation matched 0/9. Mean absolute errors versus the rounded caption were 0.0000362 for both exact methods and 0.00413 for the approximation. This verifies the calculations only. A calculated value for panel 7g was kept out of the reported P field because the paper gives no number for it.
+
+The adjusted genotype P values in Fig. 5 cover both clinical groups. The control ratios are descriptive. Among cognitively unimpaired donors the insoluble APOE4 minus APOE3 difference was −0.32 pg/mg, ranging from −14.20 to +17.02 when one line was omitted. A simple pooled comparison across diagnoses would have given +20.55 pg/mg. The edited line in Fig. 7 came from one donor with Alzheimer’s disease. Each sample pooled four to five organoids. The higher insoluble signal in the parental line survived deletion of any one pool. Whole-organoid insolubility is indirect evidence for the specific hypothesis about endolysosomal aggregation. Both papers came from the same research group. The two organoid series are treated as potentially overlapping.
