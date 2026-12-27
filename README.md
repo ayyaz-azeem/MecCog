@@ -561,3 +561,49 @@ The team leader directed the review. No independent human verification of these 
 Run `python panel_checks.py` for the underlying measurements. Input names under `.mec-work` are listed in the script. Store the Kaji PDF as `review27/dzne.pdf` and the astrocyte supplement as `review27/mes-supp1.pdf`. Coordinate sensitivity ranges describe pixel choices only. They are not confidence intervals. When two curves overlap, an unavailable trace value remains missing.
 
 Run `python evidence_screen.py WORKBOOK ...` to check exact source strings after text normalization and flag inconsistent estimate codes. The local source set includes indexed excerpts with their DOIs and article text extracted from PDFs. A text match can also come from a caption or a reference in another article. Treat matches as leads for checking the actual experiment. The public repository excludes workbooks, private manifests and article copies.
+
+## December 27, 2026 · H5 version 12
+
+### 1. Who did the work
+
+Team Maan set the question and submission goal. OpenAI Codex searched for studies, read the papers and legends, wrote and ran the figure checks, and curated the findings.
+
+### 2. Model and version
+
+OpenAI Codex (GPT-6) performed the review. `lee_assays.py` uses deterministic PDF geometry and raster analysis. The recorded run used Python 3.14.0 and PyMuPDF 1.28.0. No model was trained on the figures.
+
+### 3. How papers were found
+
+Searches combined human iPSC astrocytes and neurons with APOE4, cholesterol, depletion, rescue, proteolysis, lysosomal function and autophagic flux. We also looked for receptor recycling and aggregation studies. For [Lee et al.](https://doi.org/10.1016/j.celrep.2023.113183), the Europe PMC [citations](https://www.ebi.ac.uk/europepmc/webservices/rest/MED/37777962/citations?format=json&pageSize=1000) and [references](https://www.ebi.ac.uk/europepmc/webservices/rest/MED/37777962/references?format=json&pageSize=1000) returned 92 and 44 records respectively. Counts can change. We screened for experiments connecting a lipid intervention and degradation in human brain cells. The most useful additional comparison came from the supplement of an included study. The search was incomplete and identified no additional qualifying direct proteolysis experiment.
+
+### 4. How full text was obtained
+
+Download the [article PDF hosted by Aarhus University](https://biomed.au.dk/fileadmin/dandrite/Others/202408-YoungNeuroscienceNetwork_JCAugust.pdf) as `ARTICLE.pdf` and the [publisher supplement](https://ars.els-cdn.com/content/image/1-s2.0-S2211124723011956-mmc1.pdf) as `SUPPLEMENT.pdf`. Keep both title pages. The expected SHA-256 digests, in order, are `e61e085649d28341cdd22362e1b35ee6af9f9df0f984481a7a64b78c81641f40` and `f8c0826285e6dac39c1e63260d5390f473df0acf9c1b0f19a009b38bae8d5742`. Use these versions because page coordinates and drawing indices can change between exports.
+
+```sh
+python -m pip install PyMuPDF==1.28.0
+python lee_assays.py ARTICLE.pdf SUPPLEMENT.pdf RESULTS
+```
+
+The program writes `RESULTS/trials.json` with file digests, settings, per-bar readings and aggregate errors. Extracted supplemental text remains local. For S6I take the median of the third reading at 270, 340 and 410 dpi for each bar, then divide the second by the first and the third by the second before rounding.
+
+### 5. What a human checked
+
+No independent human review was recorded for this revision. Codex compared the plotted groups, axes, legends, Methods and Results. The verification trials are retrospective. The raster and vector views come from the same PDF, and the regions were selected manually. No independent biological measurements or held-out benchmark were available.
+
+### 6. Other decisions and limitations
+
+For 35 bar tops across 15 panels, the reference was the position of each PDF fill edge. Error is the mean absolute distance as a percentage of the plotted axis span. The baseline adapts the earlier Xian hollow-bar reader to sample both sides of the error bar at 288 dpi. A missing reading costs a full axis span.
+
+| Reading method | Mean error (% of axis) | Within 1% |
+| --- | ---: | ---: |
+| First median ink above 0.25 | 4.303 | 18/35 |
+| 1. Maximize the weaker side’s ink | 1.569 | 33/35 |
+| 2. Add evidence for two walls below the top | 0.025 | 35/35 |
+| 3. Median of the wall detector at 144, 216 and 288 dpi | 0.023 | 35/35 |
+
+The weaker-side detector still missed a bar by nearly half the axis. The wall detector reduced confusion with error caps. Trial 4 compared marker counts with caption counts in 14 arms. Color-connected components matched 1/14 (mean absolute count error 5.86). Circular PDF paths matched 12/14 (error 0.43). The two mismatches in 3O are a reason to retain the authors’ sample counts. These tests assess extraction only.
+
+Figure 3H has a nonzero origin. Its plotted means imply an increase around 33%, while the Results report about 50%. We retained the published estimate and flagged the discrepancy. In Fig. 4C the two groups and the continued caption identify the three-star threshold. Unbracketed symbols over one of three or more groups do not establish a treatment-specific P value.
+
+The Methods include a donor with sporadic Alzheimer’s disease. The main figures lack unique line identifiers. Supplementary Fig. S6F–I explicitly identifies a healthy donor and an edit from APOE3 to APOE4. We treated the genotype comparison and the treatment comparison as sharing the untreated APOE4 group. The sample count comes from the imaging series in S6F. S6I was read from its own axis because G and H appear reversed between labels and caption. The tandem reporter measures autophagic flux indirectly. Class 1 remains reserved here for a direct intervention with a direct functional endpoint.
