@@ -642,3 +642,41 @@ No independent human review was recorded. Codex reviewed the article, figure leg
 For each of nine reported two-sided Mann–Whitney comparisons in Fig. 7, we enumerated all 924 allocations of six of the twelve samples to one group. This matched all nine printed values to four decimals, tying SciPy's automatic method (9/9). The continuity-corrected normal approximation matched 0/9. Mean absolute errors versus the rounded caption were 0.0000362 for both exact methods and 0.00413 for the approximation. This verifies the calculations only. A calculated value for panel 7g was kept out of the reported P field because the paper gives no number for it.
 
 The adjusted genotype P values in Fig. 5 cover both clinical groups. The control ratios are descriptive. Among cognitively unimpaired donors the insoluble APOE4 minus APOE3 difference was −0.32 pg/mg, ranging from −14.20 to +17.02 when one line was omitted. A simple pooled comparison across diagnoses would have given +20.55 pg/mg. The edited line in Fig. 7 came from one donor with Alzheimer’s disease. Each sample pooled four to five organoids. The higher insoluble signal in the parental line survived deletion of any one pool. Whole-organoid insolubility is indirect evidence for the specific hypothesis about endolysosomal aggregation. Both papers came from the same research group. The two organoid series are treated as potentially overlapping.
+
+## December 27, 2026 · H5 version 13
+
+### 1. Who did the work
+
+Team Maan set the question. OpenAI Codex traced citations, reviewed the primary material, implemented the analysis and revised the interpretations.
+
+### 2. Model and version
+
+OpenAI Codex (GPT-6) reviewed the evidence. The deterministic scripts use Python 3.14.0, openpyxl 3.1.5, SciPy 1.17.1 and PyMuPDF 1.28.0. No model was trained.
+
+### 3. How papers were found
+
+Searches combined human astrocytes, APOE isoforms, lysosomal proteolysis, lipophagy, cholesterol and lipid droplet turnover. We reviewed potential leads from the [90 references](https://www.ebi.ac.uk/europepmc/webservices/rest/MED/42749735/references?format=json&pageSize=1000) of [Cuni-López et al.](https://doi.org/10.1038/s41467-026-76565-6). A paper with an APOE comparison for glutamate uptake and a separate NPC1 manipulation for autophagy did not establish an isoform-specific rescue of lysosomal function. This was a targeted search. The current revision focuses on the second astrocyte background from the existing study.
+
+### 4. How full text was obtained
+
+Save the archived [PMC text](https://pmc-oa-opendata.s3.amazonaws.com/PMC13582944.1/PMC13582944.1.txt), [supplement PDF](https://pmc-oa-opendata.s3.amazonaws.com/PMC13582944.1/41467_2026_76565_MOESM1_ESM.pdf) and [source data](https://pmc-oa-opendata.s3.amazonaws.com/PMC13582944.1/41467_2026_76565_MOESM6_ESM.xlsx) as `article.txt`, `supplement.pdf` and `source.xlsx`. Keep the original bytes. Run locally from the repository root.
+
+```sh
+python -m pip install openpyxl==3.1.5 scipy==1.17.1 PyMuPDF==1.28.0
+python lipophagy_source.py supplement.pdf article.txt audit
+python lipophagy_check.py source.xlsx audit/results.json
+```
+
+The source workbook digest is checked by the script. The large PDF was read by HTTP byte range. The same helper accepts the full PDF or a directory of inclusive ranges listed in `SEGMENTS`, named `lp-START-END.bin`. It reads the original S7 image on page 14 and captions on pages 15 and 17. The selected bytes in order have SHA-256 `c9d0b06a4787bb1d7080ea2a6cb193f1f1cb32ad371092938c29ee56e00e5d48`. Compare the S7B and S7H brackets with those captions. Keep the extracted article content local.
+
+### 5. What a human checked
+
+There was no independent human review. Codex checked the axis units, genotype labels, sample definitions, source columns, images and captions. Published values are external checks of the calculations, drawn from the same study. The trial is retrospective.
+
+### 6. Other decisions and limitations
+
+The verification trial read the genotype headers and counted numeric entries within each arm. It reconstructed the three-group Tukey comparisons for 5C and the two-sided unpaired t tests for 5F, 5L, 5N, 5P and 5R. We compared seven published P values against their rounding intervals. The caption-specific analysis matched 7/7 (mean absolute error 0.000132). Applying the ordinary pooled t test throughout matched 5/7 (0.000188) and Welch throughout matched 0/7 (0.00474). The methods differ in assumptions and multiplicity. This comparison tests reproduction of the authors’ analysis only.
+
+Five matched contrasts were checked across KOLF2.1J and BIONi037A. Direction agreed in four for both means and medians. All four used APOE2 as the comparator. The key APOE4 versus APOE3 contrast reversed. At baseline p62 overlap with lipid droplets was higher with APOE4 in 5C and lower in S7B. This marker can reflect either recruitment or clearance. We drew no formal interaction conclusion. S8P has six numeric observations per arm while the S8O–P legend gives five. It contributes only to the descriptive check, with no submission row based on it.
+
+In 5F the 42 h values relative to 24 h are fractions. S7H gives percentages. We converted 5F to percent, retained observations above 100% in S7H and recomputed the means with equal weights for each experiment. Omitting any one experiment from either group separately left a positive APOE4 minus APOE2 gap in both backgrounds. The exposures do not settle the APOE4 versus APOE3 turnover comparison. Only printed values or the legend’s own thresholds were entered for significance.
