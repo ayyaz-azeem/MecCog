@@ -1,5 +1,52 @@
 # Team Maan — MecCog Step 1
 
+## Python script index
+
+Each script has a permanent number and a descriptive name. The format is
+`algoNN_approach_name_YYYYMMDD_HHMMSS.py`. Times use the 24-hour clock in Asia/Karachi (UTC+5).
+The first 34 numbers follow the first GitHub publication time of each file, with ties ordered by original filename.
+New scripts use their creation time and the next available number. Revisions keep their filename.
+One script can run several trials. File numbers are independent of submission counts.
+
+[Earlier filenames and commands](https://github.com/ayyaz-azeem/MecCog/tree/b73b9f95d6cc2acbd1cfc2e498b564db13605787) remain available for reproducing previous releases. For a specific workbook, use the commit recorded on its Method sheet.
+
+| Script | Purpose |
+| --- | --- |
+| [algo01_medcpt_reranking_20261216_134557.py](algo01_medcpt_reranking_20261216_134557.py) | Compare search rankings with MedCPT. |
+| [algo02_bm25_xquad_reranking_20261217_162809.py](algo02_bm25_xquad_reranking_20261217_162809.py) | Compare lexical ranking, score fusion and result diversity. |
+| [algo03_rank_fusion_20261218_112222.py](algo03_rank_fusion_20261218_112222.py) | Combine ranked lists with voting and weighting methods. |
+| [algo04_h5_evidence_ranking_20261220_032818.py](algo04_h5_evidence_ranking_20261220_032818.py) | Rank H5 papers by text, coverage, diversity and graph scores. |
+| [algo05_h3_protein_accession_match_20261224_112131.py](algo05_h3_protein_accession_match_20261224_112131.py) | Match protein accessions across supplementary tables. |
+| [algo06_h3_pellet_marker_detection_20261224_112131.py](algo06_h3_pellet_marker_detection_20261224_112131.py) | Locate pellet measurements in Guo Figure 5P. |
+| [algo07_h1_bracket_detection_20261224_122810.py](algo07_h1_bracket_detection_20261224_122810.py) | Detect comparison brackets without label coordinates. |
+| [algo08_h1_isoform_cycle_check_20261224_122810.py](algo08_h1_isoform_cycle_check_20261224_122810.py) | Check consistency across reported isoform ratios. |
+| [algo09_h2_bar_edge_detection_20261224_122810.py](algo09_h2_bar_edge_detection_20261224_122810.py) | Estimate bar heights against reported means. |
+| [algo10_h2_subpixel_calibration_20261224_122810.py](algo10_h2_subpixel_calibration_20261224_122810.py) | Calibrate figure readings at subpixel resolution. |
+| [algo11_h2_tick_calibration_20261224_122810.py](algo11_h2_tick_calibration_20261224_122810.py) | Use axis tick marks to calibrate Xian Figure 6. |
+| [algo12_h4_edge_consensus_20261224_122810.py](algo12_h4_edge_consensus_20261224_122810.py) | Combine bar edge estimates across receptor panels. |
+| [algo13_h4_ratio_intervals_20261224_122810.py](algo13_h4_ratio_intervals_20261224_122810.py) | Match rounded fold changes to possible ratios. |
+| [algo14_h5_bracket_tracing_20261224_122810.py](algo14_h5_bracket_tracing_20261224_122810.py) | Trace the pairs connected by significance brackets. |
+| [algo15_h5_adaptive_bar_contrast_20261224_122810.py](algo15_h5_adaptive_bar_contrast_20261224_122810.py) | Read bar heights with local contrast thresholds. |
+| [algo16_h5_legend_contrasts_20261224_122810.py](algo16_h5_legend_contrasts_20261224_122810.py) | Separate pairwise tests from omnibus tests in legends. |
+| [algo17_europe_pmc_reranking_20261224_132932.py](algo17_europe_pmc_reranking_20261224_132932.py) | Search Europe PMC and rerank papers for H1 to H5. |
+| [algo18_pmc_full_text_fetch_20261224_132932.py](algo18_pmc_full_text_fetch_20261224_132932.py) | Retrieve article text by PubMed ID. |
+| [algo19_quotation_alignment_20261224_132932.py](algo19_quotation_alignment_20261224_132932.py) | Find and check quoted passages against article text. |
+| [algo20_endpoint_digitization_20261224_132932.py](algo20_endpoint_digitization_20261224_132932.py) | Read the wild-type endpoints in Nemergut Figure S6. |
+| [algo21_release_verification_20261224_132932.py](algo21_release_verification_20261224_132932.py) | Check workbook contents and quotation offsets against the release manifest. |
+| [algo22_human_panel_measurements_20261226_234904.py](algo22_human_panel_measurements_20261226_234904.py) | Recalculate reported means and read human-cell figure panels. |
+| [algo23_human_cell_retrieval_20261226_234904.py](algo23_human_cell_retrieval_20261226_234904.py) | Rank papers describing human brain-cell experiments. |
+| [algo24_panel_quote_retrieval_20261226_234904.py](algo24_panel_quote_retrieval_20261226_234904.py) | Test retrieval of quotations using figure and table references. |
+| [algo25_medcpt_isoform_contrasts_20261227_033621.py](algo25_medcpt_isoform_contrasts_20261227_033621.py) | Retrieve APOE isoform comparisons within articles. |
+| [algo26_figure_ratio_sensitivity_20261227_033621.py](algo26_figure_ratio_sensitivity_20261227_033621.py) | Measure how reading uncertainty affects figure ratios. |
+| [algo27_table_span_extraction_20261227_033621.py](algo27_table_span_extraction_20261227_033621.py) | Extract passages and values from original tables and documents. |
+| [algo28_dual_query_causal_screen_20261227_042135.py](algo28_dual_query_causal_screen_20261227_042135.py) | Retrieve experiments using two queries and check their design. |
+| [algo29_finding_provenance_audit_20261227_042135.py](algo29_finding_provenance_audit_20261227_042135.py) | Check source coverage and statistical provenance for each finding. |
+| [algo30_assay_panel_verification_20261227_042135.py](algo30_assay_panel_verification_20261227_042135.py) | Compare assay panel readings with source values. |
+| [algo31_lee_assay_digitization_20261227_200735.py](algo31_lee_assay_digitization_20261227_200735.py) | Measure Lee assay graphics and quantify reading uncertainty. |
+| [algo32_organoid_elisa_contrasts_20261227_203245.py](algo32_organoid_elisa_contrasts_20261227_203245.py) | Check organoid ELISA contrasts against source data. |
+| [algo33_astrocyte_lipophagy_comparison_20261227_231038.py](algo33_astrocyte_lipophagy_comparison_20261227_231038.py) | Compare astrocyte lipophagy across backgrounds and units. |
+| [algo34_lipophagy_panel_extraction_20261227_231038.py](algo34_lipophagy_panel_extraction_20261227_231038.py) | Extract the supplementary chart and captions for the lipophagy analysis. |
+
 ## H1 evidence review
 
 This workbook records findings on whether human APOE4 is associated with lower endosomal pH than APOE3 in brain-cell models. The exact hypothesis is in `Submission!A2`.
@@ -74,7 +121,7 @@ Searches paired `APOE4 APOE3` with `lysosomal cholesterol`, `acidification`, `pr
 
 ## H2, H4 and H5 second versions — December 16, 2026
 
-We ran separate searches for the hypothesis wording, for assays and cell models, and for complementary receptors or cell types. We traced references from relevant reviews to primary papers and deduplicated search results by title and paper identity. In H2 the query variants targeted ARF6, ABCA1, transferrin, ApoER2, insulin receptor, and biotin pulse-chase. In H5 they targeted lysosomal cholesterol, cyclodextrin rescue, DQ-BSA, and microglial degradation. We used reciprocal rank fusion to combine the H2 search and citation results. It ranked the two added H2 papers third and seventh. For H5 we screened the microglia query results and also inspected the reranked results. Code for the ranking pilot is in `retrieval_pilot.py`.
+We ran separate searches for the hypothesis wording, for assays and cell models, and for complementary receptors or cell types. We traced references from relevant reviews to primary papers and deduplicated search results by title and paper identity. In H2 the query variants targeted ARF6, ABCA1, transferrin, ApoER2, insulin receptor, and biotin pulse-chase. In H5 they targeted lysosomal cholesterol, cyclodextrin rescue, DQ-BSA, and microglial degradation. We used reciprocal rank fusion to combine the H2 search and citation results. It ranked the two added H2 papers third and seventh. For H5 we screened the microglia query results and also inspected the reranked results. Code for the ranking pilot is in `algo01_medcpt_reranking_20261216_134557.py`.
 
 The pilot compared one query, reciprocal rank fusion (rank constant 60), and the public NCBI MedCPT cross-encoder at revision `71caf65d4927987813984f54c284405a13fcca49`. We scored query and title-plus-search-excerpt pairs and recorded hits against a small list of already identified relevant papers. In H2, with 21 candidates, the top 10 recovered two known papers from the single query, four from fusion, and three from MedCPT. In H5, with 29 candidates, the top five recovered two known papers from the single query, one from fusion, and three from MedCPT. The three H5 rankings each recovered three known papers in the top 10. These retrospective checks measure search prioritization. The evidence tables use primary figure findings checked against paper text and figure legends. [MedCPT model](https://huggingface.co/ncbi/MedCPT-Cross-Encoder)
 
@@ -114,7 +161,7 @@ The LRP6 search also recovered an isoform-specific receptor association assay. F
 
 ## Retrieval comparison — December 17, 2026
 
-We compared four new configurations on 50 deduplicated title-and-excerpt candidates from the existing pilot, split into 21 H2 and 29 H5 documents. The table counts known relevant papers recovered at five and ten ranks. H2 contained four of five known positive papers and H5 contained five of five. Unlabeled papers were unjudged. This is a retrospective test in a fixed candidate pool. The script records the input digest, scoring configurations, and per-hypothesis rankings. [Trial code](daily_rank_trial.py) · [NCBI MedCPT](https://huggingface.co/ncbi/MedCPT-Cross-Encoder)
+We compared four new configurations on 50 deduplicated title-and-excerpt candidates from the existing pilot, split into 21 H2 and 29 H5 documents. The table counts known relevant papers recovered at five and ten ranks. H2 contained four of five known positive papers and H5 contained five of five. Unlabeled papers were unjudged. This is a retrospective test in a fixed candidate pool. The script records the input digest, scoring configurations, and per-hypothesis rankings. [Trial code](algo02_bm25_xquad_reranking_20261217_162809.py) · [NCBI MedCPT](https://huggingface.co/ncbi/MedCPT-Cross-Encoder)
 
 | Configuration | H2 at 5 / 10 | H5 at 5 / 10 |
 | --- | --- | --- |
@@ -129,7 +176,7 @@ Search-list fusion remains the most effective measured H2 setting on this pool. 
 
 ## H5 third version — December 17, 2026
 
-We ran three-query MedCPT reciprocal rank fusion on a fresh pool of 26 papers drawn from searches about APOE4, lysosomal proteolysis, cholesterol traffic, and lipid-mobilization rescue, along with citation neighbors. The run used the same NCBI model revision `71caf65d4927987813984f54c284405a13fcca49`, three ranked query lists, and a rank constant of 60. The input SHA-256 was `476ca9cf69b279b4066e34e8b6dc1957530cbd365682742c5e20ba9830b4eccc`. Three-query MedCPT recovered four of five already-known H5 papers in its top ten, compared with three for single-query MedCPT and five for search-list fusion on this pool. The lists prioritized source review and were evaluated against already-known papers with incomplete labels. [Ranking code](daily_rank_trial.py)
+We ran three-query MedCPT reciprocal rank fusion on a fresh pool of 26 papers drawn from searches about APOE4, lysosomal proteolysis, cholesterol traffic, and lipid-mobilization rescue, along with citation neighbors. The run used the same NCBI model revision `71caf65d4927987813984f54c284405a13fcca49`, three ranked query lists, and a rank constant of 60. The input SHA-256 was `476ca9cf69b279b4066e34e8b6dc1957530cbd365682742c5e20ba9830b4eccc`. Three-query MedCPT recovered four of five already-known H5 papers in its top ten, compared with three for single-query MedCPT and five for search-list fusion on this pool. The lists prioritized source review and were evaluated against already-known papers with incomplete labels. [Ranking code](algo02_bm25_xquad_reranking_20261217_162809.py)
 
 Mesentier-Louro et al. ranked sixth and supplied a new finding from the published supplemental analysis. APOE4/4 astrocytes showed lower DQ-BSA cleavage than isogenic APOE3/3 controls after normalization to co-internalized, protease-resistant dextran (P = 0.0098). The adjustment helps account for cargo delivery and lysosomal abundance, and bafilomycin suppressed cleavage in both genotypes. We recorded the result separately from Figure 5B’s cyclodextrin intervention, which reports DQ-BSA cleavage without a verified dextran adjustment in that panel. The published Results give the genotype comparison and direction, and a panel-specific sample count or effect estimate could not be independently verified. [Mesentier-Louro et al., Figure S4E and Results](https://pmc.ncbi.nlm.nih.gov/articles/PMC13528747/) · [Authors’ source data](https://zenodo.org/records/21177115)
 
@@ -151,7 +198,7 @@ We also added the lipidated-particle control from the same paper. Neither recomb
 
 ## Retrieval comparison — December 18, 2026
 
-We compared four ways to combine the saved top-ten lists from public search, single-query MedCPT, and three-query MedCPT. We used the December 17 results for the 21-paper H2 pool, the 29-paper H5 pilot, and the newer 26-paper H5 pool. The fixed model revision was `71caf65d4927987813984f54c284405a13fcca49`. Weighted reciprocal rank fusion used weights 2:1:1 and rank constant 10. Borda awarded ten points for rank one down to one point for rank ten. Median rank assigned 11 to an absent paper. Pairwise Copeland scored majority wins minus losses across the three lists. All trials used the same saved rankings without tuning on the known-paper labels. [Code](rank_fusion_trial.py) · [Reciprocal Rank Fusion reference](https://cormack.uwaterloo.ca/cormacksigir09-rrf.pdf)
+We compared four ways to combine the saved top-ten lists from public search, single-query MedCPT, and three-query MedCPT. We used the December 17 results for the 21-paper H2 pool, the 29-paper H5 pilot, and the newer 26-paper H5 pool. The fixed model revision was `71caf65d4927987813984f54c284405a13fcca49`. Weighted reciprocal rank fusion used weights 2:1:1 and rank constant 10. Borda awarded ten points for rank one down to one point for rank ten. Median rank assigned 11 to an absent paper. Pairwise Copeland scored majority wins minus losses across the three lists. All trials used the same saved rankings without tuning on the known-paper labels. [Code](algo03_rank_fusion_20261218_112222.py) · [Reciprocal Rank Fusion reference](https://cormack.uwaterloo.ca/cormacksigir09-rrf.pdf)
 
 | Configuration | H2 pilot at 5 / 10 | H5 pilot at 5 / 10 | Newer H5 at 5 / 10 |
 | --- | ---: | ---: | ---: |
@@ -185,7 +232,7 @@ In Figure 5F, the preprint reports no detectable change in RAB11 staining after 
 
 ## H5 fifth version — December 20, 2026
 
-We searched for ApoE isoforms, lysosomal proteolysis, cholesterol esters, lipid peroxidation, and cathepsin activity. We also traced primary sources on cholesterol retention and neuronal cargo handling. We tested four ranking methods on overlapping public-paper snapshots of 29 and 26 candidates. Each snapshot contained five known relevant papers. Other papers were unjudged. The table reports known papers recovered in the first five and ten results. These retrospective counts measure screening performance. The earlier MedCPT comparisons used NCBI revision `71caf65d4927987813984f54c284405a13fcca49`. The four new methods are deterministic and use no model weights. [Trial code](h5_rank_trial.py)
+We searched for ApoE isoforms, lysosomal proteolysis, cholesterol esters, lipid peroxidation, and cathepsin activity. We also traced primary sources on cholesterol retention and neuronal cargo handling. We tested four ranking methods on overlapping public-paper snapshots of 29 and 26 candidates. Each snapshot contained five known relevant papers. Other papers were unjudged. The table reports known papers recovered in the first five and ten results. These retrospective counts measure screening performance. The earlier MedCPT comparisons used NCBI revision `71caf65d4927987813984f54c284405a13fcca49`. The four new methods are deterministic and use no model weights. [Trial code](algo04_h5_evidence_ranking_20261220_032818.py)
 
 | Method | 29-paper pool at 5 / 10 | 26-paper pool at 5 / 10 |
 | --- | --- | --- |
@@ -196,7 +243,7 @@ We searched for ApoE isoforms, lysosomal proteolysis, cholesterol esters, lipid 
 | Prior weighted rank fusion | 3 / 4 | 3 / 5 |
 | Prior public-search rank fusion | 1 / 3 | 4 / 5 |
 
-Evidence-facet coverage was the strongest new method at ten results across these pools. It combines a public-search reciprocal rank prior (0.30), coverage of five evidence facets (0.55), and joint coverage of human brain-cell, lipid, and functional terms (0.15). Applied to a separate 12-paper shortlist of manually summarized titles and excerpts, it ranked Guo and Tcw third and fourth, the highest-ranked papers absent from H5 v4. The shortlist was assembled from assay searches and citation tracing before reranking. No relevance labels were supplied for this run. To reproduce the screening method, pass an H5 JSON record containing `query` and `documents` to `python h5_rank_trial.py --fresh-input h5-pool.json --output h5-rankings.json`. Each document contains `title`, `snippet`, `url`, and per-channel one-based `ranks`. The shortlist input SHA-256 was `2bb4b6b3d5612a7fdafabc020a16c4d9e904659bae831d08870f22abb698d01a`.
+Evidence-facet coverage was the strongest new method at ten results across these pools. It combines a public-search reciprocal rank prior (0.30), coverage of five evidence facets (0.55), and joint coverage of human brain-cell, lipid, and functional terms (0.15). Applied to a separate 12-paper shortlist of manually summarized titles and excerpts, it ranked Guo and Tcw third and fourth, the highest-ranked papers absent from H5 v4. The shortlist was assembled from assay searches and citation tracing before reranking. No relevance labels were supplied for this run. To reproduce the screening method, pass an H5 JSON record containing `query` and `documents` to `python algo04_h5_evidence_ranking_20261220_032818.py --fresh-input h5-pool.json --output h5-rankings.json`. Each document contains `title`, `snippet`, `url`, and per-channel one-based `ranks`. The shortlist input SHA-256 was `2bb4b6b3d5612a7fdafabc020a16c4d9e904659bae831d08870f22abb698d01a`.
 
 Guo et al. compared two cholesteryl ester cargoes while holding ApoE4 fixed in human induced neurons. Cholesteryl arachidonate produced about 1.3 times the normalized pHrodo-tau signal of cholesteryl oleate, estimated from the Figure 6M group means (P < 0.05 from the plotted bracket). In the separate Figure 6I lipofuscin-positive subgroup, ApoE4 particles produced about 1.3 times the signal of ApoE3 carrying the same cholesteryl arachidonate (P < 0.01, three independent experiments). Signal can vary with uptake, acidification, and clearance. Figure S6H separately reports reduced cathepsin-probe activity in a human neuroglioma line treated with cholesteryl arachidonate carried by either ApoE isoform, compared with low-lipofuscin treatments. That comparison supports a lipid cargo effect in this cell line. [Guo et al., Figure 6 and Supplementary Figure S6](https://pmc.ncbi.nlm.nih.gov/articles/PMC11724755/#F6)
 
@@ -409,11 +456,11 @@ None of the additional assays establishes the full combination of human brain ce
 
 ### Reproducing the H3 verification checks
 
-The [marker measurement script](h3_marker_trial.py) uses Python 3.14.0 and Pillow 11.3.0. Save the [original Figure 5 JPEG](https://cdn.ncbi.nlm.nih.gov/pmc/blobs/ba5d/11724755/d0d5713eac07/nihms-2034721-f0005.jpg) as `Guo-Fig5.jpg` and run `python h3_marker_trial.py Guo-Fig5.jpg`. The script checks the input digest and prints group estimates, references and errors. It uses no trained weights. For each group it measures the vertical center of the colored points over a 25-pixel strip. Each pixel contributes the positive part of its largest minus smallest RGB channel minus 45. A second version shifts the six triangle groups up by 1.5 pixels.
+The [marker measurement script](algo06_h3_pellet_marker_detection_20261224_112131.py) uses Python 3.14.0 and Pillow 11.3.0. Save the [original Figure 5 JPEG](https://cdn.ncbi.nlm.nih.gov/pmc/blobs/ba5d/11724755/d0d5713eac07/nihms-2034721-f0005.jpg) as `Guo-Fig5.jpg` and run `python algo06_h3_pellet_marker_detection_20261224_112131.py Guo-Fig5.jpg`. The script checks the input digest and prints group estimates, references and errors. It uses no trained weights. For each group it measures the vertical center of the colored points over a 25-pixel strip. Each pixel contributes the positive part of its largest minus smallest RGB channel minus 45. A second version shifts the six triangle groups up by 1.5 pixels.
 
 A separate agent recorded initial visual estimates and then checked the plotted positions against the axes before seeing the algorithm outputs. On the 12 groups, mean absolute deviations from those checked readings were 0.519 percentage points for the initial estimates, 0.448 for the color method and 0.699 with the shift. We discarded the shift. Both automated readings were within one point for every group. The worksheet uses rounded, visually checked bar estimates. The same-image references are approximate and the plot had already been viewed. This comparison tests agreement on one panel and cannot measure performance on unseen papers.
 
-For the earlier [protein accession check](h3_accession_20261222.py), save [Supplementary Table S1](https://pmc-oa-opendata.s3.amazonaws.com/PMC12758178.1/KAUP_A_2576613_SM9712.xlsx) as `krogsaeter-KAUP_A_2576613_SM9712.xlsx` beside the script. Run `python h3_accession_20261222.py` with openpyxl 3.1.5 in a fresh directory. It writes the comparison audit there. The H3 sixth version section explains the reference assumptions.
+For the earlier [protein accession check](algo05_h3_protein_accession_match_20261224_112131.py), save [Supplementary Table S1](https://pmc-oa-opendata.s3.amazonaws.com/PMC12758178.1/KAUP_A_2576613_SM9712.xlsx) as `krogsaeter-KAUP_A_2576613_SM9712.xlsx` beside the script. Run `python algo05_h3_protein_accession_match_20261224_112131.py` with openpyxl 3.1.5 in a fresh directory. It writes the comparison audit there. The H3 sixth version section explains the reference assumptions.
 
 
 ## December 24, 2026 — H1 version 7 and H2–H5 version 8
@@ -428,13 +475,13 @@ OpenAI Codex GPT-6 performed the review. The exact serving build was unavailable
 
 ### 3. How papers were found
 
-[Search and ranking](evidence_search.py) contains the exact Europe PMC queries and calls [the pair scorer](retrieval_pilot.py). Run `python evidence_search.py fetch` then `python evidence_search.py rank` with the model in the directory specified in the script. Ten queries through December 24 returned 916 records, 625 distinct by DOI or fallback identifier. We combined search ranks by reciprocal rank fusion with constant 60. We scored mentions and co-occurrence of experimental features including cell type, comparator and hypothesis-specific endpoints. We ran MedCPT on 64 candidates per hypothesis. A second ranking combined MedCPT, experimental features and search ranks with weights 2, 1 and 1 and reciprocal rank constant 20.
+[Search and ranking](algo17_europe_pmc_reranking_20261224_132932.py) contains the exact Europe PMC queries and calls [the pair scorer](algo01_medcpt_reranking_20261216_134557.py). Run `python algo17_europe_pmc_reranking_20261224_132932.py fetch` then `python algo17_europe_pmc_reranking_20261224_132932.py rank` with the model in the directory specified in the script. Ten queries through December 24 returned 916 records, 625 distinct by DOI or fallback identifier. We combined search ranks by reciprocal rank fusion with constant 60. We scored mentions and co-occurrence of experimental features including cell type, comparator and hypothesis-specific endpoints. We ran MedCPT on 64 candidates per hypothesis. A second ranking combined MedCPT, experimental features and search ranks with weights 2, 1 and 1 and reciprocal rank constant 20.
 
 Across the five top-ten lists the search and feature rankings each recovered 14 previously included hypothesis–paper pairs. MedCPT and the combined ranking each recovered 18. This retrospective overlap cannot establish which method finds more relevant papers. We read across rankings and retained studies according to the actual experiments.
 
 ### 4. How full text was obtained
 
-We used NIH PMC text, article HTML, figures, supplements and the preprint PDF. Use [pmc_text.py](pmc_text.py) with PubMed IDs after fetching the search results. [quote_audit.py](quote_audit.py) finds passages and checks case and punctuation after whitespace normalization. We checked 151 new or revised excerpts, including the Results heading for [Cooper et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC8164048/). The location field distinguishes the heading from the kinetic values in Table 1. A passage can describe several panels. We left the quote unavailable where a figure or table lacked suitable prose.
+We used NIH PMC text, article HTML, figures, supplements and the preprint PDF. Use [algo18_pmc_full_text_fetch_20261224_132932.py](algo18_pmc_full_text_fetch_20261224_132932.py) with PubMed IDs after fetching the search results. [algo19_quotation_alignment_20261224_132932.py](algo19_quotation_alignment_20261224_132932.py) finds passages and checks case and punctuation after whitespace normalization. We checked 151 new or revised excerpts, including the Results heading for [Cooper et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC8164048/). The location field distinguishes the heading from the kinetic values in Table 1. A passage can describe several panels. We left the quote unavailable where a figure or table lacked suitable prose.
 
 ### 5. What a human checked
 
@@ -444,13 +491,13 @@ The team lead directed the work. We have no record of an independent human check
 
 - H1 and H5 use [Larramona-Arcas et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC7285605/) for acidic organelles and lysosomal lipid measurements in mouse astrocytes. The pH result goes in the opposite direction to early endosome acidification. The compartments differ.
 - H2 uses [Saroja et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC9407658/) as a control for neuronal LRP1 surface delivery. The experiment lacks an APOE3 arm and cannot establish ARF6 dependence.
-- H3 distinguishes [intracellular localization](https://pmc.ncbi.nlm.nih.gov/articles/PMC8917355/) from [particle size](https://pmc.ncbi.nlm.nih.gov/articles/PMC6617784/) and [light scattering](https://pmc.ncbi.nlm.nih.gov/articles/PMC10245438/). With Pillow 11.3.0, [trace_check.py](trace_check.py) reads the original supplement linked in the script. A single column and nine-column medians at thresholds 150, 175 and 200 gave an estimated wild-type E4/E3 ratio of 1.79 near 14 hours. Stability to these settings does not quantify experimental uncertainty.
+- H3 distinguishes [intracellular localization](https://pmc.ncbi.nlm.nih.gov/articles/PMC8917355/) from [particle size](https://pmc.ncbi.nlm.nih.gov/articles/PMC6617784/) and [light scattering](https://pmc.ncbi.nlm.nih.gov/articles/PMC10245438/). With Pillow 11.3.0, [algo20_endpoint_digitization_20261224_132932.py](algo20_endpoint_digitization_20261224_132932.py) reads the original supplement linked in the script. A single column and nine-column medians at thresholds 150, 175 and 200 gave an estimated wild-type E4/E3 ratio of 1.79 near 14 hours. Stability to these settings does not quantify experimental uncertainty.
 - H4 keeps [LRP1 cluster IV binding](https://pmc.ncbi.nlm.nih.gov/articles/PMC3663536/) and [LDLR fragment displacement](https://pmc.ncbi.nlm.nih.gov/articles/PMC2174959/) separate from full receptor assays, including results in the opposite direction.
 - H5 also includes [Ralhan et al.](https://www.biorxiv.org/content/10.64898/2026.09.01.748585v1), [Lu et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC11520887/) and [Cuní-López et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC13582944/). The preprint tests the reverse causal direction. The intervention has other effects and the droplet turnover comparison uses APOE2. Each limitation is attached to the corresponding finding.
 
 ### Building and checking workbooks
 
-[rebuild.mjs](rebuild.mjs) uses the Codex spreadsheet runtime with `@oai/artifact-tool` 2.8.268. [verify_release.py](verify_release.py) independently compares saved cells and checks changed excerpts using openpyxl 3.1.5. Both take a local JSON manifest, a 40-character method commit and an output directory. The manifest maps hypothesis numbers to source and target filenames, model text, quotes keyed by prior finding ID as source-key and excerpt pairs, optional locations, new papers and the ordered paper IDs. Each new paper supplies id, doi, source, pmid, key and findings in columns F through S. Paper IDs are renumbered after insertion. Workbooks, local article copies and the working manifest remain private. We run the challenge validator in strict mode before transfer.
+[rebuild.mjs](rebuild.mjs) uses the Codex spreadsheet runtime with `@oai/artifact-tool` 2.8.268. [algo21_release_verification_20261224_132932.py](algo21_release_verification_20261224_132932.py) independently compares saved cells and checks changed excerpts using openpyxl 3.1.5. Both take a local JSON manifest, a 40-character method commit and an output directory. The manifest maps hypothesis numbers to source and target filenames, model text, quotes keyed by prior finding ID as source-key and excerpt pairs, optional locations, new papers and the ordered paper IDs. Each new paper supplies id, doi, source, pmid, key and findings in columns F through S. Paper IDs are renumbered after insertion. Workbooks, local article copies and the working manifest remain private. We run the challenge validator in strict mode before transfer.
 
 ## December 26, 2026 · H1 version 8 and H2–H5 version 9
 
@@ -464,7 +511,7 @@ OpenAI Codex GPT-6 reviewed the evidence. The serving build is unavailable. We u
 
 ### 3. How papers were found
 
-Run `python human_screen.py fetch` and `python human_screen.py rank` with [human_screen.py](human_screen.py), [evidence_search.py](evidence_search.py) and [retrieval_pilot.py](retrieval_pilot.py). Five searches through December 26 returned 500 records and 239 distinct DOI or fallback identifiers. Preprints and journal versions can have separate identifiers. The search includes experiments in astrocytes, microglia, brain endothelium, neurons and organoids. We checked for direct comparator and assay matches in the primary text.
+Run `python algo23_human_cell_retrieval_20261226_234904.py fetch` and `python algo23_human_cell_retrieval_20261226_234904.py rank` with [algo23_human_cell_retrieval_20261226_234904.py](algo23_human_cell_retrieval_20261226_234904.py), [algo17_europe_pmc_reranking_20261224_132932.py](algo17_europe_pmc_reranking_20261224_132932.py) and [algo01_medcpt_reranking_20261216_134557.py](algo01_medcpt_reranking_20261216_134557.py). Five searches through December 26 returned 500 records and 239 distinct DOI or fallback identifiers. Preprints and journal versions can have separate identifiers. The search includes experiments in astrocytes, microglia, brain endothelium, neurons and organoids. We checked for direct comparator and assay matches in the primary text.
 
 We selected 48 candidates per hypothesis using experimental features, human-cell terms and search rank. Two MedCPT queries per hypothesis used the original question and a human isogenic comparison. Combining the two neural rankings with features and reciprocal search rank used weights 2, 2, 1 and 1 and constant 20. Across five top-ten lists the original query recovered 15 earlier hypothesis–paper pairs, the second query 9, features 14 and fusion 17. Within H2 the original query found one more than fusion. This check uses earlier workbook DOIs in optional local `.mec-work/human24/entries.json`. It measures overlap with an incomplete set.
 
@@ -472,7 +519,7 @@ We selected 48 candidates per hypothesis using experimental features, human-cell
 
 We used NIH PMC text, author data, university copies, and publication metadata including the [Kerman conference abstract](https://doi.org/10.1002/alz.080274). The [Asaro PDF](https://pure.au.dk/ws/files/220345606/alz.12121.pdf) and [Lee PDF](https://biomed.au.dk/fileadmin/dandrite/Others/202408-YoungNeuroscienceNetwork_JCAugust.pdf) were read with line breaks removed, split words joined where verified and typographic fi and fl ligatures expanded. Locations specify when the excerpt summarizes a group of experiments and estimates come from the figure.
 
-[panel_lookup.py](panel_lookup.py) compares BM25 with a figure and table number bonus on 82-word windows at a 41-word stride. Give it the prior rows, a DOI-to-local-text map and a result filename. The prior rows are arrays in official column order keyed by hypothesis number. The query uses columns F, H and J. The bonus uses K. Column G is reserved for evaluation. Across 24 mapped sources, 114 earlier quotations could be found literally in the available text. The five highest-ranked windows contained the quotation in 41 cases with BM25 and 83 with the bonus. These are retrospective results on overlapping passages with known locations. We reviewed each candidate in context and left quotations missing where we could not substantiate a passage.
+[algo24_panel_quote_retrieval_20261226_234904.py](algo24_panel_quote_retrieval_20261226_234904.py) compares BM25 with a figure and table number bonus on 82-word windows at a 41-word stride. Give it the prior rows, a DOI-to-local-text map and a result filename. The prior rows are arrays in official column order keyed by hypothesis number. The query uses columns F, H and J. The bonus uses K. Column G is reserved for evaluation. Across 24 mapped sources, 114 earlier quotations could be found literally in the available text. The five highest-ranked windows contained the quotation in 41 cases with BM25 and 83 with the bonus. These are retrospective results on overlapping passages with known locations. We reviewed each candidate in context and left quotations missing where we could not substantiate a passage.
 
 ### 5. What a human checked
 
@@ -484,9 +531,9 @@ The team lead set the objective. No independent human verification of the new fi
 - [Kulkarni et al., Figure 4](https://pmc.ncbi.nlm.nih.gov/articles/PMC13855368/) measures receptor competition in human microglia. Figures 6 and 7 separate monomer uptake from fibril adhesion. The experiment leaves ApoE binding constants and recycling rates unresolved.
 - [Lee et al., Figure 4](https://doi.org/10.1016/j.celrep.2023.113183) pairs cholesterol localization with dye measurements under two interventions in human astrocytes. LysoTracker depends on compartment acidity and abundance. Stars lacking treatment brackets were left unassigned.
 
-Run `python human_panels.py DIRECTORY` using the two NIH files linked in [the script](human_panels.py). For Figure 3C, the mean-line estimates were 1.02 and 1.05 at three grayscale thresholds. The width of a pixel limits precision. For Figures 4b and 4d the plotted estimates of 0.57 and 0.65 for E4 relative to E3 were checked against arithmetic field means from the source workbook, yielding 0.570 and 0.658. Each condition used three cultures. The authors’ significance markers are retained without recalculating tests from pooled fields.
+Run `python algo22_human_panel_measurements_20261226_234904.py DIRECTORY` using the two NIH files linked in [the script](algo22_human_panel_measurements_20261226_234904.py). For Figure 3C, the mean-line estimates were 1.02 and 1.05 at three grayscale thresholds. The width of a pixel limits precision. For Figures 4b and 4d the plotted estimates of 0.57 and 0.65 for E4 relative to E3 were checked against arithmetic field means from the source workbook, yielding 0.570 and 0.658. Each condition used three cultures. The authors’ significance markers are retained without recalculating tests from pooled fields.
 
-The [builder](rebuild.mjs) and [verifier](verify_release.py) use the December 24 manifest format. An optional append mapping uses existing paper IDs with DOI, source key and additional findings. It checks the DOI before adding panels. Raw articles, working manifests and participant workbooks remain local.
+The [builder](rebuild.mjs) and [verifier](algo21_release_verification_20261224_132932.py) use the December 24 manifest format. An optional append mapping uses existing paper IDs with DOI, source key and additional findings. It checks the DOI before adding panels. Raw articles, working manifests and participant workbooks remain local.
 
 ## December 27, 2026 · H1 version 9 and H2–H5 version 10
 
@@ -500,17 +547,17 @@ OpenAI Codex GPT-6 handled the source review and implementation. A more specific
 
 ### 3. How papers were found
 
-[contrast_search.py](contrast_search.py) searches full text for a cell type, APOE4, an endpoint and a nearby mechanistic term. It prioritizes explicit APOE3 contrasts, human or isogenic models, results language and panel references. We used 108-word windows starting every 48 words. We limited each article to three windows per hypothesis, excluded nearby starts and passed up to 36 windows per hypothesis to MedCPT. The alternative ranking combines lexical and neural ranks by reciprocal rank fusion with a constant of 15.
+[algo25_medcpt_isoform_contrasts_20261227_033621.py](algo25_medcpt_isoform_contrasts_20261227_033621.py) searches full text for a cell type, APOE4, an endpoint and a nearby mechanistic term. It prioritizes explicit APOE3 contrasts, human or isogenic models, results language and panel references. We used 108-word windows starting every 48 words. We limited each article to three windows per hypothesis, excluded nearby starts and passed up to 36 windows per hypothesis to MedCPT. The alternative ranking combines lexical and neural ranks by reciprocal rank fusion with a constant of 15.
 
 The local collection produced 80 source records, including some preprint and published versions of the same work. There were 2,139 eligible window–hypothesis pairs and 180 neural comparisons. Across five lists of the first ten distinct identifiers, 30 paper–hypothesis pairs matched the prior entries under neural ranking, 26 under lexical ranking and 27 under fusion. We reviewed results in both neural and combined order. This retrospective check depends on the existing collection and is not a test of scientific correctness. We screened for duplicate publications and excluded hits that measured aggregation of another protein in place of APOE.
 
-Run `python contrast_search.py` after populating the public article caches described above. The optional review27/articles.json added copies of PMC13003211, PMC13722068 and PMC5592654. Run `python contrast_search.py overlap` followed by the paths to five previous workbooks in order, H1 through H5, to calculate overlap locally. The retrieval step has no access to prior labels. The astrocyte follow-up also used the paper previously listed for H2 and matched its late endosome, lysosome and membrane lipid panels.
+Run `python algo25_medcpt_isoform_contrasts_20261227_033621.py` after populating the public article caches described above. The optional review27/articles.json added copies of PMC13003211, PMC13722068 and PMC5592654. Run `python algo25_medcpt_isoform_contrasts_20261227_033621.py overlap` followed by the paths to five previous workbooks in order, H1 through H5, to calculate overlap locally. The retrieval step has no access to prior labels. The astrocyte follow-up also used the paper previously listed for H2 and matched its late endosome, lysosome and membrane lipid panels.
 
 ### 4. How full text was obtained
 
 We used NIH article text, publisher supplements, public archive copies and a short transcript of the indexed [Andrieieva et al. Figure 3E legend](https://www.medrxiv.org/content/10.64898/2026.05.09.26352797v1.full). The direct preprint download was unavailable. The omnibus statistic covers all three isoforms. We also checked the [Kaji et al. Results on PDF page 8](https://pub.dzne.de/record/275846/files/DZNE-2025-00081.pdf#page=8) in column reading order.
 
-[table_spans.py](table_spans.py) reads the [McHugh supplement](https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-026-80275-4/MediaObjects/41467_2026_80275_MOESM4_ESM.xlsx) as h2v6-new-2026-S2.xlsx and the [Krogsaeter supplement](https://pmc-oa-opendata.s3.amazonaws.com/PMC12758178.1/KAUP_A_2576613_SM9712.xlsx) as krogsaeter-KAUP_A_2576613_SM9712.xlsx under .mec-work. Save the [Wheeler poster](https://www.bioatla.com/wp-content/uploads/2023/02/AAIC-ApoE-Poster-Final-070821.pdf) and Kaji PDF under review27 as wheeler.pdf and dzne.pdf. Run `python table_spans.py`. It checks file identity, preserves the original numeric tokens and uses tabs between spreadsheet cells. The bibliographic headers identify the documents and are excluded from quotes. Spaces replace tabs and line breaks during comparison. The recorded cells and columns make the raw precision and footnote markers traceable.
+[algo27_table_span_extraction_20261227_033621.py](algo27_table_span_extraction_20261227_033621.py) reads the [McHugh supplement](https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-026-80275-4/MediaObjects/41467_2026_80275_MOESM4_ESM.xlsx) as h2v6-new-2026-S2.xlsx and the [Krogsaeter supplement](https://pmc-oa-opendata.s3.amazonaws.com/PMC12758178.1/KAUP_A_2576613_SM9712.xlsx) as krogsaeter-KAUP_A_2576613_SM9712.xlsx under .mec-work. Save the [Wheeler poster](https://www.bioatla.com/wp-content/uploads/2023/02/AAIC-ApoE-Poster-Final-070821.pdf) and Kaji PDF under review27 as wheeler.pdf and dzne.pdf. Run `python algo27_table_span_extraction_20261227_033621.py`. It checks file identity, preserves the original numeric tokens and uses tabs between spreadsheet cells. The bibliographic headers identify the documents and are excluded from quotes. Spaces replace tabs and line breaks during comparison. The recorded cells and columns make the raw precision and footnote markers traceable.
 
 ### 5. What a human checked
 
@@ -524,7 +571,7 @@ Of the 21 previously unquoted rows, ten now cite panel legends that specify the 
 - [Gevorgyan et al., Figures 2 and 3](https://pmc.ncbi.nlm.nih.gov/articles/PMC13228211/) report lower RAB7 and LAMP1 staining and a lower membrane unsaturation ratio in isogenic APOE4 astrocytes. Raman measurements were from one pair, while immunostaining covered two pairs. These are separate comparisons. Marker abundance cannot establish degradative flux or lipid mediation.
 - [Hellén et al., Figures 1 and 4 and supplementary Figures 3 and 4](https://pmc.ncbi.nlm.nih.gov/articles/PMC12131611/) separate basal substrate cleavage from uptake and lysosomal leakage under amyloid challenge. The study includes lines from different donor backgrounds and health histories. Counted points represent line means. The reported absence of a genotype effect on overall cholesterol and lipid droplets limits the causal interpretation. Neither assay establishes lysosomal lipid content.
 
-Run `python figure_ratios.py` to check the eight plotted comparisons using recorded coordinates. Varying the line positions by one or two pixels checks sensitivity to image resolution. Significance and sample counts were read separately. The [builder](rebuild.mjs) and [verifier](verify_release.py) accept a corrections map keyed by finding ID, then column letter, with the prior and replacement values in that order. Both check the original value before applying a correction. We used this to record the previously qualitative microglial substrate measurement and the visible line counts.
+Run `python algo26_figure_ratio_sensitivity_20261227_033621.py` to check the eight plotted comparisons using recorded coordinates. Varying the line positions by one or two pixels checks sensitivity to image resolution. Significance and sample counts were read separately. The [builder](rebuild.mjs) and [verifier](algo21_release_verification_20261224_132932.py) accept a corrections map keyed by finding ID, then column letter, with the prior and replacement values in that order. Both check the original value before applying a correction. We used this to record the previously qualitative microglial substrate measurement and the visible line counts.
 
 ## December 27, 2026 · H1 version 10 and H2–H5 version 11
 
@@ -538,9 +585,9 @@ OpenAI Codex GPT-6 reviewed the studies and wrote the code. The exact build was 
 
 ### 3. How papers were found
 
-Run `python direct_evidence.py fetch` and then `python direct_evidence.py rank` in the environment described for [evidence_search.py](evidence_search.py). Five Europe PMC searches returned 80, 34, 31, 100 and 100 records, respectively, before deduplication. The last two queries reached the request limit. The input also included 80 locally available full texts from [contrast_search.py](contrast_search.py).
+Run `python algo28_dual_query_causal_screen_20261227_042135.py fetch` and then `python algo28_dual_query_causal_screen_20261227_042135.py rank` in the environment described for [algo17_europe_pmc_reranking_20261224_132932.py](algo17_europe_pmc_reranking_20261224_132932.py). Five Europe PMC searches returned 80, 34, 31, 100 and 100 records, respectively, before deduplication. The last two queries reached the request limit. The input also included 80 locally available full texts from [algo25_medcpt_isoform_contrasts_20261227_033621.py](algo25_medcpt_isoform_contrasts_20261227_033621.py).
 
-[direct_evidence.py](direct_evidence.py) looks near assay terms for a mechanistic link, a brain cell term and APOE4. It gives extra weight to an APOE3 comparison, a human system and an intervention or matched design. One passage per source enters a shortlist. Separate queries ask about the biological claim and the measurement method. The lower of the two neural rankings has twice as much weight as the higher one in the reciprocal-rank sum. The code scored 19, 5, 29, 27 and 25 passages. Some are preprints of the same experiment. These counts describe retrieval. They do not measure accuracy or count independent findings.
+[algo28_dual_query_causal_screen_20261227_042135.py](algo28_dual_query_causal_screen_20261227_042135.py) looks near assay terms for a mechanistic link, a brain cell term and APOE4. It gives extra weight to an APOE3 comparison, a human system and an intervention or matched design. One passage per source enters a shortlist. Separate queries ask about the biological claim and the measurement method. The lower of the two neural rankings has twice as much weight as the higher one in the reciprocal-rank sum. The code scored 19, 5, 29, 27 and 25 passages. Some are preprints of the same experiment. These counts describe retrieval. They do not measure accuracy or count independent findings.
 
 ### 4. How full text was obtained
 
@@ -558,9 +605,9 @@ The team leader directed the review. No independent human verification of these 
 - H4 keeps immobilized and soluble ligand experiments separate. For tau, the unit of the descriptive analysis is an imaging field. We checked medians and removed the lowest and highest tenth of fields in each group, rounding the count down. Three cultures contributed to each condition. Only the paper's P values are recorded.
 - H5 treats cyclodextrin extraction as a direct lipid intervention and substrate cleavage as a direct measure of degradative function. The second donor shares one vehicle group across two treatments. Only the methyl compound has a reported within-genotype P value in that panel. Lipid measurements were separate. Alternative drug effects and donor differences limit attribution to cholesterol alone. Overlap with an acidic compartment is an indirect output. The dextran control uses the plotted area because the caption and displayed time range differ.
 
-Run `python panel_checks.py` for the underlying measurements. Input names under `.mec-work` are listed in the script. Store the Kaji PDF as `review27/dzne.pdf` and the astrocyte supplement as `review27/mes-supp1.pdf`. Coordinate sensitivity ranges describe pixel choices only. They are not confidence intervals. When two curves overlap, an unavailable trace value remains missing.
+Run `python algo30_assay_panel_verification_20261227_042135.py` for the underlying measurements. Input names under `.mec-work` are listed in the script. Store the Kaji PDF as `review27/dzne.pdf` and the astrocyte supplement as `review27/mes-supp1.pdf`. Coordinate sensitivity ranges describe pixel choices only. They are not confidence intervals. When two curves overlap, an unavailable trace value remains missing.
 
-Run `python evidence_screen.py WORKBOOK ...` to check exact source strings after text normalization and flag inconsistent estimate codes. The local source set includes indexed excerpts with their DOIs and article text extracted from PDFs. A text match can also come from a caption or a reference in another article. Treat matches as leads for checking the actual experiment. The public repository excludes workbooks, private manifests and article copies.
+Run `python algo29_finding_provenance_audit_20261227_042135.py WORKBOOK ...` to check exact source strings after text normalization and flag inconsistent estimate codes. The local source set includes indexed excerpts with their DOIs and article text extracted from PDFs. A text match can also come from a caption or a reference in another article. Treat matches as leads for checking the actual experiment. The public repository excludes workbooks, private manifests and article copies.
 
 ## December 27, 2026 · H5 version 12
 
@@ -570,7 +617,7 @@ Team Maan set the question and submission goal. OpenAI Codex searched for studie
 
 ### 2. Model and version
 
-OpenAI Codex (GPT-6) performed the review. `lee_assays.py` uses deterministic PDF geometry and raster analysis. The recorded run used Python 3.14.0 and PyMuPDF 1.28.0. No model was trained on the figures.
+OpenAI Codex (GPT-6) performed the review. `algo31_lee_assay_digitization_20261227_200735.py` uses deterministic PDF geometry and raster analysis. The recorded run used Python 3.14.0 and PyMuPDF 1.28.0. No model was trained on the figures.
 
 ### 3. How papers were found
 
@@ -582,7 +629,7 @@ Download the [article PDF hosted by Aarhus University](https://biomed.au.dk/file
 
 ```sh
 python -m pip install PyMuPDF==1.28.0
-python lee_assays.py ARTICLE.pdf SUPPLEMENT.pdf RESULTS
+python algo31_lee_assay_digitization_20261227_200735.py ARTICLE.pdf SUPPLEMENT.pdf RESULTS
 ```
 
 The program writes `RESULTS/trials.json` with file digests, settings, per-bar readings and aggregate errors. Extracted supplemental text remains local. For S6I take the median of the third reading at 270, 340 and 410 dpi for each bar, then divide the second by the first and the third by the second before rounding.
@@ -616,7 +663,7 @@ Team Maan set the research goal. OpenAI Codex identified the paper, checked its 
 
 ### 2. Model and version
 
-OpenAI Codex (GPT-6) reviewed the evidence. The public verification script `organoid_check.py` uses Python 3.14, openpyxl 3.1.5 and SciPy 1.17.1. No model training was involved.
+OpenAI Codex (GPT-6) reviewed the evidence. The public verification script `algo32_organoid_elisa_contrasts_20261227_203245.py` uses Python 3.14, openpyxl 3.1.5 and SciPy 1.17.1. No model training was involved.
 
 ### 3. How papers were found
 
@@ -628,7 +675,7 @@ Review [Zhao et al., 2020](https://doi.org/10.1038/s41467-020-19264-0), in parti
 
 ```sh
 python -m pip install openpyxl==3.1.5 scipy==1.17.1
-python organoid_check.py 41467_2020_19264_MOESM6_ESM.xlsx results.json
+python algo32_organoid_elisa_contrasts_20261227_203245.py 41467_2020_19264_MOESM6_ESM.xlsx results.json
 ```
 
 The report lists APOE4 first. The script checks the 20 line identifiers and measurements from each fraction against the corresponding correlation sheet, separates the clinical groups and deletes one observation at a time to assess stability. The duplicated views agreed in 40/40 comparisons. These are repeated views of the same observations.
@@ -663,8 +710,8 @@ Save the archived [PMC text](https://pmc-oa-opendata.s3.amazonaws.com/PMC1358294
 
 ```sh
 python -m pip install openpyxl==3.1.5 scipy==1.17.1 PyMuPDF==1.28.0
-python lipophagy_source.py supplement.pdf article.txt audit
-python lipophagy_check.py source.xlsx audit/results.json
+python algo34_lipophagy_panel_extraction_20261227_231038.py supplement.pdf article.txt audit
+python algo33_astrocyte_lipophagy_comparison_20261227_231038.py source.xlsx audit/results.json
 ```
 
 The source workbook digest is checked by the script. The large PDF was read by HTTP byte range. The same helper accepts the full PDF or a directory of inclusive ranges listed in `SEGMENTS`, named `lp-START-END.bin`. It reads the original S7 image on page 14 and captions on pages 15 and 17. The selected bytes in order have SHA-256 `c9d0b06a4787bb1d7080ea2a6cb193f1f1cb32ad371092938c29ee56e00e5d48`. Compare the S7B and S7H brackets with those captions. Keep the extracted article content local.
