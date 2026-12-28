@@ -48,6 +48,7 @@ One script can run several trials. File numbers are independent of submission co
 | [algo34_lipophagy_panel_extraction_20261227_231038.py](algo34_lipophagy_panel_extraction_20261227_231038.py) | Extract the supplementary chart and captions for the lipophagy analysis. |
 | [algo35_organoid_ancova_20261228_140625.py](algo35_organoid_ancova_20261228_140625.py) | Reconstruct adjusted organoid ApoE contrasts and check published correlations. |
 | [algo36_receptor_figure_audit_20261228_170656.py](algo36_receptor_figure_audit_20261228_170656.py) | Check ApoER2 binding, surface return, error bars and comparison brackets. |
+| [algo37_matched_recovery_20261228_203734.py](algo37_matched_recovery_20261228_203734.py) | Compare matched controls and test receptor recovery estimates on withheld data. |
 
 ## H1 evidence review
 
@@ -810,3 +811,37 @@ There was no independent human review. Codex checked the figures and the source 
 **Interpretation.** The five positive concentrations in 1B give E4/E3 signal ratios from 0.86 to 1.16. They do not establish a dissociation constant. The 2E co-precipitation gap was positive after removing any one value from each arm, with all nine differences between 42.35 and 63.65 percentage points. The pooled two-sided t test gave 0.00427. Assuming row pairing gave 0.00661 as a sensitivity check only. The reported two-star threshold is retained. Figure 2A and the Results differ on the time before Reelin. Both give 30 minutes after Reelin.
 
 At 0, 1, 3 and 10 µM inhibitor, the E4 minus E3 surface differences in 4E were −49.93, −12.50, +7.93 and −2.43 percentage points. These are descriptive means. No interaction P was imputed. Initial binding, co-recovery and surface abundance answer different questions. The rat neuron measurements remain indirect. Strength was revised from 2 to 3 for the surface and co-recovery findings because internalization or clearance could also affect these endpoints.
+
+## December 28, 2026 · H2 version 12
+
+### 1. Who did the work
+
+Team Maan set the research question. OpenAI Codex compared the published figures, source sheets and article text and reviewed which controls answer the question about receptor recycling.
+
+### 2. Model and version
+
+OpenAI Codex (GPT-6) used [algo37_matched_recovery_20261228_203734.py](algo37_matched_recovery_20261228_203734.py) with Python 3.14.0 and openpyxl 3.1.5. The numerical check uses medians and leave-one-receptor-out validation. No fitted model supplied any reported observation.
+
+### 3. How papers were found
+
+We searched for APOE4, ARF6, receptor recycling, NHE6 and ABCA1 in neurons and astrocytes, including human stem cell models. We screened titles from [41 citing records](https://www.ebi.ac.uk/europepmc/webservices/rest/MED/34617884/citations?format=json&pageSize=1000) and [108 references](https://www.ebi.ac.uk/europepmc/webservices/rest/MED/34617884/references?format=json&pageSize=1000) of Pohlkamp et al. We checked selected abstracts. The [neuronal translation study](https://pubmed.ncbi.nlm.nih.gov/41219002/) and [astrocyte tau study](https://pubmed.ncbi.nlm.nih.gov/37668005/) describe different endpoints. The [earlier receptor study](https://pubmed.ncbi.nlm.nih.gov/20547867/) was already covered. This limited search did not establish a new direct human ARF6 result.
+
+### 4. How to reproduce the checks
+
+Download [Figure 6 source data](https://pmc-oa-opendata.s3.amazonaws.com/PMC6261251.1/elife-40048-fig6-data1.xlsx) without resaving it. Compare the condition names with [Figure 6](https://pmc-oa-opendata.s3.amazonaws.com/PMC6261251.1/elife-40048-fig6.jpg) and the [article](https://elifesciences.org/articles/40048). The preceding H4 instructions for algo36 cover the additional checks on Figures 2 and 4 of this paper.
+
+```sh
+python algo37_matched_recovery_20261228_203734.py elife-40048-fig6-data1.xlsx report.json
+```
+
+The script checks the digest and headers, reads the three observations for each of 32 bars and reports means and sample standard errors. Columns D and E give the scrambled RNA controls without and with ApoE4. F through H give three knockdown measurements under ApoE4. For each knockdown, divide its gain over E by the deficit D minus E. Leave out one observation per arm in all 27 combinations to assess sensitivity to individual values without assuming row pairing. These ranges are descriptive.
+
+### 5. What a human checked
+
+No independent human review was performed. Codex inspected the source labels, the comparison lines and the lane numbers. The legend lists lanes 6–7 for three knockdowns. The blot and data show lanes 6–8. The marked comparisons start at lane 1 and end at lanes 2 and 5. Neither line compares a knockdown with the scrambled RNA under ApoE4.
+
+### 6. Other decisions and limitations
+
+Across the twelve knockdown means, the smallest increase over the matched ApoE4 control across the omissions was 62.45 percentage points. The pharmacological comparison used B and C separately. The rat neuron data address surface abundance. They cannot isolate receptor return from uptake or establish an ARF6 effect. We retained the LRP1 and LDLR null findings and left unreported pairwise P values unavailable.
+
+For a retrospective check, we withheld all three knockdown means for one receptor at a time. For each construct we used the median recovery fraction of the other three receptors to predict the held-out gain from its own D minus E deficit. Mean absolute error across twelve held-out means was 1.855 percentage points, compared with 1.864 for the median of the other receptors' raw construct means, 2.017 for the matched reference D and 2.183 for A. Using the drug level C gave 3.792, and transferring the drug recovery fraction (C minus B) divided by (A minus B) gave 5.303. The difference between the best two methods is too small to draw a conclusion from four related panels in one paper. There is no external test or estimate of competition score.
