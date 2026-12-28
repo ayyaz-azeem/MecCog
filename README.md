@@ -46,6 +46,7 @@ One script can run several trials. File numbers are independent of submission co
 | [algo32_organoid_elisa_contrasts_20261227_203245.py](algo32_organoid_elisa_contrasts_20261227_203245.py) | Check organoid ELISA contrasts against source data. |
 | [algo33_astrocyte_lipophagy_comparison_20261227_231038.py](algo33_astrocyte_lipophagy_comparison_20261227_231038.py) | Compare astrocyte lipophagy across backgrounds and units. |
 | [algo34_lipophagy_panel_extraction_20261227_231038.py](algo34_lipophagy_panel_extraction_20261227_231038.py) | Extract the supplementary chart and captions for the lipophagy analysis. |
+| [algo35_organoid_ancova_20261228_140625.py](algo35_organoid_ancova_20261228_140625.py) | Reconstruct adjusted organoid ApoE contrasts and check published correlations. |
 
 ## H1 evidence review
 
@@ -727,3 +728,42 @@ The verification trial read the genotype headers and counted numeric entries wit
 Five matched contrasts were checked across KOLF2.1J and BIONi037A. Direction agreed in four for both means and medians. All four used APOE2 as the comparator. The key APOE4 versus APOE3 contrast reversed. At baseline p62 overlap with lipid droplets was higher with APOE4 in 5C and lower in S7B. This marker can reflect either recruitment or clearance. We drew no formal interaction conclusion. S8P has six numeric observations per arm while the S8O–P legend gives five. It contributes only to the descriptive check, with no submission row based on it.
 
 In 5F the 42 h values relative to 24 h are fractions. S7H gives percentages. We converted 5F to percent, retained observations above 100% in S7H and recomputed the means with equal weights for each experiment. Omitting any one experiment from either group separately left a positive APOE4 minus APOE2 gap in both backgrounds. The exposures do not settle the APOE4 versus APOE3 turnover comparison. Only printed values or the legend’s own thresholds were entered for significance.
+
+## December 28, 2026 · H3 version 13
+
+### 1. Who did the work
+
+Team Maan requested a check of the indirect findings. OpenAI Codex reviewed the correction, matched the samples across the source files, reconstructed the statistics and revised three findings from the same study.
+
+### 2. Model and version
+
+OpenAI Codex (GPT-6) reviewed the study. [algo35_organoid_ancova_20261228_140625.py](algo35_organoid_ancova_20261228_140625.py) uses Python 3.14.0, PyMuPDF 1.28.0, openpyxl 3.1.5, NumPy 2.3.4 and SciPy 1.17.1.
+
+### 3. How papers were found
+
+The starting point was [Zhao et al.](https://doi.org/10.1038/s41467-020-19264-0). A search by DOI and figure led to the [author correction](https://doi.org/10.1038/s41467-021-23081-4). It corrects the y-axis in Fig. 5b to formic acid (FA). It makes no change to the genotype P value. We screened [references](https://www.ebi.ac.uk/europepmc/webservices/rest/MED/33139712/references?format=json&pageSize=1000) and [citing titles](https://www.ebi.ac.uk/europepmc/webservices/rest/MED/33139712/citations?format=json&pageSize=1000) and searched for human organoid studies of APOE isoforms and endolysosomal aggregation. This limited search yielded no additional verified direct comparison for H3.
+
+### 4. How to reproduce the checks
+
+Download the original [source workbook](https://pmc-oa-opendata.s3.amazonaws.com/PMC7608683.1/41467_2020_19264_MOESM6_ESM.xlsx) and [supplement](https://pmc-oa-opendata.s3.amazonaws.com/PMC7608683.1/41467_2020_19264_MOESM1_ESM.pdf). The script checks both file digests. Compare with [Fig. 5 on page 7](https://www.nature.com/articles/s41467-020-19264-0.pdf#page=7) and Supplementary Fig. 4D on page 5 of the supplement.
+
+```sh
+python algo35_organoid_ancova_20261228_140625.py 41467_2020_19264_MOESM6_ESM.xlsx 41467_2020_19264_MOESM1_ESM.pdf checks.json
+```
+
+Join Supplementary Table 1 to Fig.S4D and Fig.5A–B by cell line, normalizing leading zeros in the mc identifiers. Check all four group labels and require one observation per line in each assay. Fit genotype, diagnosis and their interaction with either no covariates or the three specified in the legend (sex, sampling age and iPSC source). Coding each factor as −0.5 or +0.5 gives equal weight to both diagnoses in the genotype contrast. Verify each coefficient test with a separate nested-model F test. Report classical two-sided 95% intervals with 13 residual degrees of freedom in the adjusted model. For Fig. 7g, the leave-one-pool-out calculation comes from [algo32](algo32_organoid_elisa_contrasts_20261227_203245.py), under the H3 version 12 instructions.
+
+### 5. What a human checked
+
+No independent human reviewed these changes. Codex checked the two revised excerpts against the published caption and checked the plotted values against the source workbook. The two retrospective trials use published values from the same study. Neither estimates competition performance.
+
+### 6. Other decisions and limitations
+
+**Trial 1.** Across the four assays, adjusted ANCOVA reproduced 11 of 12 printed P values at their stated precision. The unadjusted factorial model reproduced 0 of 12. Mean absolute errors were 0.01477 and 0.16412. The unmatched value is the Fig. 5b genotype test. The caption gives 0.641 and the reconstruction gives 0.4641. Both are nonsignificant. The reason for the difference is unresolved. The workbook keeps 0.641 in the reported P field. Both adjusted estimates below are our calculations across diagnoses. The workbook’s effect ratios describe unadjusted control means.
+
+| Week 12 ApoE fraction | Adjusted E4 minus E3, pg/mg | 95% interval, pg/mg | Range after omitting one line, pg/mg |
+| --- | ---: | ---: | ---: |
+| RIPA soluble | +294.6 | +29.2 to +560.1 | +222.3 to +356.8 |
+| FA insoluble | +11.0 | −20.6 to +42.6 | +2.3 to +19.8 |
+
+**Trial 2.** The script verifies that each of the 80 ApoE values reused in Fig. 5c–f matches its line and fraction in Fig. 5a–b. It then compares Spearman and Pearson correlations with all six coefficient and P pairs in Fig. 5c–h. After checking transcriptions against the publisher PDF, Spearman reproduced 4/6 complete pairs and Pearson 0/6. The two residual differences were the 5d coefficient (0.4737 versus 0.4730) and 5e P (0.6001 versus 0.6010). The correlations do not locate ApoE within endolysosomes. Fractionation cannot establish aggregate structure, and no directness class was upgraded.
