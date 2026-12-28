@@ -47,6 +47,7 @@ One script can run several trials. File numbers are independent of submission co
 | [algo33_astrocyte_lipophagy_comparison_20261227_231038.py](algo33_astrocyte_lipophagy_comparison_20261227_231038.py) | Compare astrocyte lipophagy across backgrounds and units. |
 | [algo34_lipophagy_panel_extraction_20261227_231038.py](algo34_lipophagy_panel_extraction_20261227_231038.py) | Extract the supplementary chart and captions for the lipophagy analysis. |
 | [algo35_organoid_ancova_20261228_140625.py](algo35_organoid_ancova_20261228_140625.py) | Reconstruct adjusted organoid ApoE contrasts and check published correlations. |
+| [algo36_receptor_figure_audit_20261228_170656.py](algo36_receptor_figure_audit_20261228_170656.py) | Check ApoER2 binding, surface return, error bars and comparison brackets. |
 
 ## H1 evidence review
 
@@ -767,3 +768,45 @@ No independent human reviewed these changes. Codex checked the two revised excer
 | FA insoluble | +11.0 | −20.6 to +42.6 | +2.3 to +19.8 |
 
 **Trial 2.** The script verifies that each of the 80 ApoE values reused in Fig. 5c–f matches its line and fraction in Fig. 5a–b. It then compares Spearman and Pearson correlations with all six coefficient and P pairs in Fig. 5c–h. After checking transcriptions against the publisher PDF, Spearman reproduced 4/6 complete pairs and Pearson 0/6. The two residual differences were the 5d coefficient (0.4737 versus 0.4730) and 5e P (0.6001 versus 0.6010). The correlations do not locate ApoE within endolysosomes. Fractionation cannot establish aggregate structure, and no directness class was upgraded.
+
+## December 28, 2026 · H4 version 12
+
+### 1. Who did the work
+
+Team Maan set the research objective. OpenAI Codex checked the illustrations, captions and source files and revised the interpretation of ApoER2 binding and trafficking.
+
+### 2. Model and version
+
+OpenAI Codex (GPT-6) reviewed the sources. [algo36_receptor_figure_audit_20261228_170656.py](algo36_receptor_figure_audit_20261228_170656.py) uses Python 3.14.0, Pillow 11.3.0, openpyxl 3.1.5, NumPy 2.3.4 and SciPy 1.17.1. It reads two previously published functions from [algo07](algo07_h1_bracket_detection_20261224_122810.py) and [algo12](algo12_h4_edge_consensus_20261224_122810.py) in this directory. Keep the three scripts together.
+
+### 3. How papers were found
+
+We searched for APOE isoform effects on receptor dissociation, surface return and uptake, and screened [98 citing titles](https://www.ebi.ac.uk/europepmc/webservices/rest/MED/30375977/citations?pageSize=1000&format=json) and [81 references](https://www.ebi.ac.uk/europepmc/webservices/rest/MED/30375977/references?pageSize=1000&format=json) for [Xian et al.](https://elifesciences.org/articles/40048). The [sortilin study](https://pmc.ncbi.nlm.nih.gov/articles/PMC12638250/) cites earlier work for the recycling mechanism. The [endothelial study](https://pmc.ncbi.nlm.nih.gov/articles/PMC12915945/) addresses insulin transport. Neither established an additional direct test of tighter receptor binding causing impaired recycling in human brain cells. This was a limited screen.
+
+### 4. How to reproduce the checks
+
+Save these five original PMC files under their original names in a directory called `inputs`. Use the [article text](https://pmc-oa-opendata.s3.amazonaws.com/PMC6261251.1/PMC6261251.1.txt) for the excerpts and assay descriptions.
+
+- [Figure 1 data](https://pmc-oa-opendata.s3.amazonaws.com/PMC6261251.1/elife-40048-fig1-data1.xlsx)
+- [Figure 2 data](https://pmc-oa-opendata.s3.amazonaws.com/PMC6261251.1/elife-40048-fig2-data1.xlsx) and [Figure 2 image](https://pmc-oa-opendata.s3.amazonaws.com/PMC6261251.1/elife-40048-fig2.jpg)
+- [Figure 4 data](https://pmc-oa-opendata.s3.amazonaws.com/PMC6261251.1/elife-40048-fig4-data1.xlsx) and [Figure 4 image](https://pmc-oa-opendata.s3.amazonaws.com/PMC6261251.1/elife-40048-fig4.jpg)
+
+```sh
+python algo36_receptor_figure_audit_20261228_170656.py inputs receptor_checks.json
+```
+
+The script verifies all five digests. It matches Fig. 2C by receptor name because the plot and source rows differ in order. For each triplicate, it compares the sample standard deviation and standard error with the distance from the bar top to the upper cap. It also checks which groups the comparison marks connect. The group numbers run from left to right within each panel. Star counts are read from the figure.
+
+### 5. What a human checked
+
+There was no independent human review. Codex checked the figures and the source tables. The graphics were visible during development. The comparisons below are retrospective checks on one paper. They give no estimate of competition performance.
+
+### 6. Other decisions and limitations
+
+**Error bars.** Using the same bar tops from algo12, we compared following a single central pixel column against measuring both sides of the horizontal cap. The latter subtracts ink outside the cap to reject longer lines. For the 15 bars in Fig. 2C, mean absolute error against the source SEM fell from 0.229 to 0.078 percentage points. For the two bars in Fig. 2E the respective errors were 4.66 and 4.48 points. The cap estimates there were closer to SD (1.13 points mean absolute error) although the legend specifies SEM. This small raster comparison cannot identify the cause. We used the triplicates to calculate SEM and kept the published significance threshold.
+
+**Comparison marks.** The baseline required vertical strokes at both ends. A second scan also accepts thin flat lines with an annotation above the midpoint and whitespace below. Across panels 2C, 2E, 2G, 4C and 4G the baseline found 11 of 12 reference pairs with one false positive. The combined scan found all 12 with one false positive. Exactly matched panels rose from three to four of five. Both detected a spurious 3–4 pair in 4C. The 2E line connects E3 with E4, whereas the two 2C brackets compare each isoform against control. The latter cannot supply an E4 versus E3 P value.
+
+**Interpretation.** The five positive concentrations in 1B give E4/E3 signal ratios from 0.86 to 1.16. They do not establish a dissociation constant. The 2E co-precipitation gap was positive after removing any one value from each arm, with all nine differences between 42.35 and 63.65 percentage points. The pooled two-sided t test gave 0.00427. Assuming row pairing gave 0.00661 as a sensitivity check only. The reported two-star threshold is retained. Figure 2A and the Results differ on the time before Reelin. Both give 30 minutes after Reelin.
+
+At 0, 1, 3 and 10 µM inhibitor, the E4 minus E3 surface differences in 4E were −49.93, −12.50, +7.93 and −2.43 percentage points. These are descriptive means. No interaction P was imputed. Initial binding, co-recovery and surface abundance answer different questions. The rat neuron measurements remain indirect. Strength was revised from 2 to 3 for the surface and co-recovery findings because internalization or clearance could also affect these endpoints.
