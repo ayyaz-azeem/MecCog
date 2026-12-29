@@ -51,6 +51,7 @@ One script can run several trials. File numbers are independent of submission co
 | [algo37_matched_recovery_20261228_203734.py](algo37_matched_recovery_20261228_203734.py) | Compare matched controls and test receptor recovery estimates on withheld data. |
 | [algo38_contrast_rounding_20261229_064217.py](algo38_contrast_rounding_20261229_064217.py) | Check percentage denominators and group assignments using rounding intervals. |
 | [algo39_endosome_quantiles_20261229_064344.py](algo39_endosome_quantiles_20261229_064344.py) | Compare endosomal ratio quantiles in two renderings of Figure 5F. |
+| [algo40_omnibus_rounding_audit_20261229_140831.py](algo40_omnibus_rounding_audit_20261229_140831.py) | Test whether rounded group statistics and sample counts can reproduce published ANOVA results. |
 
 ## H1 evidence review
 
@@ -886,3 +887,44 @@ No independent human review was performed. Codex inspected both studies and used
 The printed point estimates reproduced 4 of 11 caption percentages at the reported precision. Allowing for rounding made 9 of 11 compatible. Using the comparator alone as denominator gave zero compatible values. In Figure 4H the KO and E4 percentages are consistent with exchanging their assignments. The source cannot resolve which quantities were misassigned. Both LysoTracker contrasts in 4J and 4K were compatible as printed. The published differences of 35.6% and 19.8% correspond to decreases of about 30.4% and 18.1% when expressed relative to the displayed E3 means. The two normalizations answer different questions.
 
 For the 12 quartile and median positions, mean absolute disagreement fell from 0.00575 to 0.00160 fluorescence ratio units. For seven readable whiskers it fell from 0.00447 to 0.00241. The remaining lower whisker meets the zero line. Across the two methods and two images, the one-pixel sensitivity ranges were decreases of 6.5–16.7% and 15.3–24.8% for pairs 1 and 2. These are reading tolerances only. The lower ratios in both pairs indicate higher inferred endosomal pH with APOE4, opposing H1. The genotype test covers both pairs. No pair-specific P or calibration to absolute pH was inferred.
+
+## December 29, 2026 · H5 version 14
+
+### 1. Who did the work
+
+Team Maan set the objective. OpenAI Codex reviewed the primary papers and supplements, checked the plotted groups and compared printed summary statistics with published tests.
+
+### 2. Model and version
+
+OpenAI Codex (GPT-6) used [algo40_omnibus_rounding_audit_20261229_140831.py](algo40_omnibus_rounding_audit_20261229_140831.py) with Python 3.14.0 and PyMuPDF 1.28.0. The earlier [percentage check](algo38_contrast_rounding_20261229_064217.py) uses the same article text.
+
+### 3. How papers were found
+
+We searched for human APOE3 versus APOE4 studies of lipid loading, lysosomal degradation, autophagy and rescue in astrocytes, neurons and microglia. We also screened Europe PMC titles linked to [Nyberg et al.](https://europepmc.org/article/MED/40675218), [the astrocyte cholesterol study](https://europepmc.org/article/MED/37777962) and [the miBrain study](https://europepmc.org/article/MED/42636814). Use the Europe PMC citation and reference queries in the preceding H1 section with IDs 40675218, 37777962 and 42636814. They returned 97 citing records and 245 references before deduplication.
+
+For example, [the human neuron and astrocyte study](https://pmc.ncbi.nlm.nih.gov/articles/PMC13003211/) impaired cholesterol transport to induce lipid loading. This reverses the direction of the H5 test. The [autophagy study](https://pmc.ncbi.nlm.nih.gov/articles/PMC8917355/) tested flux in HEK293 cells. [Human microglial proteomics](https://pmc.ncbi.nlm.nih.gov/articles/PMC13655218/) identified proteins associated with lysosomal activity. This limited search did not verify a new causal test of H5 in human brain cells.
+
+### 4. How to reproduce the checks
+
+Save the original [PMC text](https://pmc-oa-opendata.s3.amazonaws.com/PMC12357307.1/PMC12357307.1.txt) and [supplement](https://pmc-oa-opendata.s3.amazonaws.com/PMC12357307.1/mmc1.pdf) without resaving or converting them. Both scripts verify their input digests. See also the [article PDF](https://pmc-oa-opendata.s3.amazonaws.com/PMC12357307.1/PMC12357307.1.pdf) on pages 8–9 and 11–12. Supplement pages 3–4 show the panels and captions. Pages 7–8 list the corresponding group means and SDs.
+
+```sh
+python algo38_contrast_rounding_20261229_064217.py PMC12357307.1.txt contrasts.json
+python algo40_omnibus_rounding_audit_20261229_140831.py PMC12357307.1.txt mmc1.pdf omnibus.json
+```
+
+The new check enumerates all group sizes allowed by a caption. For each choice it first calculates the ordinary three-group ANOVA P using the displayed means and SDs. A second calculation lets each statistic vary within half a unit in its last printed place. The maximum between-group sum of squares occurs at a corner of the resulting box. To find the minimum, the script projects a common center onto the three intervals and locates its weighted mean by bisection. It combines these limits with the extremes of the pooled within-group variation. The calculation assumes independent groups and allows printed values to vary separately. This can overstate the range for normalized data.
+
+### 5. What a human checked
+
+There was no independent human review. Codex inspected the figures, labels, sample counts and significance marks. Counts inferred from dots are approximate. The fixed panel labels and counts are recorded in the script. The analysis is retrospective. Raw observations were unavailable.
+
+### 6. Other decisions and limitations
+
+Across 13 selected panels, the printed means and SDs alone did not reproduce any P at its exact printed precision for the caption counts. The rounding intervals accommodated nine. A check using other panels’ distinct P labels accepted 36 of 154 reassignments, versus 2 of 154 with point estimates. Compatibility is a weak consistency check. It cannot validate an individual P. The four unresolved panels were 6J, S3X, S3Y and S4C.
+
+The joint caption for 6I–J gives 7–8 embryos per group. The plotted subset in 6J appears to contain 7 knockout, 5 E3 and 5 E4 observations. Those counts give an approximate P of 0.000468, consistent with the reported 0.0005. The outcome-based selection limits interpretation. For 6L the E4 plot appears to contain six points despite the stated range of 4–5. The exact count remains unresolved.
+
+In 4H, the reported E4 and knockout differences versus E3 are 20% and 17.8%. The means imply 17.9% and 20.1% using the paper’s definition. Exchanging the percentages would reconcile them within rounding. This does not identify the original error. We retained the published assignments and P values and documented the discrepancy.
+
+The supplement adds three null comparisons. After cholesterol loading at day 18, E4 had about 52% of the E3 mean DQ-BSA signal, with a three-group P of 0.18. At day 25 without loading, the group tests for signal per somatic punctum and integrated dendritic signal gave P values of 0.309 and 0.334. These endpoints limit the interpretation of the lower total somatic signal. No pairwise P, evidence of equivalence or human causal mechanism was inferred.
