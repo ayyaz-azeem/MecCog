@@ -49,6 +49,8 @@ One script can run several trials. File numbers are independent of submission co
 | [algo35_organoid_ancova_20261228_140625.py](algo35_organoid_ancova_20261228_140625.py) | Reconstruct adjusted organoid ApoE contrasts and check published correlations. |
 | [algo36_receptor_figure_audit_20261228_170656.py](algo36_receptor_figure_audit_20261228_170656.py) | Check ApoER2 binding, surface return, error bars and comparison brackets. |
 | [algo37_matched_recovery_20261228_203734.py](algo37_matched_recovery_20261228_203734.py) | Compare matched controls and test receptor recovery estimates on withheld data. |
+| [algo38_contrast_rounding_20261229_064217.py](algo38_contrast_rounding_20261229_064217.py) | Check percentage denominators and group assignments using rounding intervals. |
+| [algo39_endosome_quantiles_20261229_064344.py](algo39_endosome_quantiles_20261229_064344.py) | Compare endosomal ratio quantiles in two renderings of Figure 5F. |
 
 ## H1 evidence review
 
@@ -845,3 +847,42 @@ No independent human review was performed. Codex inspected the source labels, th
 Across the twelve knockdown means, the smallest increase over the matched ApoE4 control across the omissions was 62.45 percentage points. The pharmacological comparison used B and C separately. The rat neuron data address surface abundance. They cannot isolate receptor return from uptake or establish an ARF6 effect. We retained the LRP1 and LDLR null findings and left unreported pairwise P values unavailable.
 
 For a retrospective check, we withheld all three knockdown means for one receptor at a time. For each construct we used the median recovery fraction of the other three receptors to predict the held-out gain from its own D minus E deficit. Mean absolute error across twelve held-out means was 1.855 percentage points, compared with 1.864 for the median of the other receptors' raw construct means, 2.017 for the matched reference D and 2.183 for A. Using the drug level C gave 3.792, and transferring the drug recovery fraction (C minus B) divided by (A minus B) gave 5.303. The difference between the best two methods is too small to draw a conclusion from four related panels in one paper. There is no external test or estimate of competition score.
+
+## December 29, 2026 · H1 version 11
+
+### 1. Who did the work
+
+Team Maan set the research question. OpenAI Codex reviewed the articles, checked the definition of each contrast and read the endothelial plots at two resolutions.
+
+### 2. Model and version
+
+OpenAI Codex (GPT-6) used Python 3.14.0. [algo38_contrast_rounding_20261229_064217.py](algo38_contrast_rounding_20261229_064217.py) uses the standard library. [algo39_endosome_quantiles_20261229_064344.py](algo39_endosome_quantiles_20261229_064344.py) uses PyMuPDF 1.28.0, Pillow 11.3.0 and NumPy 2.3.4.
+
+### 3. How papers were found
+
+We searched for APOE3 and APOE4 with endosomal pH, acidification, pHrodo and LysoSensor in human brain cells. We screened Europe PMC titles linked to the [endothelial](https://europepmc.org/article/MED/40845853), [neuronal](https://europepmc.org/article/MED/36825945) and [lysosomal proteomics](https://europepmc.org/article/MED/41103078) papers. The searches returned 81 citing records and 309 references before deduplication. To repeat, replace ID in `https://www.ebi.ac.uk/europepmc/webservices/rest/MED/ID/citations?format=json&pageSize=1000` with 40845853, 36825945 or 41103078 and repeat using `references` in place of `citations`. Counts may change.
+
+The [microglial study](https://pmc.ncbi.nlm.nih.gov/articles/PMC13622849/) used pHrodo to track uptake. In the [astrocyte study](https://pmc.ncbi.nlm.nih.gov/articles/PMC13228211/) our text search found no direct endosomal pH comparison. The screen did not establish another direct human measurement.
+
+### 4. How to reproduce the checks
+
+Save the original [mouse neuron article text](https://pmc-oa-opendata.s3.amazonaws.com/PMC12357307.1/PMC12357307.1.txt), [endothelial PDF](https://pmc-oa-opendata.s3.amazonaws.com/PMC12447338.1/PMC12447338.1.pdf) and [Figure 5 JPEG](https://pmc-oa-opendata.s3.amazonaws.com/PMC12447338.1/gr5.jpg) without conversion. The scripts verify their digests. Read the [supplement](https://pmc-oa-opendata.s3.amazonaws.com/PMC12447338.1/mmc1.pdf) on pages 4 and 19 for the cell pairs and how the investigators combined the two signals.
+
+```sh
+python algo38_contrast_rounding_20261229_064217.py PMC12357307.1.txt contrasts.json
+python algo39_endosome_quantiles_20261229_064344.py PMC12447338.1.pdf gr5.jpg quantiles.json
+```
+
+**Percentage differences.** The mouse study defines mean difference using the average of the two groups as the denominator. The first script reads the figures in caption order and compares each printed percentage with the result from the printed means. It then allows each number half a unit in its last printed place. It tests alternative assignments only within panels that report multiple comparisons. It never changes P values.
+
+**Endothelial ratios.** The second script reads Figure 5F from PDF page 10 and the separate JPEG. Each rendering has its own five tick marks. A baseline uses pixels with all three color channels below 95. The alternative weights strokes by darkness, requires broad horizontal coverage for quartiles and uses the narrower cap width for whiskers. Manual coordinates select the axes and groups. Moving each median by up to one pixel in either direction with fixed axes tests how sensitive the relative changes are to line position.
+
+### 5. What a human checked
+
+No independent human review was performed. Codex inspected both studies and used the visible plots to refine the scan boundaries. The two images represent the same experiment. Their agreement measures consistency across renderings. Absolute accuracy and competition performance remain unknown.
+
+### 6. Other decisions and limitations
+
+The printed point estimates reproduced 4 of 11 caption percentages at the reported precision. Allowing for rounding made 9 of 11 compatible. Using the comparator alone as denominator gave zero compatible values. In Figure 4H the KO and E4 percentages are consistent with exchanging their assignments. The source cannot resolve which quantities were misassigned. Both LysoTracker contrasts in 4J and 4K were compatible as printed. The published differences of 35.6% and 19.8% correspond to decreases of about 30.4% and 18.1% when expressed relative to the displayed E3 means. The two normalizations answer different questions.
+
+For the 12 quartile and median positions, mean absolute disagreement fell from 0.00575 to 0.00160 fluorescence ratio units. For seven readable whiskers it fell from 0.00447 to 0.00241. The remaining lower whisker meets the zero line. Across the two methods and two images, the one-pixel sensitivity ranges were decreases of 6.5–16.7% and 15.3–24.8% for pairs 1 and 2. These are reading tolerances only. The lower ratios in both pairs indicate higher inferred endosomal pH with APOE4, opposing H1. The genotype test covers both pairs. No pair-specific P or calibration to absolute pH was inferred.
