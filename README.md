@@ -52,6 +52,7 @@ One script can run several trials. File numbers are independent of submission co
 | [algo38_contrast_rounding_20261229_064217.py](algo38_contrast_rounding_20261229_064217.py) | Check percentage denominators and group assignments using rounding intervals. |
 | [algo39_endosome_quantiles_20261229_064344.py](algo39_endosome_quantiles_20261229_064344.py) | Compare endosomal ratio quantiles in two renderings of Figure 5F. |
 | [algo40_omnibus_rounding_audit_20261229_140831.py](algo40_omnibus_rounding_audit_20261229_140831.py) | Test whether rounded group statistics and sample counts can reproduce published ANOVA results. |
+| [algo41_replicate_pairing_audit_20261229_170834.py](algo41_replicate_pairing_audit_20261229_170834.py) | Check which test, scale and replicate order reproduce published proteomics P values. |
 
 ## H1 evidence review
 
@@ -928,3 +929,44 @@ The joint caption for 6I–J gives 7–8 embryos per group. The plotted subset i
 In 4H, the reported E4 and knockout differences versus E3 are 20% and 17.8%. The means imply 17.9% and 20.1% using the paper’s definition. Exchanging the percentages would reconcile them within rounding. This does not identify the original error. We retained the published assignments and P values and documented the discrepancy.
 
 The supplement adds three null comparisons. After cholesterol loading at day 18, E4 had about 52% of the E3 mean DQ-BSA signal, with a three-group P of 0.18. At day 25 without loading, the group tests for signal per somatic punctum and integrated dendritic signal gave P values of 0.309 and 0.334. These endpoints limit the interpretation of the lower total somatic signal. No pairwise P, evidence of equivalence or human causal mechanism was inferred.
+
+## December 29, 2026 · H3 version 14
+
+### 1. Who did the work
+
+Team Maan set the research question. OpenAI Codex reviewed the experiments, checked the source tables and figures, and wrote the statistical verification code.
+
+### 2. Model and version
+
+OpenAI Codex (GPT-6) used [algo41_replicate_pairing_audit_20261229_170834.py](algo41_replicate_pairing_audit_20261229_170834.py), version 1, with Python 3.14.0, openpyxl 3.1.5, NumPy 2.3.4 and SciPy 1.17.1. It extends the [accession check](algo05_h3_protein_accession_match_20261224_112131.py) to the P values. The test uses no trained weights.
+
+### 3. How papers were found
+
+We searched for APOE4 versus APOE3 aggregation, self-association, oligomers and insoluble protein in endosomes or lysosomes of human neurons, astrocytes and microglia. We screened titles in Europe PMC [references](https://www.ebi.ac.uk/europepmc/webservices/rest/MED/34982109/references?format=json&pageSize=1000) and [citations](https://www.ebi.ac.uk/europepmc/webservices/rest/MED/34982109/citations?format=json&pageSize=1000) for PMIDs 34982109, 39419029, 28684412, 31641056 and 39532095 by substituting the PMID in each URL. These returned 378 references and 380 citations before deduplication. We checked selected primary records. [Hatters et al.](https://pubmed.ncbi.nlm.nih.gov/16890957/) described aggregation in vitro, and the [human microglia study](https://pubmed.ncbi.nlm.nih.gov/40457456/) measured lysosomal dysfunction. Neither abstract establishes isoform-specific aggregation inside human brain-cell lysosomes. No new paper was added.
+
+### 4. How to obtain the full text and reproduce the checks
+
+Use the PMC articles for [Krogsaeter et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC12758178/) and [Fote et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC8917355/). Download [Table S1](https://pmc-oa-opendata.s3.amazonaws.com/PMC12758178.1/KAUP_A_2576613_SM9712.xlsx) and the [Fote supplement](https://pmc-oa-opendata.s3.amazonaws.com/PMC8917355.1/joces-135-258687-s1.pdf). The original Table S1 SHA-256 is `576598ebe177bbb084a62b1abb4c9668fa817b46252774cf1ccfd3ce208bd818`.
+
+```sh
+python -m pip install openpyxl==3.1.5 numpy==2.3.4 scipy==1.17.1
+python algo41_replicate_pairing_audit_20261229_170834.py KAUP_A_2576613_SM9712.xlsx pairing.json
+```
+
+Use S1D and S1E in their original order after removing headers. Require a matching nonmissing symbol and join S1A by accession. Select tagged untreated triplicates by their column headers. Convert S1A from log2 to linear intensity and keep S1D in TMEM192-normalized linear units. Require six positive values and agreement with the published log2 ratio of arithmetic means within 0.000001. Compare the reported negative log10 P with two-sided tests to within 0.0000001. For each scale, test Welch, pooled variance and all six possible column pairings. APOE was examined first and excluded from comparison counts.
+
+For P02649 check S1A row 287, S1D row 1244 and S1E row 1242. For the separate bafilomycin condition use the [table extractor](algo27_table_span_extraction_20261227_033621.py) with PyMuPDF installed. Call `span(path, "D", 1244, "GHIJKLMNO")` with the original XLSX path. In this contiguous excerpt the first and last triplets are treated E3 and E4. The middle triplet is untreated E4. In Fote compare Fig. 3A–B with Table S5 on supplementary PDF p. 16 and Fig. S6B on p. 9 with Table S5 on p. 17. [rebuild.mjs](rebuild.mjs) allows more height for the accumulated model history.
+
+### 5. What a human checked
+
+No independent human verification was recorded for this revision (0 of 7 affected findings). Codex checked all seven against the article text, source numbers or figures. The workbook and local verification records remain separate from the public code.
+
+### 6. Other decisions and limitations
+
+The linear paired test in the published order reproduced 4,463 of 4,463 eligible non-APOE comparisons. Counts were 1,095 whole-cell and 1,130 lysosomal comparisons against E3, plus 1,130 and 1,108 against the parental line. The other 15 settings each matched zero at the stated precision. These are correlated comparisons from one retrospective dataset. The match establishes numerical consistency. Biological pairing cannot be confirmed from column order alone.
+
+For E4 versus E3, the lysosomal result was 5.258-fold (P = 0.02295) and the whole-cell result was 2.210-fold (P = 0.06452). Across the six possible pairings P ranged from 0.02289 to 0.02647 for lysosomes and 0.04803 to 0.24119 for whole cells. We kept the published values. The quotient of the two folds is 2.379, or 1.250 on the log2 scale. We could not reconcile that calculation with the separate APOE entry of 1.498 in S1F. No interaction P was assigned. The parental line retains mouse Apoe and has measurable P02649 signal despite lacking human APOE, limiting species attribution.
+
+Under bafilomycin the lysosomal E4/E3 ratio of means is 5.252 by our calculation. S1D gives the individual values. We reported their ranges and left the paper's unreported treated fold change and P unavailable. Abundance in engineered mouse cells cannot establish aggregation in human brain cells.
+
+In Fote, the APOE puncta and lysosomes both enlarged. Images were averaged within wells. The native gel shows three lanes per isoform, but S5 specifies three wells for S6A alone among the S6 panels. We left the number of independent samples in S6B unavailable. The extracellular gel cannot resolve intracellular aggregation.

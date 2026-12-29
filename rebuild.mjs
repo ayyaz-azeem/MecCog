@@ -91,7 +91,7 @@ for (const [h, plan] of Object.entries(revisions)) {
   const models = method.getRange('B7');
   models.values = [[models.values[0][0]+'\n'+plan.model]];
   models.format.wrapText = true;
-  method.getRange('A7:C7').format.rowHeight = 314;
+  method.getRange('A7:C7').format.rowHeight = 374;
   book.recalculate();
   await (await SpreadsheetFile.exportXlsx(book)).save(file);
   const saved = await open(file);
