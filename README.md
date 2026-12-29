@@ -53,6 +53,7 @@ One script can run several trials. File numbers are independent of submission co
 | [algo39_endosome_quantiles_20261229_064344.py](algo39_endosome_quantiles_20261229_064344.py) | Compare endosomal ratio quantiles in two renderings of Figure 5F. |
 | [algo40_omnibus_rounding_audit_20261229_140831.py](algo40_omnibus_rounding_audit_20261229_140831.py) | Test whether rounded group statistics and sample counts can reproduce published ANOVA results. |
 | [algo41_replicate_pairing_audit_20261229_170834.py](algo41_replicate_pairing_audit_20261229_170834.py) | Check which test, scale and replicate order reproduce published proteomics P values. |
+| [algo42_chromatic_marker_audit_20261229_200226.py](algo42_chromatic_marker_audit_20261229_200226.py) | Measure colour-coded receptor plots and check their significance labels against the reported t statistics. |
 
 ## H1 evidence review
 
@@ -970,3 +971,44 @@ For E4 versus E3, the lysosomal result was 5.258-fold (P = 0.02295) and the whol
 Under bafilomycin the lysosomal E4/E3 ratio of means is 5.252 by our calculation. S1D gives the individual values. We reported their ranges and left the paper's unreported treated fold change and P unavailable. Abundance in engineered mouse cells cannot establish aggregation in human brain cells.
 
 In Fote, the APOE puncta and lysosomes both enlarged. Images were averaged within wells. The native gel shows three lanes per isoform, but S5 specifies three wells for S6A alone among the S6 panels. We left the number of independent samples in S6B unavailable. The extracellular gel cannot resolve intracellular aggregation.
+
+## December 29, 2026 · H4 version 13
+
+### 1. Who did the work
+
+Team Maan selected the question. OpenAI Codex traced citations, compared receptor experiments and checked the article figures, statistical annotations and supporting data.
+
+### 2. Model and version
+
+OpenAI Codex (GPT-6) used [algo42_chromatic_marker_audit_20261229_200226.py](algo42_chromatic_marker_audit_20261229_200226.py), version 1, with Python 3.14.0, NumPy 2.3.4, Pillow 11.3.0, PyMuPDF 1.28.0 and SciPy 1.17.1. No fitted parameters or downloaded weights were used.
+
+### 3. How papers were found
+
+Search terms combined APOE3 and APOE4 with insulin receptor, sortilin, ApoER2, affinity, endosomal retention, human neurons, iPSC and receptor recycling. We traced Europe PMC [references](https://www.ebi.ac.uk/europepmc/webservices/rest/MED/28957663/references?format=json&pageSize=1000) and [citing records](https://www.ebi.ac.uk/europepmc/webservices/rest/MED/28957663/citations?format=json&pageSize=1000) for PMIDs 28957663, 32588544 and 38217595 by replacing the PMID in each link. The first paper cites [Chan et al.](https://doi.org/10.1038/srep13842). Their measurements point in the opposite direction from the solution binding experiment in [Zhao et al.](https://doi.org/10.1016/j.neuron.2017.09.003). A later [human study](https://pubmed.ncbi.nlm.nih.gov/29450841/) reported a comparison among Alzheimer cases. We could not verify that study's full panels and excluded it.
+
+### 4. How to obtain the full text and reproduce the checks
+
+Read [Chan](https://pmc.ncbi.nlm.nih.gov/articles/PMC4561911/) and download the [article PDF](https://pmc-oa-opendata.s3.amazonaws.com/PMC4561911.1/PMC4561911.1.pdf), [Figure 4](https://pmc-oa-opendata.s3.amazonaws.com/PMC4561911.1/srep13842-f4.jpg) and [supplementary PDF](https://pmc-oa-opendata.s3.amazonaws.com/PMC4561911.1/srep13842-s1.pdf). Save the three original files under their original names in a directory called `inputs`. The script checks their hashes.
+
+```sh
+python -m pip install numpy==2.3.4 Pillow==11.3.0 PyMuPDF==1.28.0 scipy==1.17.1
+python algo42_chromatic_marker_audit_20261229_200226.py inputs markers.json
+```
+
+The reference for 24 markers in panels 4A and 4C is the midpoint of the coloured extent in the 2475 × 1729 graphic embedded on PDF page 6. The input is the 787 × 550 JPEG. Fit a linear scale to the marked y ticks in each rendering and use categorical x positions. The baseline adapts [algo06](algo06_h3_pellet_marker_detection_20261224_112131.py) by weighting the excess of the target channel over the other two, with a 45-level cutoff. The candidate uses those colour positions to isolate each symbol, excludes its central error bar and refines the centre using the red-channel deficit. Divide E4 by E3 within each matched dose. In [Fig. 3B](https://pmc-oa-opendata.s3.amazonaws.com/PMC4561911.1/srep13842-f3.jpg), read each grey bar relative to the white bar at the same age.
+
+Check all 18 printed t statistics on supplement p. 3 against the manually read stars in 4A–C. Allow half a unit in the last digit. The diagnostic assumes two independent groups of four, equal variances and two tails (6 degrees of freedom). A star denotes P below 0.05 and two denote P below 0.001 in this figure. The script reports intervals conditional on those assumptions. It leaves unmarked comparisons unclassified.
+
+For [Zhao](https://pmc.ncbi.nlm.nih.gov/articles/PMC5621659/), check [Fig. 5](https://cdn.ncbi.nlm.nih.gov/pmc/blobs/2a6e/5621659/bce1da2f7af7/nihms907120f5.jpg), [Fig. 6](https://cdn.ncbi.nlm.nih.gov/pmc/blobs/2a6e/5621659/60847e72bc63/nihms907120f6.jpg) and [Figs. S8–S9](https://ars.els-cdn.com/content/image/1-s2.0-S0896627317307912-mmc1.pdf#page=9). Use the labelled ordinates for the estimates. The washout denominator in S8B is the time-zero signal. S8A and S9 use the maximal signal. For the E3–E4 contrast in S9 use the hash mark at 60 minutes. The star concerns the insulin-only control.
+
+### 5. What a human checked
+
+No independent human review was recorded for this revision (0 of 14 affected findings). Codex checked the source passages and figure locations for all 14.
+
+### 6. Other decisions and limitations
+
+Both methods placed all 24 markers within one JPEG pixel of the reference. Mean absolute error in absorbance units was 0.000944 for the baseline and 0.001035 for the candidate. We kept the baseline estimates. The reference is another rendering of the same data. This retrospective test cannot assess biological accuracy.
+
+Eight of 15 starred comparisons did not meet the stated bound under the assumed test. They were 4A at 0 and 10 nM, 4B at 500 and 1000 nM and 4C at 0, 10, 150 and 500 nM. Panel B measures amyloid beta. Only A and C contribute receptor measurements. At 0 nM in A, t = 3.365 implies P near 0.015 under these assumptions despite two stars. We kept the legend's bound and flagged the discrepancy. The Results and Methods also describe different orders for peptide incubation and capture.
+
+Chan detected less insulin receptor with E4 in mouse brain lysate. In the 78-week APP cohort, ApoE itself was also lower, which complicates interpretation. Zhao measured more receptor per unit of E4 in a recombinant system. The apparent binding constants, tissue co-recovery and intracellular time courses address different questions. The human neuroblastoma cells showed greater basal intracellular receptor with E4, no significant isoform difference after insulin stimulation and no significant difference in lysosomal overlap in either condition. None of these experiments establishes the full proposed mechanism in healthy human brain cells.
