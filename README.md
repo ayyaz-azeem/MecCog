@@ -56,6 +56,7 @@ One script can run several trials. File numbers are independent of submission co
 | [algo42_chromatic_marker_audit_20261229_200226.py](algo42_chromatic_marker_audit_20261229_200226.py) | Measure colour-coded receptor plots and check their significance labels against the reported t statistics. |
 | [algo43_sortilin_interval_audit_20261230_111834.py](algo43_sortilin_interval_audit_20261230_111834.py) | Read receptor uptake and recycling means from crowded plots and check the SEM bars. |
 | [algo44_lrp4_cap_symmetry_20261230_140213.py](algo44_lrp4_cap_symmetry_20261230_140213.py) | Check LRP4 binding and recover plotted means and SEMs from both error-bar caps. |
+| [algo45_astrocyte_radial_contrast_20261230_170649.py](algo45_astrocyte_radial_contrast_20261230_170649.py) | Check overlapping markers and measure astrocyte cholesterol, uptake and inhibitor responses. |
 
 ## H1 evidence review
 
@@ -1092,3 +1093,42 @@ No independent human review was recorded for the 12 affected findings. Codex che
 Mean absolute relative error across the four printed statistics was 11.05% for the single-cap baseline and 0.13% for the paired method. For H, the paired reconstruction gave F = 16.80 against 16.84 printed. Across all three band offsets, both methods put the E4/E3 mean ratio between 0.606 and 0.608. These retrospective checks use one figure and do not establish performance on unseen figures. The E3 versus E4 bracket has two stars (P < 0.01). P = 0.0035 is the overall ANOVA. The pairwise procedure is unspecified.
 
 The weaker E4 signal in the LRP4 dot blot limits generalization across receptors. A single binding condition does not determine affinity. In Chow the association assay used HEK293T cells, while the surface observations used human astrocytes. In the LRP1 study kinetic and equilibrium fits share the same data. In Asaro the uptake controls and later recycling experiment address different stages. None establishes that tighter binding caused impaired return in human brain cells.
+
+## December 30, 2026 · H5 version 15
+
+### 1. Who did the work
+
+Team Maan selected the hypothesis. OpenAI Codex retrieved the supplementary measurements, read the labels and captions, and checked whether the plotted values justified a more precise interpretation.
+
+### 2. Model and version
+
+OpenAI Codex (GPT-6) used [algo45_astrocyte_radial_contrast_20261230_170649.py](algo45_astrocyte_radial_contrast_20261230_170649.py), version 1. The program uses Python 3.14.0, PyMuPDF 1.28.0, Pillow 11.3.0, NumPy 2.3.4 and SciPy 1.17.1. It has fixed coordinates for the source images and no trained weights.
+
+### 3. How papers were found
+
+We searched for APOE4 and APOE3 with lysosomal proteolysis, lipid metabolism, cholesterol, ABCA1, astrocyte senescence and microglia. We checked [references](https://www.ebi.ac.uk/europepmc/webservices/rest/MED/39901180/references?format=json&pageSize=1000) and [citing papers](https://www.ebi.ac.uk/europepmc/webservices/rest/MED/39901180/citations?format=json&pageSize=1000) for PMIDs 39901180, 32632205, 37777962 and 42636814. Substitute the PMID in each link. We followed the cholesterol and senescence literature to the [Hugo et al. conference abstract](https://pmc.ncbi.nlm.nih.gov/articles/PMC13837580/). Its human astrocyte comparison specifically includes etoposide. The earlier [ABCA1 study](https://pmc.ncbi.nlm.nih.gov/articles/PMC11792374/) reports different experiments. We did not transfer its sample sizes to the abstract.
+
+### 4. How to obtain the full text and reproduce the checks
+
+Open [Lin et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC6023751/) and [TCW et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC9340815/). Download the [Lin supplement](https://ars.els-cdn.com/content/image/1-s2.0-S0896627318303805-mmc1.pdf) as `Lin-supp.pdf`, [Lin Fig. 3](https://cdn.ncbi.nlm.nih.gov/pmc/blobs/b271/6023751/95e862f9a2a6/nihms971235f3.jpg) as `lin3.jpg` and [TCW Fig. 6](https://cdn.ncbi.nlm.nih.gov/pmc/blobs/8165/9340815/e0d97c362625/nihms-1816616-f0006.jpg) as `tcw6.jpg`. Save the originals without resizing. The program checks the SHA-256 of the embedded image on supplement page 5 and both JPEGs.
+
+```sh
+python -m pip install PyMuPDF==1.28.0 Pillow==11.3.0 numpy==2.3.4 scipy==1.17.1
+python algo45_astrocyte_radial_contrast_20261230_170649.py Lin-supp.pdf lin3.jpg tcw6.jpg radial.json
+```
+
+For quotation checks use the PMC text files for [Lin](https://pmc-oa-opendata.s3.amazonaws.com/PMC6023751.1/PMC6023751.1.txt), [TCW](https://pmc-oa-opendata.s3.amazonaws.com/PMC9340815.1/PMC9340815.1.txt) and [Hugo](https://pmc-oa-opendata.s3.amazonaws.com/PMC13837580.1/PMC13837580.1.txt). Append the text of pages 1 and 5 of the Lin supplement to the Lin manuscript for the S3 caption. The [Lin correction](https://pmc.ncbi.nlm.nih.gov/articles/PMC6048952/) concerns Fig. 6A. The script for [quotation matching](algo19_quotation_alignment_20261224_132932.py), [workbook exporter](rebuild.mjs) and [release verifier](algo21_release_verification_20261224_132932.py) were unchanged.
+
+### 5. What a human checked
+
+No independent human check was recorded for the seven affected findings. Codex reviewed the five new and two revised quotations against the sources and checked group labels, comparison brackets and denominators.
+
+### 6. Other decisions and limitations
+
+In Lin S3B–D the baseline finds peaks of the distance from black pixels to the background. The alternative samples 48 directions around a potential marker, looking for transitions between radii of 8.5 and 11.8 pixels. The main setting requires transitions on at least 25% of the rays. We tested 20% and 30% as sensitivity checks. After seeing double detections at bar and error-cap intersections, we also tested an 18-pixel minimum spacing in place of 14 pixels.
+
+The comparison used the caption counts for ten groups, including five measurements per group in S3D. Neither detector used counts as input. At the main setting the baseline and radial method each matched 5 of 10 groups. Mean absolute count error was 0.7 and 0.8 respectively. The exploratory spacing change matched 6 of 10 with mean absolute error 0.6. This retrospective comparison has no independent dot coordinates. Agreement on counts can hide missed and spurious detections. We used the caption counts and measured the bar outlines separately. The distance baseline matched all three S3D counts and its inferred means came within 0.04 of all three bar readings.
+
+S3D shows intracellular Aβ42 with inhibitors divided by the level without them. The E3 ratio was about 3.29 and the two E4 ratios were 1.99 and 1.73. The two comparisons use the same E3 control and Dunnett thresholds. There were two independent cultures. Both edits came from one parental line derived from an unaffected 75-year-old donor. In S3B the medium cholesterol scale puts the two E4 groups near 230 and 222 relative to an E3 reference of 100. The cell counts in S3C have separate genotype controls. In the main figure the filipin axes start at 70 and 30,000. Clearance and uptake both fell, so differences in substrate delivery complicate the interpretation of lysosomal degradation.
+
+For TCW Fig. 6H we retained the authors’ threefold estimate and N = 4. In Hugo et al. the abstract does not specify a functional assay, a sample count or a P value for the genotype contrast. The association between cholesterol and dysfunction after senescence induction leaves the direction of causation open.
