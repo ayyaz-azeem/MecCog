@@ -57,6 +57,7 @@ One script can run several trials. File numbers are independent of submission co
 | [algo43_sortilin_interval_audit_20261230_111834.py](algo43_sortilin_interval_audit_20261230_111834.py) | Read receptor uptake and recycling means from crowded plots and check the SEM bars. |
 | [algo44_lrp4_cap_symmetry_20261230_140213.py](algo44_lrp4_cap_symmetry_20261230_140213.py) | Check LRP4 binding and recover plotted means and SEMs from both error-bar caps. |
 | [algo45_astrocyte_radial_contrast_20261230_170649.py](algo45_astrocyte_radial_contrast_20261230_170649.py) | Check overlapping markers and measure astrocyte cholesterol, uptake and inhibitor responses. |
+| [algo46_organoid_ring_matching_20261230_201030.py](algo46_organoid_ring_matching_20261230_201030.py) | Check human organoid measurements, rank sensitivity and cell lines shared between studies. |
 
 ## H1 evidence review
 
@@ -1132,3 +1133,48 @@ The comparison used the caption counts for ten groups, including five measuremen
 S3D shows intracellular Aβ42 with inhibitors divided by the level without them. The E3 ratio was about 3.29 and the two E4 ratios were 1.99 and 1.73. The two comparisons use the same E3 control and Dunnett thresholds. There were two independent cultures. Both edits came from one parental line derived from an unaffected 75-year-old donor. In S3B the medium cholesterol scale puts the two E4 groups near 230 and 222 relative to an E3 reference of 100. The cell counts in S3C have separate genotype controls. In the main figure the filipin axes start at 70 and 30,000. Clearance and uptake both fell, so differences in substrate delivery complicate the interpretation of lysosomal degradation.
 
 For TCW Fig. 6H we retained the authors’ threefold estimate and N = 4. In Hugo et al. the abstract does not specify a functional assay, a sample count or a P value for the genotype contrast. The association between cholesterol and dysfunction after senescence induction leaves the direction of causation open.
+
+## December 30, 2026 · H3 version 15
+
+### 1. Who did the work
+
+Team Maan selected the hypothesis. OpenAI Codex compared the cell lines listed in two studies, checked the source figures and revised the interpretation of the organoid measurements.
+
+### 2. Model and version
+
+OpenAI Codex (GPT-6) used [algo46_organoid_ring_matching_20261230_201030.py](algo46_organoid_ring_matching_20261230_201030.py), version 1. The script uses fixed image coordinates, Python 3.14.0, NumPy 2.3.4, Pillow 11.3.0 and PyMuPDF 1.28.0. It compares ring detectors, including an adaptation of [algo45](algo45_astrocyte_radial_contrast_20261230_170649.py) for hollow markers. The last revision adds a check of cell line overlap. No trained weights are required.
+
+### 3. How papers were found
+
+Searches paired APOE3 and APOE4 with insoluble ApoE, oligomerization, self-association, endolysosomes, human astrocytes and cerebral organoids. For PMIDs 34453582, 34586832, 39419029 and 24675880 we checked [references](https://www.ebi.ac.uk/europepmc/webservices/rest/MED/34453582/references?format=json&pageSize=1000) and [citing records](https://www.ebi.ac.uk/europepmc/webservices/rest/MED/34453582/citations?format=json&pageSize=1000). Substitute each PMID into both paths. The primary comparison uses the studies by Zhao and colleagues from [2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8500881/) and [2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7608683/). The latter has an [axis correction](https://doi.org/10.1038/s41467-021-23081-4).
+
+### 4. How to obtain the full text and reproduce the checks
+
+Download these five originals in argument order. The script checks their SHA-256 hashes.
+
+1. [Zhao 2021 PDF](https://pmc-oa-opendata.s3.amazonaws.com/PMC8500881.1/PMC8500881.1.pdf), saved as `org.pdf`.
+2. [Tamboli Fig. 8 TIFF](https://journals.plos.org/plosone/article/figure/image?size=original&id=10.1371/journal.pone.0093120.g008), saved as `fig8.tif`.
+3. [Tamboli Table S1](https://journals.plos.org/plosone/article/file?type=supplementary&id=10.1371/journal.pone.0093120.s007), saved as `table.pdf`.
+4. [Zhao 2021 supplement](https://pmc-oa-opendata.s3.amazonaws.com/PMC8500881.1/401_2021_2361_MOESM1_ESM.pdf), saved as `supp21.pdf`.
+5. [Zhao 2020 supplement](https://pmc-oa-opendata.s3.amazonaws.com/PMC7608683.1/41467_2020_19264_MOESM1_ESM.pdf), saved as `supp20.pdf`. The same supplement is in the [Europe PMC archive](https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7608683/supplementaryFiles).
+
+```sh
+python -m pip install PyMuPDF==1.28.0 Pillow==11.3.0 numpy==2.3.4
+python algo46_organoid_ring_matching_20261230_201030.py org.pdf fig8.tif table.pdf supp21.pdf supp20.pdf rings.json
+```
+
+For the four quotations, use the [2021 text](https://pmc-oa-opendata.s3.amazonaws.com/PMC8500881.1/PMC8500881.1.txt) and [2020 text](https://pmc-oa-opendata.s3.amazonaws.com/PMC7608683.1/PMC7608683.1.txt) with [algo19](algo19_quotation_alignment_20261224_132932.py). See the H3 version 13 checks for the 2020 [source data](https://pmc-oa-opendata.s3.amazonaws.com/PMC7608683.1/41467_2020_19264_MOESM6_ESM.xlsx) and adjusted comparisons. The [exporter](rebuild.mjs) and [release verifier](algo21_release_verification_20261224_132932.py) were unchanged.
+
+### 5. What a human checked
+
+No independent human review was recorded. Codex read marker positions visually, checked the plotted significance symbols and compared the two supplementary tables. The reference positions are approximate readings of the same image used in the trial.
+
+### 6. Other decisions and limitations
+
+In Zhao 2021 Fig. 5b–d and f–h, all detectors used the caption count of five points per group, a 10-pixel minimum spacing and an initial radius of 5.5 pixels. A simple chromatic ring put 15 of 60 sorted vertical positions within two pixels of the visual readings. Subtracting the surrounding colour gave 54. Both green-channel contrast with colour masking and a 48-direction comparison with inner and outer neighbours gave 60. Their mean absolute errors were 0.47 and 0.43 pixels respectively. The paired rays also gave 60 at radii of 5 and 6 pixels. This last comparison was exploratory. These are retrospective checks on a single plot style. Sorted heights cannot verify point identities.
+
+The two strongest methods agreed on the ApoE ratios at the main setting. With all 252 rank allocations for two groups of five, both reproduced five of six significance categories. In panel b one rank was ambiguous. A one-pixel uncertainty per point in panel h permits two-sided P values on either side of 0.05. We retained the published star. In panel d the result remained nonsignificant with two pixels of uncertainty. Dropping one line per group in each of 25 combinations gave mean ratios of 1.13–1.30 for insoluble ApoE and 0.71–0.88 for soluble ApoE. These ranges describe sensitivity to line selection.
+
+All ten control line IDs, genotypes, sampling ages, sexes and cell sources match across the 2021 supplement on page 11 and the 2020 supplement on page 12. The assays used different extractions, normalization and organoid ages. Treat them as measurements on shared lines. Neither establishes where the insoluble protein accumulated.
+
+We also checked [Tamboli et al.](https://doi.org/10.1371/journal.pone.0093120) Fig. 8B–C. Its caption lists 24 samples, while Table S1 lists 30 and fewer E3 homozygotes than the figure. These postmortem Alzheimer samples do not resolve the target compartment or the discrepancy in counts. We kept this comparison out of the evidence set.
