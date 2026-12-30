@@ -55,6 +55,7 @@ One script can run several trials. File numbers are independent of submission co
 | [algo41_replicate_pairing_audit_20261229_170834.py](algo41_replicate_pairing_audit_20261229_170834.py) | Check which test, scale and replicate order reproduce published proteomics P values. |
 | [algo42_chromatic_marker_audit_20261229_200226.py](algo42_chromatic_marker_audit_20261229_200226.py) | Measure colour-coded receptor plots and check their significance labels against the reported t statistics. |
 | [algo43_sortilin_interval_audit_20261230_111834.py](algo43_sortilin_interval_audit_20261230_111834.py) | Read receptor uptake and recycling means from crowded plots and check the SEM bars. |
+| [algo44_lrp4_cap_symmetry_20261230_140213.py](algo44_lrp4_cap_symmetry_20261230_140213.py) | Check LRP4 binding and recover plotted means and SEMs from both error-bar caps. |
 
 ## H1 evidence review
 
@@ -1050,3 +1051,44 @@ No independent human review was recorded for the 13 affected findings. Codex rev
 The mean absolute error for four labelled means was 0.117 percentage points for the baseline and 0.063 for the alternative. Three of the four targets were E3 reference values normalized to 100. Only the E4 mean in Fig. 6E was a non-reference target. The two SEM estimates for 6E differed from the printed values by 0.084 and 0.155 percentage points. We used the printed values in the workbook. These are retrospective checks within one paper. The alternative returned eight of ten means. It abstained for E4 in 5C and 5D, so we used the visually checked baseline for both groups in those panels.
 
 In S5B the E4 mean was about 110% of the E3 mean for sortilin internalization at 15 minutes. In S5D it was about 105% for uptake of ApoE at 30 minutes. The authors found no difference for either endpoint. No numeric P was available for either. We did not infer an SEM from the crowded S5B E4 symbols. In contrast, Fig. 6E reports less return of internalized sortilin with E4. The plotted quantity subtracts residual intracellular label from the internalized pool and normalizes to E3. Two negative points are on that difference scale. The cell model is CHO expressing mouse sortilin. The human neuroblastoma imaging and mouse insulin receptor time courses likewise leave ARF6 dependence unresolved.
+
+## December 30, 2026 · H4 version 14
+
+### 1. Who did the work
+
+Team Maan selected the question. OpenAI Codex traced papers, read the figures and tables, and compared two ways to recover experimental summaries from the LRP4 figure.
+
+### 2. Model and version
+
+OpenAI Codex (GPT-6) used [algo44_lrp4_cap_symmetry_20261230_140213.py](algo44_lrp4_cap_symmetry_20261230_140213.py), version 1, with Python 3.14.0, NumPy 2.3.4 and Pillow 11.3.0. The detector uses manually located bars and deterministic image measurements. The sortilin estimates use [algo43](algo43_sortilin_interval_audit_20261230_111834.py) as documented under H2 version 13.
+
+### 3. How papers were found
+
+We searched for ApoE3 and ApoE4 with receptor affinity, acidic pH, endosomal retention, sortilin, LRP6 and human astrocytes. We traced [citing papers](https://www.ebi.ac.uk/europepmc/webservices/rest/MED/34180138/citations?format=json&pageSize=1000) and [references](https://www.ebi.ac.uk/europepmc/webservices/rest/MED/34180138/references?format=json&pageSize=1000) for PMIDs 34180138, 32588544, 33930462 and 39532095. Substitute each identifier in the two links. We searched for the receptor in [the earlier LRP4 work](https://pubmed.ncbi.nlm.nih.gov/17889837/) alongside the two isoforms and checked [papers citing the resulting study](https://www.ebi.ac.uk/europepmc/webservices/rest/MED/32457076/citations?format=json&pageSize=1000). A separate [myotube study](https://pmc.ncbi.nlm.nih.gov/articles/PMC8965242/) found Lrp4 recycling in Fig. 1D. It does not establish ApoE-dependent recycling in human brain cells.
+
+We required an informative comparison between E4 and E3. For instance, [Park et al.](https://www.biorxiv.org/content/10.64898/2026.05.20.726622v1.full.pdf) show both isoforms in images but the quantitative comparison in Fig. 4L, O and R is E2 versus E4. We did not use those ratios as evidence for E4 versus E3.
+
+### 4. How to obtain the full text and reproduce the checks
+
+Read [Zhang et al., Fig. 9G–H and accompanying Results](https://pmc.ncbi.nlm.nih.gov/articles/PMC7343327/). Download the [original PMC JPEG](https://cdn.ncbi.nlm.nih.gov/pmc/blobs/b478/7343327/afff6e30dc93/SN-JNSJ200192F009.jpg) without resizing. The code verifies its SHA-256. Run these commands in the directory containing the script and JPEG.
+
+```sh
+python -m pip install numpy==2.3.4 Pillow==11.3.0
+python algo44_lrp4_cap_symmetry_20261230_140213.py SN-JNSJ200192F009.jpg caps.json
+```
+
+The baseline uses the bar edge for the mean and the distance to the upper cap for the SEM. The alternative subtracts nearby colour profiles to isolate both ends of the error bar. It estimates the mean from the midpoint and the SEM from half the distance between caps. The primary bands start three pixels from the centre. The two sensitivity runs start at two and four pixels. In panel H the zero and one ticks are at rows 523 and 358. The order is E3, E2, E4.
+
+For calibration we used the printed unpaired t statistics in C, D and F and the three-group F statistic in H. These statistics are used for evaluation only. C, D and F are different endpoints. We reconstructed pooled variance from the SEMs and caption group sizes. In H the degrees of freedom are consistent with three groups of three, among other allocations. We used equal sizes only to test consistency and left n unavailable in the finding. The dots in G are representative images.
+
+Additional checks used [Chow Fig. 7D–F](https://pmc.ncbi.nlm.nih.gov/articles/PMC8373092/) and [the corresponding image](https://pmc-oa-opendata.s3.amazonaws.com/PMC8373092.1/ADVS-8-2004993-g006.jpg), [LRP1 Table 1 and Fig. 6](https://pmc.ncbi.nlm.nih.gov/articles/PMC8164048/), the [Asaro paper and supplement](https://edoc.mdc-berlin.de/18922/) and [Zhao Fig. S8B](https://ars.els-cdn.com/content/image/1-s2.0-S0896627317307912-mmc1.pdf#page=9). The preceding H2 entry gives the sortilin reproduction steps. The [quotation check](algo19_quotation_alignment_20261224_132932.py) accepts saved article HTML or plain text. [rebuild.mjs](rebuild.mjs) and the [release check](algo21_release_verification_20261224_132932.py) were unchanged.
+
+### 5. What a human checked
+
+No independent human review was recorded for the 12 affected findings. Codex checked the sources, including four new and six revised quotations and two location clarifications.
+
+### 6. Other decisions and limitations
+
+Mean absolute relative error across the four printed statistics was 11.05% for the single-cap baseline and 0.13% for the paired method. For H, the paired reconstruction gave F = 16.80 against 16.84 printed. Across all three band offsets, both methods put the E4/E3 mean ratio between 0.606 and 0.608. These retrospective checks use one figure and do not establish performance on unseen figures. The E3 versus E4 bracket has two stars (P < 0.01). P = 0.0035 is the overall ANOVA. The pairwise procedure is unspecified.
+
+The weaker E4 signal in the LRP4 dot blot limits generalization across receptors. A single binding condition does not determine affinity. In Chow the association assay used HEK293T cells, while the surface observations used human astrocytes. In the LRP1 study kinetic and equilibrium fits share the same data. In Asaro the uptake controls and later recycling experiment address different stages. None establishes that tighter binding caused impaired return in human brain cells.
