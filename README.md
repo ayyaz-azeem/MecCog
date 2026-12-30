@@ -58,6 +58,7 @@ One script can run several trials. File numbers are independent of submission co
 | [algo44_lrp4_cap_symmetry_20261230_140213.py](algo44_lrp4_cap_symmetry_20261230_140213.py) | Check LRP4 binding and recover plotted means and SEMs from both error-bar caps. |
 | [algo45_astrocyte_radial_contrast_20261230_170649.py](algo45_astrocyte_radial_contrast_20261230_170649.py) | Check overlapping markers and measure astrocyte cholesterol, uptake and inhibitor responses. |
 | [algo46_organoid_ring_matching_20261230_201030.py](algo46_organoid_ring_matching_20261230_201030.py) | Check human organoid measurements, rank sensitivity and cell lines shared between studies. |
+| [algo47_neuronal_ph_controls_20261230_234203.py](algo47_neuronal_ph_controls_20261230_234203.py) | Verify neuronal acidity, cathepsin D comparisons and uncertainty from plotted points. |
 
 ## H1 evidence review
 
@@ -1178,3 +1179,40 @@ The two strongest methods agreed on the ApoE ratios at the main setting. With al
 All ten control line IDs, genotypes, sampling ages, sexes and cell sources match across the 2021 supplement on page 11 and the 2020 supplement on page 12. The assays used different extractions, normalization and organoid ages. Treat them as measurements on shared lines. Neither establishes where the insoluble protein accumulated.
 
 We also checked [Tamboli et al.](https://doi.org/10.1371/journal.pone.0093120) Fig. 8B–C. Its caption lists 24 samples, while Table S1 lists 30 and fewer E3 homozygotes than the figure. These postmortem Alzheimer samples do not resolve the target compartment or the discrepancy in counts. We kept this comparison out of the evidence set.
+
+## December 30, 2026 · H1 version 12
+
+### 1. Who did the work
+
+Team Maan selected the hypothesis. OpenAI Codex checked the neuronal acidity measurement, the authors’ indirect check using active cathepsin D, and the tracer controls in the astrocyte and fibroblast study.
+
+### 2. Model and version
+
+OpenAI Codex (GPT-6) used [algo47_neuronal_ph_controls_20261230_234203.py](algo47_neuronal_ph_controls_20261230_234203.py), version 1. Python 3.14.0, PyMuPDF 1.28.0, NumPy 2.3.4, Pillow 11.3.0 and SciPy 1.17.1 were used. There are no trained weights.
+
+### 3. How papers were found
+
+Searches combined APOE3 and APOE4 with endosomal acidification, dextran, NHE6, SLC9A6, cortical neurons, microglia and human astrocytes. We followed [references](https://www.ebi.ac.uk/europepmc/webservices/rest/MED/29946028/references?format=json&pageSize=1000) and [citations](https://www.ebi.ac.uk/europepmc/webservices/rest/MED/29946028/citations?format=json&pageSize=1000) for PMIDs 29946028, 42182449 and 42636814 by substituting each ID in these links. We also checked the [authors’ response on page 17](https://pmc-oa-opendata.s3.amazonaws.com/PMC10112969.1/joces-136-259875_review_history.pdf#page=17) to identify the control experiment in Somogyi et al. The final paper and figure legends determine the comparisons.
+
+### 4. How to obtain the full text and reproduce the checks
+
+Download the original [Figure 3 JPEG](https://pmc-oa-opendata.s3.amazonaws.com/PMC10112969.1/joces-136-259875-g3.jpg) and [supplementary PDF](https://pmc-oa-opendata.s3.amazonaws.com/PMC10112969.1/joces-136-259875-s1.pdf) with their original names. Run the command below. Both input hashes are checked.
+
+```sh
+python -m pip install PyMuPDF==1.28.0 Pillow==11.3.0 numpy==2.3.4 scipy==1.17.1
+python algo47_neuronal_ph_controls_20261230_234203.py joces-136-259875-g3.jpg joces-136-259875-s1.pdf contrast.json
+```
+
+Read the [Somogyi text](https://pmc-oa-opendata.s3.amazonaws.com/PMC10112969.1/PMC10112969.1.txt) alongside Fig. 3C–D and Fig. S2F–I. For Prasad and Rao, use [Figs. 1 and 3](https://pmc.ncbi.nlm.nih.gov/articles/PMC6048470/) and [appendix pages 2, 4, 8 and 9](https://ftp.ebi.ac.uk/pub/databases/biostudies/S-EPMC/470/S-EPMC6048470/Files/pnas.1801612115.sapp.pdf). For quotation matching, append pages 2, 4 and 9 from the appendix to the main text. [algo19](algo19_quotation_alignment_20261224_132932.py), [algo21](algo21_release_verification_20261224_132932.py) and the [exporter](rebuild.mjs) were unchanged.
+
+### 5. What a human checked
+
+No independent human review was recorded. Codex checked the figure labels, comparisons, sample units, author response and exact passages. It also checked the separate transferrin and dextran uptake controls against their captions.
+
+### 6. Other decisions and limitations
+
+The Fig. 3C JPEG uses the centre of the baseline for zero. The first implementation looked for a left tick there and stopped on a blank window. The revised calibration uses three left ticks and the baseline. We compared plotted mean strokes with three markers per genotype. Both gave E4/E3 around 1.026. Allowing a one-pixel shift in opposite directions gives about 0.99–1.06. Three plates per genotype each contributed two wells. The paper reports no significant difference. This fluorescence ratio cannot be converted to an absolute pH or assigned exclusively to early endosomes.
+
+For Fig. S2G–I, the script measures the three vector markers and checks them against the plotted mean and SEM caps. It compares two-group tests with a four-group pooled analysis using the stated three biological replicates per group. We tested multipliers of one, three and six against three numerical P values printed for two panels. Using all six pairwise comparisons and pooled residual variance gave the correct star category three times with either measurement method. Mean absolute P error was 0.00037 from caps and 0.00023 from markers. The two-group calculation with the same multiplier gave 0.05161. These are retrospective checks of the same figures, with no independent replication.
+
+The reported spot intensity comparisons concern E4 versus E2 and knockout. The reported area comparison concerns E4 versus E2. We left E4 versus E3 P unavailable. Active cathepsin D staining depends on several factors, including the amount of active enzyme. It cannot by itself determine endosomal acidity. The fibroblast pH comparison has one donor per genotype with different disease status.
