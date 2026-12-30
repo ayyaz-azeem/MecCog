@@ -54,6 +54,7 @@ One script can run several trials. File numbers are independent of submission co
 | [algo40_omnibus_rounding_audit_20261229_140831.py](algo40_omnibus_rounding_audit_20261229_140831.py) | Test whether rounded group statistics and sample counts can reproduce published ANOVA results. |
 | [algo41_replicate_pairing_audit_20261229_170834.py](algo41_replicate_pairing_audit_20261229_170834.py) | Check which test, scale and replicate order reproduce published proteomics P values. |
 | [algo42_chromatic_marker_audit_20261229_200226.py](algo42_chromatic_marker_audit_20261229_200226.py) | Measure colour-coded receptor plots and check their significance labels against the reported t statistics. |
+| [algo43_sortilin_interval_audit_20261230_111834.py](algo43_sortilin_interval_audit_20261230_111834.py) | Read receptor uptake and recycling means from crowded plots and check the SEM bars. |
 
 ## H1 evidence review
 
@@ -1012,3 +1013,40 @@ Both methods placed all 24 markers within one JPEG pixel of the reference. Mean 
 Eight of 15 starred comparisons did not meet the stated bound under the assumed test. They were 4A at 0 and 10 nM, 4B at 500 and 1000 nM and 4C at 0, 10, 150 and 500 nM. Panel B measures amyloid beta. Only A and C contribute receptor measurements. At 0 nM in A, t = 3.365 implies P near 0.015 under these assumptions despite two stars. We kept the legend's bound and flagged the discrepancy. The Results and Methods also describe different orders for peptide incubation and capture.
 
 Chan detected less insulin receptor with E4 in mouse brain lysate. In the 78-week APP cohort, ApoE itself was also lower, which complicates interpretation. Zhao measured more receptor per unit of E4 in a recombinant system. The apparent binding constants, tissue co-recovery and intracellular time courses address different questions. The human neuroblastoma cells showed greater basal intracellular receptor with E4, no significant isoform difference after insulin stimulation and no significant difference in lysosomal overlap in either condition. None of these experiments establishes the full proposed mechanism in healthy human brain cells.
+
+## December 30, 2026 · H2 version 13
+
+### 1. Who did the work
+
+Team Maan selected the question. OpenAI Codex recovered the supplementary figures, checked the experiments and compared two ways of reading the plotted summaries.
+
+### 2. Model and version
+
+OpenAI Codex (GPT-6) used [algo43_sortilin_interval_audit_20261230_111834.py](algo43_sortilin_interval_audit_20261230_111834.py), version 1, with Python 3.14.0, NumPy 2.3.4, Pillow 11.3.0 and PyMuPDF 1.28.0. The code uses fixed figure coordinates and no trained weights.
+
+### 3. How papers were found
+
+We searched for combinations of APOE3, APOE4, ARF6, recycling endosomes, receptor recycling, ABCA1 and human brain cell types. We checked the first 100 of 252 Europe PMC matches by title for leads, with focused searches for astrocyte studies. We traced [references](https://www.ebi.ac.uk/europepmc/webservices/rest/MED/29946028/references?format=json&pageSize=1000) and [citations](https://www.ebi.ac.uk/europepmc/webservices/rest/MED/29946028/citations?format=json&pageSize=1000) of PMIDs 29946028, 34557909 and 42239208. Substitute each PMID into the two URLs. The records included the insulin receptor study. We searched by DOI for [Asaro et al.](https://doi.org/10.1002/alz.12121) and followed the institutional record to the missing control graphs. We did not find a new study establishing the entire causal chain in human brain cells.
+
+### 4. How to obtain the full text and reproduce the checks
+
+The [Max Delbrück Center record](https://edoc.mdc-berlin.de/18922/) identifies both the [article](https://edoc.mdc-berlin.de/id/eprint/18922/1/18922oa.pdf) and the [supplement](https://edoc.mdc-berlin.de/id/eprint/18922/2/18922suppl.pdf). Save these as `18922oa.pdf` and `18922suppl.pdf`. See article PDF pages 7–9 and supplementary pages 6, 9 and 14. When matching the Results text, join the line break in “Fig-” followed by “ures” in the S5C,D reference.
+
+```sh
+python -m pip install numpy==2.3.4 Pillow==11.3.0 PyMuPDF==1.28.0
+python algo43_sortilin_interval_audit_20261230_111834.py 18922oa.pdf 18922suppl.pdf intervals.json
+```
+
+The program checks embedded figure hashes and fits a straight line to the labelled axis ticks. The baseline reads the centre of the strongest horizontal band at half height. The alternative looks for ink on both outer ends of a long mean line. It searches for shorter error-bar caps at matching distances above and below the mean. It requires one stable mean across darkness thresholds of 0.60, 0.70 and 0.80, and withholds uncertain standard errors. Coordinates are in the original embedded images. Inspect the individual threshold results in the JSON.
+
+For [Zhao et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC5621659/), we checked [Fig. 5H](https://cdn.ncbi.nlm.nih.gov/pmc/blobs/2a6e/5621659/bce1da2f7af7/nihms907120f5.jpg), [Fig. 6C–E](https://cdn.ncbi.nlm.nih.gov/pmc/blobs/2a6e/5621659/60847e72bc63/nihms907120f6.jpg) and [supplementary Figs. S8–S9](https://ars.els-cdn.com/content/image/1-s2.0-S0896627317307912-mmc1.pdf#page=9). We reused the panel readings documented under H4 version 13. The S8B legend includes 10 minutes, but the displayed washout series and lane labels omit that point. S8B measures residual label relative to time zero. The S8A and S9 graphs use percent of maximum. In S9 the hash denotes the isoform comparison.
+
+### 5. What a human checked
+
+No independent human review was recorded for the 13 affected findings. Codex reviewed the published article and supplementary evidence, including the normalizations and the two different sample counts in S5.
+
+### 6. Other decisions and limitations
+
+The mean absolute error for four labelled means was 0.117 percentage points for the baseline and 0.063 for the alternative. Three of the four targets were E3 reference values normalized to 100. Only the E4 mean in Fig. 6E was a non-reference target. The two SEM estimates for 6E differed from the printed values by 0.084 and 0.155 percentage points. We used the printed values in the workbook. These are retrospective checks within one paper. The alternative returned eight of ten means. It abstained for E4 in 5C and 5D, so we used the visually checked baseline for both groups in those panels.
+
+In S5B the E4 mean was about 110% of the E3 mean for sortilin internalization at 15 minutes. In S5D it was about 105% for uptake of ApoE at 30 minutes. The authors found no difference for either endpoint. No numeric P was available for either. We did not infer an SEM from the crowded S5B E4 symbols. In contrast, Fig. 6E reports less return of internalized sortilin with E4. The plotted quantity subtracts residual intracellular label from the internalized pool and normalizes to E3. Two negative points are on that difference scale. The cell model is CHO expressing mouse sortilin. The human neuroblastoma imaging and mouse insulin receptor time courses likewise leave ARF6 dependence unresolved.
