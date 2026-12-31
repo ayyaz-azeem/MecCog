@@ -60,6 +60,7 @@ One script can run several trials. File numbers are independent of submission co
 | [algo46_organoid_ring_matching_20261230_201030.py](algo46_organoid_ring_matching_20261230_201030.py) | Check human organoid measurements, rank sensitivity and cell lines shared between studies. |
 | [algo47_neuronal_ph_controls_20261230_234203.py](algo47_neuronal_ph_controls_20261230_234203.py) | Verify neuronal acidity, cathepsin D comparisons and uncertainty from plotted points. |
 | [algo48_astrocyte_auc_reconciliation_20261231_140425.py](algo48_astrocyte_auc_reconciliation_20261231_140425.py) | Compare DQ-BSA areas across article versions and check the plotted time courses. |
+| [algo49_arf6_normalization_audit_20261231_170319.py](algo49_arf6_normalization_audit_20261231_170319.py) | Verify ARF6 measurements by normalization, accession and differentiation block. |
 
 ## H1 evidence review
 
@@ -1256,3 +1257,40 @@ Fig. S5C reports a separate donor and a different fluorescence scale. The vehicl
 The trial measured the eight areas in journal Fig. 5B and preprint Fig. 4C. Relative to the preprint reading by the same method, mean absolute percentage differences were 2.83% for adaptive contrast and 0.39% for inside edges. At 35%, 50% and 65% of the bar fill brightness, all four non-cyclodextrin ratios stayed below one. The same held after shifting the numerator and denominator by one pixel in opposite directions. The versions share the experiment.
 
 An initial colour match missed purple diamonds under black error bars. Requiring red and blue to exceed green recovered more of these points. Trapezoids span the visible markers from hour 0 to 23 in Fig. 4C and 0 to 24 in S5C. Missing interior points use linear interpolation. The report includes both a flat extension and a zero-start sensitivity check when initial markers are hidden. We excluded four overlapping black traces from integration. For the eight coloured series, both methods agreed with seven integrated areas to within 5%. Adaptive contrast had lower mean absolute percentage difference here (2.27% versus 2.84%). The previous four main-panel estimates also agreed more closely with the integrated curves (1.30% versus 2.01%), while the new readings were closer to the visual preprint bar estimates (0.27% versus 1.21%). We used the journal bars for area estimates. The second donor’s hydroxypropyl curve varied from 44.3 to 50.4 million under the two assumptions. The bar gives about 46 million. All comparisons are retrospective.
+
+## December 31, 2026 · H2 version 14
+
+### 1. Who did the work
+
+Team Maan used Codex to search the literature, check the assays and reconcile supplementary tables. The new comparison concerns total ARF6 protein in human neurons. Receptor recycling and ARF6 activation remain open questions in these samples.
+
+### 2. Model and version
+
+OpenAI Codex (GPT-6) reviewed the papers and wrote [algo49](algo49_arf6_normalization_audit_20261231_170319.py). The numerical checks use Python 3.14.0 and openpyxl 3.1.5. The script uses no model weights.
+
+### 3. How papers were found
+
+We searched separately for APOE3 versus APOE4 receptor recycling, ARF6 in brain cells, and proteomic studies of isogenic human neurons, astrocytes and microglia. We followed references and citations in Europe PMC for PMIDs 31641056, 40845853 and 40983680. To repeat the search, use [this citations request](https://www.ebi.ac.uk/europepmc/webservices/rest/MED/31641056/citations?format=json&pageSize=1000), substitute each PMID and repeat with `references` in place of `citations`. The lists change over time. We looked for ARF6 under its protein accession P62330 even where it was absent from the main text. We excluded the lipid droplet fraction from [Supplementary Data 9](https://pmc.ncbi.nlm.nih.gov/articles/PMC13582944/) because its abundance after loading does not resolve receptor return.
+
+### 4. How to obtain the full text and reproduce the checks
+
+Read the [neuronal preprint](https://pmc.ncbi.nlm.nih.gov/articles/PMC13419530/) alongside Fig. 3A. Save [Table S3](https://pmc-oa-opendata.s3.amazonaws.com/PMC13419530.1/media-4.xlsx) as `media-4.xlsx` without resaving it in Excel. The script checks the file digest.
+
+```sh
+python -m pip install openpyxl==3.1.5
+python algo49_arf6_normalization_audit_20261231_170319.py media-4.xlsx output-directory
+```
+
+The script writes `normalization.json` and `excerpt.txt`. Use the latter to check the stored numbers in AW through BA of S3B row 2003. For comparison, [Table S2 of the earlier neuron study](https://doi.org/10.1038/s41467-026-80275-4) gives 22287.17 divided by 14621.22 in All_Quantifiable row 4854, consistent with the reported ratio of 1.5243. We used the existing table extraction procedure (algo27), quotation alignment (algo19), workbook exporter (`rebuild.mjs`) and release checks (algo21).
+
+### 5. What a human checked
+
+No independent human review was recorded for this revision. Codex checked the cell models, replicates, figure labels and text against the primary sources. In [Rawat et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC6880458/), compare Fig. 1F with G for surface and total ABCA1. Fig. 1I reports P = 0.02 for ARF6. In Fig. 3, the caption and methods give different times for the knockdown blot. The CSF sample counts in G cannot establish n for D or E. In Fig. 5C the left pair gives total ABCA1 at about 0.97 times control, with no numerical P reported. The three stars apply to ARF6 on the right at about 0.54 times control. We estimated ratios from bar heights above zero.
+
+### 6. Other decisions and limitations
+
+The preprint used neurons derived from one donor with Alzheimer’s disease and an isogenic corrected comparator. Fig. 3A gives n = 6. Each genotype has three measurements in each of six differentiation blocks. For ARF6 the E4/E3 ratio was 1.1755 after housekeeping normalization (P = 0.070754, adjusted P = 0.246420). With batch correction alone it was 1.0071 (P = 0.859811). Omitting one matched block at a time gave ranges of 1.111–1.219 and 0.975–1.036 respectively. These are sensitivity checks on one experiment. Neither analysis establishes a genotype effect, and we cannot assume that the finding generalizes to donors without Alzheimer’s disease.
+
+We tested whether an extracted protein row could be assigned to the wrong normalization. Keep original sheet labels whenever available. The baseline joined unique accessions, checked gene identity and used sample headers to check counts, means, log ratios, P ranges and significance flags. Algo49 also required agreement with S3C on log2 fold change and adjusted P within 0.000001. The code separately reproduced the Benjamini–Hochberg adjustments for all 7,126 S3A and 6,969 S3B rows within this tolerance.
+
+Of 4,543 shared accessions, 3,590 had all measurements on both sheets. Both procedures accepted all 3,590 complete S3B records. After deliberate substitution with the same accession from S3A, the baseline accepted 3,545 incorrect assignments and the additional comparison accepted zero. Tightening tolerance to 0.00000001 retained 3,584 correct records and widening it to 0.0001 retained all 3,590. Across the full set only 3,806 S3B records passed at 0.000001. We did not infer missing measurements. This retrospective test uses synthetic substitutions and a reference table derived from the same study. It measures consistency within one supplement and offers no independent estimate of biological validity.
