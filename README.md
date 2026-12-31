@@ -59,6 +59,7 @@ One script can run several trials. File numbers are independent of submission co
 | [algo45_astrocyte_radial_contrast_20261230_170649.py](algo45_astrocyte_radial_contrast_20261230_170649.py) | Check overlapping markers and measure astrocyte cholesterol, uptake and inhibitor responses. |
 | [algo46_organoid_ring_matching_20261230_201030.py](algo46_organoid_ring_matching_20261230_201030.py) | Check human organoid measurements, rank sensitivity and cell lines shared between studies. |
 | [algo47_neuronal_ph_controls_20261230_234203.py](algo47_neuronal_ph_controls_20261230_234203.py) | Verify neuronal acidity, cathepsin D comparisons and uncertainty from plotted points. |
+| [algo48_astrocyte_auc_reconciliation_20261231_140425.py](algo48_astrocyte_auc_reconciliation_20261231_140425.py) | Compare DQ-BSA areas across article versions and check the plotted time courses. |
 
 ## H1 evidence review
 
@@ -1216,3 +1217,42 @@ The Fig. 3C JPEG uses the centre of the baseline for zero. The first implementat
 For Fig. S2G–I, the script measures the three vector markers and checks them against the plotted mean and SEM caps. It compares two-group tests with a four-group pooled analysis using the stated three biological replicates per group. We tested multipliers of one, three and six against three numerical P values printed for two panels. Using all six pairwise comparisons and pooled residual variance gave the correct star category three times with either measurement method. Mean absolute P error was 0.00037 from caps and 0.00023 from markers. The two-group calculation with the same multiplier gave 0.05161. These are retrospective checks of the same figures, with no independent replication.
 
 The reported spot intensity comparisons concern E4 versus E2 and knockout. The reported area comparison concerns E4 versus E2. We left E4 versus E3 P unavailable. Active cathepsin D staining depends on several factors, including the amount of active enzyme. It cannot by itself determine endosomal acidity. The fibroblast pH comparison has one donor per genotype with different disease status.
+
+## December 31, 2026 · H5 version 16
+
+### 1. Who did the work
+
+Team Maan selected H5. OpenAI Codex examined the full panel of six cholesterol-directed treatments in human astrocytes, including treatments with no evident rescue, and checked the second donor separately.
+
+### 2. Model and version
+
+OpenAI Codex (GPT-6) used [algo48_astrocyte_auc_reconciliation_20261231_140425.py](algo48_astrocyte_auc_reconciliation_20261231_140425.py), version 1. The script compares the inside edge of bar outlines with the adaptive contrast method from [algo15](algo15_h5_adaptive_bar_contrast_20261224_122810.py). It also integrates coloured time courses separately from the bars. It uses Python 3.14.0 with the packages below and has no trained weights.
+
+### 3. How papers were found
+
+Searches combined APOE3, APOE4, lysosomal function, proteolysis, cholesterol, lipid trafficking, microglia, neurons and astrocytes. We traced [citations](https://www.ebi.ac.uk/europepmc/webservices/rest/MED/42636814/citations?format=json&pageSize=1000) and [references](https://www.ebi.ac.uk/europepmc/webservices/rest/MED/42636814/references?format=json&pageSize=1000) by substituting PMIDs 40457456, 40675218, 42182449, 42539043 and 42636814. The [neuronal proteome study](https://pmc.ncbi.nlm.nih.gov/articles/PMC13419530/) combined lysosomal and proteasomal inhibition without isolating a lipid mechanism. We returned to the [Mesentier-Louro study](https://doi.org/10.1016/j.stem.2026.08.001) because it directly tested multiple interventions in human astrocytes.
+
+### 4. How to obtain the full text and reproduce the checks
+
+Save the [published article PDF](https://img1.wsimg.com/blobby/go/e4f706db-f60f-4fdd-82ed-dad4cb163255/downloads/9d28d40c-16fa-4fd0-b7b4-1fbb4258fee7/Mesentier-Louro_2025.pdf?ver=1790698893141) as `journal.pdf`, the [earlier version](https://pmc-oa-opendata.s3.amazonaws.com/PMC11839026.2/PMC11839026.2.pdf) as `preprint.pdf` and the [journal supplement](https://ars.els-cdn.com/content/image/1-s2.0-S1934590926003024-mmc1.pdf) as `supplement.pdf`. The script checks the PDF hashes and native image dimensions.
+
+```sh
+python -m pip install PyMuPDF==1.28.0 Pillow==11.3.0 numpy==2.3.4
+python algo48_astrocyte_auc_reconciliation_20261231_140425.py journal.pdf preprint.pdf supplement.pdf areas.json
+```
+
+Read journal pages 1468–1470 and the treatment section on PDF page 29. Check supplement pages 10–11. For matching quotations, combine the [journal manuscript text](https://pmc-oa-opendata.s3.amazonaws.com/PMC13528747.1/PMC13528747.1.txt) and text extracted from the supplement. The [quotation matcher](algo19_quotation_alignment_20261224_132932.py), [exporter](rebuild.mjs) and [release checks](algo21_release_verification_20261224_132932.py) were unchanged.
+
+### 5. What a human checked
+
+No independent human review was recorded. Codex read the axes, treatment labels, replicate units, statistical brackets and version differences. The comparison uses fixed locations specific to these figures. It has no independent raw measurements.
+
+### 6. Other decisions and limitations
+
+In Fig. 5B the four non-cyclodextrin arms had mean DQ-BSA areas about 82%, 72%, 31% and 33% of the shared APOE4 vehicle mean, in plot order. The paper groups these interventions in its description. We found no individual P values for them and no confirmation that each changed cholesterol in the tested cells. These are indirect tests of the input to H5. A numerical decrease alone cannot establish harm.
+
+Fig. S5C reports a separate donor and a different fluorescence scale. The vehicle comparison there is about 58% of the APOE3 mean. The two-star bracket compares methyl-β-cyclodextrin with APOE4 vehicle. We used the journal P values throughout. The earlier version gives different P values, including a value for the second donor’s hydroxypropyl treatment that the journal does not report. Fig. S5D measures fluorescent staining, which can change with both acidity and organelle abundance. Its two treatment comparisons do not establish protein degradation.
+
+The trial measured the eight areas in journal Fig. 5B and preprint Fig. 4C. Relative to the preprint reading by the same method, mean absolute percentage differences were 2.83% for adaptive contrast and 0.39% for inside edges. At 35%, 50% and 65% of the bar fill brightness, all four non-cyclodextrin ratios stayed below one. The same held after shifting the numerator and denominator by one pixel in opposite directions. The versions share the experiment.
+
+An initial colour match missed purple diamonds under black error bars. Requiring red and blue to exceed green recovered more of these points. Trapezoids span the visible markers from hour 0 to 23 in Fig. 4C and 0 to 24 in S5C. Missing interior points use linear interpolation. The report includes both a flat extension and a zero-start sensitivity check when initial markers are hidden. We excluded four overlapping black traces from integration. For the eight coloured series, both methods agreed with seven integrated areas to within 5%. Adaptive contrast had lower mean absolute percentage difference here (2.27% versus 2.84%). The previous four main-panel estimates also agreed more closely with the integrated curves (1.30% versus 2.01%), while the new readings were closer to the visual preprint bar estimates (0.27% versus 1.21%). We used the journal bars for area estimates. The second donor’s hydroxypropyl curve varied from 44.3 to 50.4 million under the two assumptions. The bar gives about 46 million. All comparisons are retrospective.
