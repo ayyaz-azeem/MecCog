@@ -67,6 +67,7 @@ One script can run several trials. File numbers are independent of submission co
 | [algo53_proteomic_rank_consistency_20270101_235326.py](algo53_proteomic_rank_consistency_20270101_235326.py) | Detect isolated P and q transcription errors using neighboring protein ranks. |
 | [algo54_proteomic_qvalue_calibration_20270102_000050.py](algo54_proteomic_qvalue_calibration_20270102_000050.py) | Test whether a protein table can reproduce adjusted probabilities with held-out values. |
 | [algo55_astrocyte_control_tracking_20270102_150534.py](algo55_astrocyte_control_tracking_20270102_150534.py) | Trace dextran-normalized astrocyte proteolysis curves and compare with the plotted inhibition controls. |
+| [algo56_aggregation_subject_reranking_20270102_222147.py](algo56_aggregation_subject_reranking_20270102_222147.py) | Test whether identifying the aggregating protein improves retrieval of ApoE measurements and trace citations. |
 
 ## H1 evidence review
 
@@ -1490,3 +1491,54 @@ No independent human review is claimed. Codex checked both figures, the control 
 Across four traces, linking reduced mean absolute percentage disagreement with plotted AUCs from 4.98% to 4.50%. Both methods were within 5% on only two traces. For the untreated pair, colour centroids alone performed slightly better (2.39% vs 2.45%). The linked method could follow the hollow markers even where their black edges overlapped. The time axis stops at 12 h while the caption specifies 24 h. We used the displayed AUC bars for effect estimates and did not extrapolate.
 
 In S4E the treated-to-untreated AUC ratios were approximately 0.22 for APOE3/3 and 0.54 for APOE4/4. The paper reports P below 0.0001 and P = 0.0174, respectively. These tests compare inhibition within each genotype. They do not test a difference in the degree of inhibition between genotypes. LAMP1 staining in S4D varied between the two donor pairs. Protein abundance cannot determine lysosome number or proteolytic function by itself. Fig. 5D provides no separate significance label for the hydroxypropyl compound versus APOE4/4 vehicle. We kept that comparison separate from donor 3 in S5D. None of these controls establishes lipid mediation on its own.
+
+## January 2, 2027 · Does naming the aggregating protein improve H3 retrieval?
+
+### 1. Who did the work
+
+Team Maan used OpenAI Codex for retrieval, code, paper checks and reporting. This trial did not change the H3 workbook.
+
+### 2. Model and version
+
+[algo56](algo56_aggregation_subject_reranking_20270102_222147.py), revision 2, uses the [MedCPT cross-encoder](https://pmc.ncbi.nlm.nih.gov/articles/PMC12478430/) with the existing algo01, algo17 and algo23 modules. The run used Codex (GPT-6), Python 3.14.0, PyTorch 2.9.0 CPU with four threads, and Transformers 4.57.1. No fine-tuning was performed.
+
+### 3. How papers were found
+
+Two Europe PMC searches combined the ApoE terms in algo17 with endosomal aggregation or protein self-association terms through December 24, 2026. The cached pages had 47 and 87 records. Merging by DOI, with identifier as fallback, left 129 records, one without an abstract. We scored the full pool with the general H3 question and its human iPSC version. The hybrid combines both model ranks, biological features and the original search ranks with weights 2, 2, 1 and 1, respectively, and reciprocal rank offset 20. The original search fusion uses offset 60.
+
+A sentence rule gives four points for a direct match between ApoE and an assembly term, one for proximity within 36 characters and one for a compartment or acidity cue. It deducts two for a competing cargo such as tau without a direct match. The best nonnegative score multiplies the hybrid by one plus 0.20 times that score. Sensitivity runs use 0.10 and 0.40. These rules can still mistake a proposed mechanism for a measurement.
+
+Separate searches covered fluorescence lifetime imaging, endosomal pH, lipidation, microglia and organoids. Citation tracing followed references and citing articles for PMIDs 28684412, 31641056, 34982109, 39419029 and 39532095. The December 29 snapshot yielded 696 distinct nonempty titles and 30 title matches for screening.
+
+### 4. How to obtain the full text and reproduce the checks
+
+From the repository root, install the versions above and download [ncbi/MedCPT-Cross-Encoder at revision 71caf65](https://huggingface.co/ncbi/MedCPT-Cross-Encoder/tree/71caf65d4927987813984f54c284405a13fcca49) into `.mec-work/medcpt-71caf65`. Use a fresh output directory for a new search. Existing input pages are reused.
+
+```sh
+python algo56_aggregation_subject_reranking_20270102_222147.py fetch analysis-output
+python algo56_aggregation_subject_reranking_20270102_222147.py rank analysis-output
+python algo56_aggregation_subject_reranking_20270102_222147.py trace analysis-output/citations
+```
+
+Inspect `ranking.json` for input hashes, queries, individual ranks and metrics, and `citations/trace.json` for the title screen. Europe PMC coverage and ordering change. The citation pass takes up to 1,000 records per seed and direction and reports returned and available counts. Follow the DOI or PubMed links to the primary papers. In [Zhao et al., Figs. 6 and 7](https://pmc.ncbi.nlm.nih.gov/articles/PMC5621659/) receptor localization and whole mouse cortex detergent insolubility came from different assays. [Kaji et al., Figs. 3 and 4](https://doi.org/10.1016/j.immuni.2024.09.014) distinguish cell-free aggregation and microglial observations. The [structural proteomics study, Fig. 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC13718710/) measured purified protein.
+
+### 5. What a human checked
+
+No independent human adjudication is claimed. Codex checked the identity of the measured protein, species, material, comparison and compartment for selected leads. The [split-luciferase preprint](https://doi.org/10.64898/2026.05.09.26352797) appeared as PPR1264900 and PMID 42180376. Revision 2 matched all reference DOIs alongside PMIDs and recalculated the metrics from unchanged rankings. This restored one missed reference.
+
+### 6. Other decisions and limitations
+
+Ten of the 14 previously identified papers appeared in this pool. The reference set includes indirect evidence. Average precision (AP) uses only the ten retrieved references in its denominator. The counts below measure overlap with this incomplete retrospective set. They cannot establish clinical relevance, causal strength or competition performance.
+
+| Ranking | Top 5 | Top 10 | Top 20 | AP in pool |
+|---|---:|---:|---:|---:|
+| Original search fusion | 2 | 2 | 4 | 0.286 |
+| Biological features | 1 | 3 | 4 | 0.300 |
+| General MedCPT | 3 | 3 | 7 | 0.424 |
+| Human-cell MedCPT | 2 | 4 | 9 | 0.531 |
+| Hybrid | 3 | 3 | 8 | 0.498 |
+| Protein rule 0.10 | 2 | 5 | 7 | 0.466 |
+| Protein rule 0.20 | 2 | 3 | 6 | 0.404 |
+| Protein rule 0.40 | 2 | 3 | 5 | 0.365 |
+
+The human-cell query retained the most references at depth 20. The protein rule at 0.10 brought one more reference into the first ten but lost two by depth 20. We retained the human-cell query for broader screening. None of the newly checked leads established increased ApoE4 aggregation relative to ApoE3 inside endolysosomes of non-aged, non-Alzheimer human brain cells.
