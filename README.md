@@ -69,6 +69,7 @@ One script can run several trials. File numbers are independent of submission co
 | [algo55_astrocyte_control_tracking_20270102_150534.py](algo55_astrocyte_control_tracking_20270102_150534.py) | Trace dextran-normalized astrocyte proteolysis curves and compare with the plotted inhibition controls. |
 | [algo56_aggregation_subject_reranking_20270102_222147.py](algo56_aggregation_subject_reranking_20270102_222147.py) | Test whether identifying the aggregating protein improves retrieval of ApoE measurements and trace citations. |
 | [algo57_citation_neighborhood_search_20270102_223313.py](algo57_citation_neighborhood_search_20270102_223313.py) | Combine title retrieval with references and citing papers, then group matching preprints and publications. |
+| [algo58_ldlr_marker_reconstruction_20270102_230105.py](algo58_ldlr_marker_reconstruction_20270102_230105.py) | Check human astrocyte LDLR and ApoE plots against printed overlap coefficients and transcript controls. |
 
 ## H1 evidence review
 
@@ -1577,3 +1578,45 @@ No independent human labels were obtained. Codex inspected title duplicates and 
 ### 6. Other decisions and limitations
 
 Five known non-seed papers were in this pool, including [PMID 41103078](https://pubmed.ncbi.nlm.nih.gov/41103078/) and [PMID 37290814](https://pubmed.ncbi.nlm.nih.gov/37290814/) which were absent from the two earlier text searches. All five were already represented in H3. Before grouping, fusion and citation-weighted fusion had within-pool AP of 0.1073 and 0.1094. After grouping, the respective values were 0.1096 and 0.1119. General MedCPT alone reached 0.0805, BM25 0.0817 and the human-cell query 0.0571. Both fusion methods found one of the five in the first 20 and three in the first 50. The citation weight moved PMID 31058310 up to rank 41 and PMID 37290814 down to 53. The small retrospective sample and unchanged counts give insufficient reason to prefer the new ranking. We kept citation searching as a separate source of leads and retained H3 unchanged.
+
+## January 2, 2027 · Human astrocyte LDLR expression and ApoE localization
+
+### 1. Who did the work
+
+Team Maan used OpenAI Codex to check two indirect H2 findings and the corresponding controls. The goal was to distinguish receptor levels at the cell surface, the amount of internalized ligand, its localization and the expression of the receptor gene.
+
+### 2. Model and version
+
+Codex (GPT-6) used [algo58](algo58_ldlr_marker_reconstruction_20270102_230105.py) revision 1. The run used Python 3.14.0, NumPy 2.3.4, Pillow 11.3.0 and PyMuPDF 1.28.0. The algorithm estimates symbol centers from the published plots. It uses no fitted model or training data.
+
+### 3. How papers were found
+
+We searched for APOE3 and APOE4 with LDLR recycling, surface return, ARF6, trafficking, endosomal retention and human astrocytes. Citation checks included the December 29 Europe PMC snapshot for [Guo et al.](https://pubmed.ncbi.nlm.nih.gov/39532095/) with 81 references and 91 citing records. The earlier [neuronal surface assays](https://pmc.ncbi.nlm.nih.gov/articles/PMC2900641/) and [recycling blockade study](https://pmc.ncbi.nlm.nih.gov/articles/PMC6261251/) remain distinct experiments. This update uses Guo's existing study and adds no paper to the list.
+
+### 4. How to obtain the full text and reproduce the checks
+
+Use [Guo et al., Results, Fig. 2 and statistical methods](https://pmc.ncbi.nlm.nih.gov/articles/PMC11724755/), the [full Figure 2 JPEG](https://cdn.ncbi.nlm.nih.gov/pmc/blobs/ba5d/11724755/612f653ab941/nihms-2034721-f0003.jpg) at 1436 × 1800 and [supplement page 2](https://ftp.ebi.ac.uk/pub/databases/biostudies/S-EPMC/755/S-EPMC11724755/Files/NIHMS2034721-supplement-1.pdf#page=2). Save the two image inputs as shown below. A complete PDF has seven pages. No article files are distributed here.
+
+```sh
+python algo58_ldlr_marker_reconstruction_20270102_230105.py Figure2.jpg NIHMS2034721-supplement-1.pdf results.json
+```
+
+The expected SHA-256 values are `23479141c060b8c5ea4a4ad94dc752d09e808063a6a16acd671eb4dcc5eb605c` for the JPEG and `9da4121909e19ba2587ad03fbcf05ec8401f8b30e45b8c3b8abe77b982685e67` for the PDF. The script renders PDF page 2 at 2020 pixels wide. The panel table records the axis ticks, color groups, search windows and marker radii. Each group contains three visible points. A circular filter subtracts 0.7 times the mean color signal in a surrounding ring from the center disk mean. Suppression within 1.62 radii prevents repeat picks. A local color centroid refines each point. The baseline uses the entire colored region, including the error bars. We varied radii by ±10% and tested color thresholds 12, 18 and 24.
+
+For an authorized local workbook use the existing algo19 source checks, rebuild.mjs and algo21 verification. The H2 changes affect P4 only. Update the surface and uptake comparisons in F1 and F2, then add the directional overlap and transcript controls in F3 and F4. Use the original paper identifier and preserve all other rows. Keep the full commit hash in Method B5. The official validator is separate.
+
+### 5. What a human checked
+
+No independent human review is claimed. Codex checked marker positions, units, group labels, comparison brackets and the direction of the two overlap measures. The authors' printed coefficients served as reference values for one panel. This is a retrospective check against the same paper. The plots do not give individual-level raw measurements.
+
+### 6. Other decisions and limitations
+
+| Readout | ApoE3 | ApoE4 | Interpretation |
+|---|---:|---:|---|
+| Surface LDLR, Fig. 2D | ~0.94 | ~0.94 | Similar means. The indicated significance comparisons involve ApoE2. |
+| Internalized ApoE, Fig. 2I left | ~1.25 | ~2.24 | E4/E3 about 1.79. One star for the Sidak comparison, P below 0.05. |
+| LAMP1 signal overlapping ApoE, Fig. 2I right | 0.410 | 0.497 | Printed coefficients. No E3 versus E4 P value supplied. |
+| ApoE signal overlapping LAMP1, Results | 0.903 | 0.900 | The denominator is reversed. |
+| LDLR transcript, Fig. S2C left | ~1.71 | ~1.41 | Both above the no-ApoE reference of about 1. No pairwise P supplied. |
+
+For the three printed means in Fig. 2I right, the mean absolute error was 0.00167 for the color centroid and 0.00097 for the circular filter. The estimated standard errors differed from the three printed standard errors by 0.00081 on average. The nine settings gave approximate E4/E3 ranges of 1.000–1.009 for surface LDLR, 1.7898–1.7902 for intracellular ApoE, and 0.822–0.824 for LDLR transcript. These ranges describe sensitivity to image settings only. The printed overlap coefficients take precedence over digitized values. Greater ligand accumulation can accompany similar surface receptor staining. Uptake, clearance and receptor expression remain alternative explanations. The assays do not establish an ARF6-dependent rate of return to the surface.
