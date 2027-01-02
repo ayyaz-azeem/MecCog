@@ -68,6 +68,7 @@ One script can run several trials. File numbers are independent of submission co
 | [algo54_proteomic_qvalue_calibration_20270102_000050.py](algo54_proteomic_qvalue_calibration_20270102_000050.py) | Test whether a protein table can reproduce adjusted probabilities with held-out values. |
 | [algo55_astrocyte_control_tracking_20270102_150534.py](algo55_astrocyte_control_tracking_20270102_150534.py) | Trace dextran-normalized astrocyte proteolysis curves and compare with the plotted inhibition controls. |
 | [algo56_aggregation_subject_reranking_20270102_222147.py](algo56_aggregation_subject_reranking_20270102_222147.py) | Test whether identifying the aggregating protein improves retrieval of ApoE measurements and trace citations. |
+| [algo57_citation_neighborhood_search_20270102_223313.py](algo57_citation_neighborhood_search_20270102_223313.py) | Combine title retrieval with references and citing papers, then group matching preprints and publications. |
 
 ## H1 evidence review
 
@@ -1542,3 +1543,37 @@ Ten of the 14 previously identified papers appeared in this pool. The reference 
 | Protein rule 0.40 | 2 | 3 | 5 | 0.365 |
 
 The human-cell query retained the most references at depth 20. The protein rule at 0.10 brought one more reference into the first ten but lost two by depth 20. We retained the human-cell query for broader screening. None of the newly checked leads established increased ApoE4 aggregation relative to ApoE3 inside endolysosomes of non-aged, non-Alzheimer human brain cells.
+
+## January 2, 2027 · Finding H3 studies through citations
+
+### 1. Who did the work
+
+Team Maan used Codex for a separate study of citation-based retrieval and to check selected experimental systems.
+
+### 2. Model and version
+
+[algo57](algo57_citation_neighborhood_search_20270102_223313.py), revision 2, uses the same two MedCPT queries, model revision and software versions as algo56. Codex (GPT-6) wrote and ran the code. Only titles entered the ranking model for this test.
+
+### 3. How papers were found
+
+The five papers listed in the preceding citation screen served as starting points. Each search went one step backward and forward in Europe PMC. We excluded the seed IDs before scoring, grouped title-bearing records by identifier and kept their links to each seed. This produced 696 records. The baseline combines BM25 (k1 = 1.2, b = 0.75) with each of the two MedCPT rankings using equal weights and reciprocal rank offset 20.
+
+In the new approach, each starting paper distributes an equal share of the total weight evenly across its neighbors. A paper connected to several small reference lists can therefore receive more weight. We multiply its baseline score by `1 + log(1 + N * weight) / 2`, where N is the number of records. Ties are resolved by identifier. The evaluation uses previously known PubMed IDs after ranking.
+
+### 4. How to obtain the full text and reproduce the checks
+
+Use the repository root and the model setup in algo56. This command downloads the ten public citation pages or reuses the copies already in the indicated directory. It writes the ranked titles, input hashes, scores and both evaluation variants to the output file.
+
+```sh
+python algo57_citation_neighborhood_search_20270102_223313.py analysis-output/citations citation-ranking.json
+```
+
+Follow the PubMed or Europe PMC identifiers for the primary articles. For example, [Xu et al.](https://pubmed.ncbi.nlm.nih.gov/15054100/) used a split-label control to attribute the fluorescence signal to interaction within one ApoE molecule. [Human microglia exposed to differently lipidated ApoE](https://pmc.ncbi.nlm.nih.gov/articles/PMC13655218/) showed lipid droplet and metabolic changes. [Measurements of proximity to amyloid in Alzheimer brain](https://pmc.ncbi.nlm.nih.gov/articles/PMC13251902/) address a different analyte and disease setting. None establishes H3 in the required cells.
+
+### 5. What a human checked
+
+No independent human labels were obtained. Codex inspected title duplicates and checked selected leads against primary reports. Revision 2 paired a preprint and a PubMed record only when exactly one of each shared a title after case folding and removing non-alphanumeric characters. It kept their higher score for each method and evaluated using the PubMed identifier. This grouped 14 pairs into single screening items, leaving 682 items. Different versions with changed titles may still be counted separately.
+
+### 6. Other decisions and limitations
+
+Five known non-seed papers were in this pool, including [PMID 41103078](https://pubmed.ncbi.nlm.nih.gov/41103078/) and [PMID 37290814](https://pubmed.ncbi.nlm.nih.gov/37290814/) which were absent from the two earlier text searches. All five were already represented in H3. Before grouping, fusion and citation-weighted fusion had within-pool AP of 0.1073 and 0.1094. After grouping, the respective values were 0.1096 and 0.1119. General MedCPT alone reached 0.0805, BM25 0.0817 and the human-cell query 0.0571. Both fusion methods found one of the five in the first 20 and three in the first 50. The citation weight moved PMID 31058310 up to rank 41 and PMID 37290814 down to 53. The small retrospective sample and unchanged counts give insufficient reason to prefer the new ranking. We kept citation searching as a separate source of leads and retained H3 unchanged.
