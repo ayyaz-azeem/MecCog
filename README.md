@@ -61,6 +61,11 @@ One script can run several trials. File numbers are independent of submission co
 | [algo47_neuronal_ph_controls_20261230_234203.py](algo47_neuronal_ph_controls_20261230_234203.py) | Verify neuronal acidity, cathepsin D comparisons and uncertainty from plotted points. |
 | [algo48_astrocyte_auc_reconciliation_20261231_140425.py](algo48_astrocyte_auc_reconciliation_20261231_140425.py) | Compare DQ-BSA areas across article versions and check the plotted time courses. |
 | [algo49_arf6_normalization_audit_20261231_170319.py](algo49_arf6_normalization_audit_20261231_170319.py) | Verify ARF6 measurements by normalization, accession and differentiation block. |
+| [algo50_trem2_control_matching_20270101_035626.py](algo50_trem2_control_matching_20270101_035626.py) | Match TREM2 uptake plots to well means and check ApoE binding controls. |
+| [algo51_neuronal_batch_contrasts_20270101_140839.py](algo51_neuronal_batch_contrasts_20270101_140839.py) | Reconstruct neuronal protein contrasts with unequal coverage across differentiations. |
+| [algo52_microglia_ph_dispersion_20270101_173737.py](algo52_microglia_ph_dispersion_20270101_173737.py) | Check microglial pH estimates, error bars and sensitivity to individual wells. |
+| [algo53_proteomic_rank_consistency_20270101_235326.py](algo53_proteomic_rank_consistency_20270101_235326.py) | Detect isolated P and q transcription errors using neighboring protein ranks. |
+| [algo54_proteomic_qvalue_calibration_20270102_000050.py](algo54_proteomic_qvalue_calibration_20270102_000050.py) | Test whether a protein table can reproduce adjusted probabilities with held-out values. |
 
 ## H1 evidence review
 
@@ -1294,3 +1299,157 @@ The preprint used neurons derived from one donor with Alzheimer’s disease and 
 We tested whether an extracted protein row could be assigned to the wrong normalization. Keep original sheet labels whenever available. The baseline joined unique accessions, checked gene identity and used sample headers to check counts, means, log ratios, P ranges and significance flags. Algo49 also required agreement with S3C on log2 fold change and adjusted P within 0.000001. The code separately reproduced the Benjamini–Hochberg adjustments for all 7,126 S3A and 6,969 S3B rows within this tolerance.
 
 Of 4,543 shared accessions, 3,590 had all measurements on both sheets. Both procedures accepted all 3,590 complete S3B records. After deliberate substitution with the same accession from S3A, the baseline accepted 3,545 incorrect assignments and the additional comparison accepted zero. Tightening tolerance to 0.00000001 retained 3,584 correct records and widening it to 0.0001 retained all 3,590. Across the full set only 3,806 S3B records passed at 0.000001. We did not infer missing measurements. This retrospective test uses synthetic substitutions and a reference table derived from the same study. It measures consistency within one supplement and offers no independent estimate of biological validity.
+
+## January 1, 2027 · H4 version 15
+
+### 1. Who did the work
+
+Team Maan used Codex to compare measurements of ApoE binding to TREM2 and uptake in human microglia. The aim was to check whether an apparent isoform preference survived the assay controls. We retained conflicting results.
+
+### 2. Model and version
+
+OpenAI Codex (GPT-6) reviewed the articles and wrote [algo50](algo50_trem2_control_matching_20270101_035626.py). The numerical trial used Python 3.14.0, NumPy 2.3.4, Pillow 11.3.0 and openpyxl 3.1.5. No learned weights were used.
+
+### 3. How papers were found
+
+We searched for APOE3 and APOE4 with receptor affinity, dissociation, endosomal recycling, TREM2 binding and human microglial uptake. We checked recent molecular models against the requirement for an experimental comparison. We followed [references](https://www.ebi.ac.uk/europepmc/webservices/rest/MED/33097708/references?format=json&pageSize=1000) and [citations](https://www.ebi.ac.uk/europepmc/webservices/rest/MED/33097708/citations?format=json&pageSize=1000) for PMIDs 33097708, 33090700 and 28320424 by substituting the PMID in each request. References 56 and 57 of [McQuade et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC7584603/) led to two primary binding studies. [Yin et al.](https://pubmed.ncbi.nlm.nih.gov/27717139/) established a role for recycling of this receptor in microglia. They provide background only.
+
+### 4. How to obtain the full text and reproduce the checks
+
+Save each original file under the indicated name in a directory called `inputs`. The script checks the file hashes and uses native image coordinates.
+
+| Article | Input |
+| --- | --- |
+| [Atagi et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC4646257/) | [Atagi1.jpg](https://cdn.ncbi.nlm.nih.gov/pmc/blobs/070b/4646257/c6dfb1e8e803/zbc0481529800001.jpg) |
+| [Bailey et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC4646256/) | [Bailey4.jpg](https://cdn.ncbi.nlm.nih.gov/pmc/blobs/4216/4646256/1ee04c3f6166/zbc0481529780004.jpg) |
+| [McQuade et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC7584603/) | [mcq3.jpg](https://cdn.ncbi.nlm.nih.gov/pmc/blobs/2931/7584603/5e97871c12d9/41467_2020_19227_Fig3_HTML.jpg) and [McQ.xlsx](https://pmc-oa-opendata.s3.amazonaws.com/PMC7584603.1/41467_2020_19227_MOESM12_ESM.xlsx) |
+
+```sh
+python -m pip install numpy==2.3.4 Pillow==11.3.0 openpyxl==3.1.5
+python algo50_trem2_control_matching_20270101_035626.py inputs output
+```
+
+Read `output/audit.json`. The script matches wells by label, reorders the eight groups in Fig. 3a to follow the plot, and calculates the mean for each group. Panels b through e are additional checks on digitization. We used the [corrected signs for R406](https://www.nature.com/articles/s41467-023-36930-1). The caption and source sheet disagree on the dose. We made no dose-specific inference. The release process also uses algo19, algo21 and `rebuild.mjs`.
+
+### 5. What a human checked
+
+No independent human verification was recorded. Codex inspected each new or revised comparison against the text, figure or table, including [Kober et al., Fig. 1B and N](https://pmc.ncbi.nlm.nih.gov/articles/PMC8026773/), [Jendresen et al., Fig. 5](https://pmc.ncbi.nlm.nih.gov/articles/PMC5360024/) and [Cooper et al., Table 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC8164048/).
+
+### 6. Other decisions and limitations
+
+**Reading the plots.** The baseline detects a bar top at half its local contrast, with an outline correction as in algo48. We also fitted a step with a dark border, integrating the fraction of each pixel covered and minimizing absolute residuals over a 0.05-pixel grid. Both use the same median profile on either side of each bar centre. The first pass misplaced the zero line in panel e and included a separate error cap in the Bailey marker. Revision 2 uses the visible tick positions and bar centres and selects the longest continuous band of marker colour. These adjustments followed inspection of the results, so the comparison is retrospective.
+
+Across 24 McQuade bars the mean absolute percentage error against the authors’ well means was 1.53% with the contrast method and 0.69% with the fitted step. Respectively 22 and 24 estimates were within 5%. Shifting the profile left or right by one pixel left 24 or 23 fitted estimates within 5%. In panel a alone the mean errors were 1.80% and 0.73%. Source measurements take precedence over image estimates. These errors describe one figure and cannot establish accuracy for other papers.
+
+**Binding controls.** In Atagi Fig. 1B, ApoE4/ApoE3 signal ratios were about 0.88 for recombinant protein and 0.93 for astrocyte-derived protein. The star spans two different preparations. In Bailey Fig. 4C the first dilution gave a ratio of about 1.8 with TREM2-Ig and about 1.5 with the control antiserum. Unequal coating could explain the apparent preference. Those image estimates lack independent well data. Kober’s longer soluble receptor gave similar affinities for the two isoforms, while the isolated Ig domain had a lower apparent Kd for E4.
+
+**Microglial uptake.** In McQuade Fig. 3a the added ligand varied while the cells were APOE3/3. The caption and data give three wells per group, although the general methods describe four. For wild-type cells the E4/E3 ratio was 1.365 and varied from 1.192 to 1.606 when omitting one well per group in all nine combinations. The knockout ratio was 1.169, with neither ligand significantly above vehicle. We did not assign vehicle or genotype P values to the isoform comparison. These results do not establish that tighter binding slows receptor recycling.
+
+## January 1, 2027 · H1 version 13 and neuronal protein checks
+
+### 1. Who did the work
+
+Team Maan used Codex to check how the measurements change between genotypes, which cells contributed data and how much precision the figures support. We kept baseline and challenged comparisons separate.
+
+### 2. Model and version
+
+OpenAI Codex (GPT-6) reviewed the sources and wrote [algo51](algo51_neuronal_batch_contrasts_20270101_140839.py) revision 1 and [algo52](algo52_microglia_ph_dispersion_20270101_173737.py) revision 2. Both trials used Python 3.14.0. The table checks used openpyxl 3.1.5. The figure checks used PyMuPDF 1.28.0, Pillow 11.3.0 and NumPy 2.3.4. Both are deterministic and use no trained weights.
+
+### 3. How papers were found
+
+We searched for APOE3 and APOE4 with human neurons, astrocytes, microglia, endosomal acidification, pH, NHE6, SLC9A6 and ApHID. We followed [references](https://www.ebi.ac.uk/europepmc/webservices/rest/MED/42182449/references?format=json&pageSize=1000) and [citations](https://www.ebi.ac.uk/europepmc/webservices/rest/MED/42182449/citations?format=json&pageSize=1000) of PMIDs 42182449, 29946028 and 42636814 using the same paths with each identifier. Reference 54 in [Revanna et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC13192593/) led to the [probe study](https://pubmed.ncbi.nlm.nih.gov/41092905/). The assay paper helps interpret the measurement. It does not supply an APOE genotype comparison. We also screened [work on NHE6 disruption](https://pubmed.ncbi.nlm.nih.gov/42098086/). We found no additional qualifying direct human endosomal pH comparison in this search.
+
+### 4. How to obtain the full text and reproduce the checks
+
+Download [Table S3](https://pmc-oa-opendata.s3.amazonaws.com/PMC13419530.1/media-4.xlsx) from the [neuronal proteomics preprint](https://pmc.ncbi.nlm.nih.gov/articles/PMC13419530/) as `media-4.xlsx`. Keep [algo49](algo49_arf6_normalization_audit_20261231_170319.py) next to algo51. Download the [microglia preprint PDF](https://pmc-oa-opendata.s3.amazonaws.com/PMC13192593.1/PMC13192593.1.pdf) as `PMC13192593.1.pdf`. Run from the repository root with the packages above.
+
+```sh
+python algo51_neuronal_batch_contrasts_20270101_140839.py media-4.xlsx table-check
+python algo52_microglia_ph_dispersion_20270101_173737.py PMC13192593.1.pdf ph.json
+```
+
+Both scripts check the input SHA-256. For the neuronal trial inspect `table-check/contrasts.json` and `table-check/excerpts.txt`. Compare normalized S3B with S3C using protein accession, gene, log₂ fold change and adjusted P. Check intensities, counts, significance flags, ratios and means. Reconstruct the E4 minus E3 contrast within each differentiation D1 through D6 using the available log₂ measurements. Combine blocks with both groups present using weights n₃n₄/(n₃+n₄). This is the fixed effect estimate after accounting for differentiation. We also ran pooled and equal-block estimates without imputation.
+
+Use PDF pages 19 and 28 for Figs. 3G and 7M. In `ph.json`, 3 and 4 denote APOE3/3 and APOE4/4. D denotes debris and B bafilomycin. Four tick centers determine a linear pH scale per panel. The script fits three overlapping circular markers per group with absolute pixel error, starting from visually identified locations. Nominal radii are 3.6 and 1.85 native pixels. Each center can move 1.5 pixels in each direction, with successive step sizes of 0.5, 0.25 and 0.125 pixels. Compare the resulting means and estimated SEMs with the horizontal lines and legible caps. The script includes the visual readings and the earlier mean-bar differences. Revision 2 adds a comparison across radii and reports the range across nine ways to omit one marker per group, allowing a further half-pixel displacement in opposite directions. Retain the earlier rounded change if a 10% smaller or larger radius changes the rounding. We used this rule after examining the first pass.
+
+For the two indirect findings compare [Prasad and Rao Fig. 4C](https://pmc.ncbi.nlm.nih.gov/articles/PMC6048470/#fig04) with [McHugh Supplementary Data 2](https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-026-80275-4/MediaObjects/41467_2026_80275_MOESM4_ESM.xlsx). For the latter use All_Quantifiable, row 8718, columns A through AG. The earlier [table extractor](algo27_table_span_extraction_20261227_033621.py) preserves the stored cell values. Divide M by L, compare with Q and read P through T as a contiguous span. Check source passages with [algo19](algo19_quotation_alignment_20261224_132932.py) and verify the export from [rebuild.mjs](rebuild.mjs) with [algo21](algo21_release_verification_20261224_132932.py). Keep workbook inputs and article copies local.
+
+### 5. What a human checked
+
+No independent human review of these estimates is claimed. Codex checked the plots, legends, methods and table headings. The visual reference readings and fitted markers use the same figures. There are no independent raw well measurements in this comparison.
+
+### 6. Other decisions and limitations
+
+**Neuronal proteins.** At a tolerance of 0.000001, the weighted estimate matched all 1,633 incomplete S3B rows against 49 pooled and 32 equal-weight matches. All three matched 5,336 complete rows. The corresponding incomplete S3A counts were 1,741, 46 and 19. With the cross-sheet checks, 4,543 of 4,543 entries matched, up from 3,806 using algo49. Both pipelines rejected all 4,543 wrong-normalization controls and 216 within-gene accession swaps. Tightening the cross-sheet tolerance to 0.00000001 reduced matches to 4,536 and 3,799. These are retrospective checks of author tables and synthetic errors. Neither Q92581-2 nor Q92581-3 differed significantly by genotype. Their abundance provides no measurement of compartmental pH. We kept this extra dataset as a verification check only.
+
+**Indirect observations.** Prasad and Rao reported roughly 45% lower NHE6 protein in mouse astrocytes carrying human APOE4 (P = 0.0009, n = 4). McHugh's human neurons showed a small increase of 1.88% (P = 0.2703, q = 0.2313). The latter table lists 24 ratios and four unique peptides. The culture count is six per genotype. Different species and cell types limit comparison. Neither abundance result measures exchanger activity.
+
+**Microglial pH.** Compared with the visual references, mean absolute error decreased from 0.00183 pH units for the initial marker positions to 0.00070 after fitting across ten means. Both approaches were within 0.005 for all ten. Across eight readable cap pairs, estimated SEM gave a mean absolute error of 0.00028 compared with 0.00032 at the initial positions and 0.00976 for fitted SD. The other two cap pairs were obscured. Pixel fitting and the visual references share the same source, so these numbers measure agreement within a figure. No P values were calculated from pixels.
+
+The figures report three wells per group, with nine frames per well in 3G and 25 in 7M. The pH sensor and reference channel cover late endosomes and lysosomes together. The fixed-cell pH 5.0 calibration wells are separate. After debris exposure, the approximate E4 minus E3 difference remained positive across the sensitivity checks in both lines (KOLF2.1J +0.035 to +0.119 and UCI5 +0.152 to +0.182 pH units). The UCI5 baseline range crossed zero. These ranges describe sensitivity to image reading and marker omission. They are not confidence intervals. The text describes the KOLF2.1J baseline comparison as nonsignificant. There is no baseline genotype bracket in 7M. For the APOE4/4 bafilomycin control in 3G all three fits gave about +0.27 after rounding, versus the earlier +0.26 from mean bars. Changes use unrounded group estimates. We retained the original P bounds and classification of the pooled pH measurements as indirect evidence.
+
+## January 1, 2027 · Verification of reported P and q values
+
+### 1. Who did the work
+
+Team Maan used Codex to check whether a transcription error affecting significance alone could escape the earlier protein ratio checks.
+
+### 2. Model and version
+
+OpenAI Codex (GPT-6) wrote [algo53](algo53_proteomic_rank_consistency_20270101_235326.py) revision 1. The deterministic trial used Python 3.14.0 and openpyxl 3.1.5.
+
+### 3. How papers were found
+
+We selected the [McHugh study](https://doi.org/10.1038/s41467-026-80275-4) from the existing neuronal evidence because the authors provide the original P and q columns for every protein group. This test covers one table.
+
+### 4. How to obtain the full text and reproduce the checks
+
+Download [Supplementary Data 2](https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-026-80275-4/MediaObjects/41467_2026_80275_MOESM4_ESM.xlsx) as `h2v6-new-2026-S2.xlsx`. Run the command below in that directory with the script.
+
+```sh
+python algo53_proteomic_rank_consistency_20270101_235326.py h2v6-new-2026-S2.xlsx rank.json
+```
+
+The script reproduces the [algo08](algo08_h1_isoform_cycle_check_20261224_122810.py) cycle check at relative tolerance 0.00001. Within the APOE4 / APOE3 comparison, remove the test row and find the nearest strictly lower and higher P values. Check whether the reported q lies between their q values, allowing 0 and 1 as outer limits. Repeat with P alone, q alone and both together taken from the next protein in worksheet order, wrapping to the first protein at the end. Also interchange P and q within each row. Exclude unchanged controls.
+
+### 5. What a human checked
+
+No independent human labels were collected. Source rows were presumed intact. Codex checked the protein and column identifiers and the stored values at the two focal rows.
+
+### 6. Other decisions and limitations
+
+Both methods accepted all 4,270 source records. The cycle check accepted all synthetic changes to P and q. At absolute tolerance 10⁻¹², adding the order check detected all 4,270 P-only and 4,270 q-only shifts and 4,255 of 4,269 within-row interchanges. At 10⁻⁵, four shifts of each individual column and 89 interchanges passed. Both methods missed every joint shift, which preserves a plausible pair. This limits use of the check to flagging individual fields for review. Its ordering assumption must be checked for other tables and adjustment procedures. The check supports retaining the values reported for NHE6 and ARF6. It cannot recover a missing P value or verify the statistical model that generated it. No workbook change was warranted.
+
+## January 2, 2027 · Checking the reported multiple-testing adjustment
+
+### 1. Who did the work
+
+Team Maan used Codex to investigate whether the published protein table alone could reproduce its adjusted probabilities well enough to flag small transcription errors.
+
+### 2. Model and version
+
+OpenAI Codex (GPT-6) wrote [algo54](algo54_proteomic_qvalue_calibration_20270102_000050.py) revision 1. The numerical check used Python 3.14.0, openpyxl 3.1.5 and NumPy 2.3.4.
+
+### 3. How papers were found
+
+We returned to [McHugh et al.](https://www.nature.com/articles/s41467-026-80275-4.pdf#page=17) because two indirect findings use the same proteomics table. The DIA methods on page 17 of the article-in-press PDF identify a paired t test and Storey correction. Figure 3 specifies six cultures per group. We followed reference 90 to the [Storey method](https://doi.org/10.1111/1467-9868.00346) and consulted the [reference implementation](https://github.com/StoreyLab/qvalue/blob/master/R/qvalue.R) for the reverse cumulative minimum.
+
+### 4. How to obtain the full text and reproduce the checks
+
+Download [Supplementary Data 2](https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-026-80275-4/MediaObjects/41467_2026_80275_MOESM4_ESM.xlsx) as `h2v6-new-2026-S2.xlsx`. The script checks its SHA-256.
+
+```sh
+python algo54_proteomic_qvalue_calibration_20270102_000050.py h2v6-new-2026-S2.xlsx adjusted.json
+```
+
+We retained all reported P values and split the 4,270 protein groups by the first byte of SHA-256 of each group identifier. Values below 128 went into calibration except that Q92581 and P62330 always went into evaluation. The split was identical across three contrasts. For sorted P values we took the reverse cumulative minimum of P times list size divided by rank. We fitted a scale in [0, 1] using the median ratio of reported q to positive unscaled values in 2,106 calibration groups. We compared an unscaled estimate, one pooled list, separate lists with a shared scale and separate lists with individual scales. This empirical approximation does not reconstruct Spectronaut's internal adjustment.
+
+### 5. What a human checked
+
+No independent human review or external validation was performed. The held-out q values came from the same author table. The corresponding P values remained in the ranking.
+
+### 6. Other decisions and limitations
+
+Separate scales yielded the smallest mean absolute error across 6,492 held-out values (0.00738 compared with 0.01249 using a shared scale). They still disagreed with 29 decisions at q below 0.05. For APOE4 versus APOE3, only 86 of 2,164 original values matched within 0.000001. The [neighbor check](algo53_proteomic_rank_consistency_20270101_235326.py) retained all 2,164 originals at 10⁻¹² tolerance. It missed 717 synthetic increases of 0.0001, four substitutions from another contrast and zero next-row shifts. The fitted method rejected all increases but also rejected most originals, so we ruled it out as a replacement.
+
+For NHE6 and ARF6 the approximate q values were 0.23781 and 0.16272. We retained the reported 0.23133 and 0.16144. Neither is significant under the authors' criteria. The table does not establish what full set of tests and software settings would reproduce these adjustments. We neither revised the paper's probabilities nor treated total protein abundance as evidence of endosomal pH or receptor return.
