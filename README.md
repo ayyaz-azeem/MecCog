@@ -66,6 +66,7 @@ One script can run several trials. File numbers are independent of submission co
 | [algo52_microglia_ph_dispersion_20270101_173737.py](algo52_microglia_ph_dispersion_20270101_173737.py) | Check microglial pH estimates, error bars and sensitivity to individual wells. |
 | [algo53_proteomic_rank_consistency_20270101_235326.py](algo53_proteomic_rank_consistency_20270101_235326.py) | Detect isolated P and q transcription errors using neighboring protein ranks. |
 | [algo54_proteomic_qvalue_calibration_20270102_000050.py](algo54_proteomic_qvalue_calibration_20270102_000050.py) | Test whether a protein table can reproduce adjusted probabilities with held-out values. |
+| [algo55_astrocyte_control_tracking_20270102_150534.py](algo55_astrocyte_control_tracking_20270102_150534.py) | Trace dextran-normalized astrocyte proteolysis curves and compare with the plotted inhibition controls. |
 
 ## H1 evidence review
 
@@ -1453,3 +1454,39 @@ No independent human review or external validation was performed. The held-out q
 Separate scales yielded the smallest mean absolute error across 6,492 held-out values (0.00738 compared with 0.01249 using a shared scale). They still disagreed with 29 decisions at q below 0.05. For APOE4 versus APOE3, only 86 of 2,164 original values matched within 0.000001. The [neighbor check](algo53_proteomic_rank_consistency_20270101_235326.py) retained all 2,164 originals at 10⁻¹² tolerance. It missed 717 synthetic increases of 0.0001, four substitutions from another contrast and zero next-row shifts. The fitted method rejected all increases but also rejected most originals, so we ruled it out as a replacement.
 
 For NHE6 and ARF6 the approximate q values were 0.23781 and 0.16272. We retained the reported 0.23133 and 0.16144. Neither is significant under the authors' criteria. The table does not establish what full set of tests and software settings would reproduce these adjustments. We neither revised the paper's probabilities nor treated total protein abundance as evidence of endosomal pH or receptor return.
+
+## January 2, 2027 · H5 version 17, controls for lysosomal proteolysis
+
+### 1. Who did the work
+
+Team Maan used Codex to check whether changes in lysosomal marker abundance could account for reduced proteolysis in human APOE4/4 astrocytes. We examined a dextran-normalized assay and the corresponding inhibition controls in each genotype.
+
+### 2. Model and version
+
+OpenAI Codex (GPT-6) wrote [algo55](algo55_astrocyte_control_tracking_20270102_150534.py) revision 2. The analysis used Python 3.14.0, PyMuPDF 1.28.0, Pillow 11.3.0 and NumPy 2.3.4. It uses fixed image geometry and dynamic programming without trained weights.
+
+### 3. How papers were found
+
+We searched for APOE4 and APOE3 with cholesterol, lipid loading, proteolysis, cyclodextrin, lysosomal rescue, DQ-BSA and human glia. We screened [references](https://www.ebi.ac.uk/europepmc/webservices/rest/MED/42636814/references?format=json&pageSize=1000) and [citations](https://www.ebi.ac.uk/europepmc/webservices/rest/MED/42636814/citations?format=json&pageSize=1000) of the primary astrocyte paper. A [co-culture study](https://pmc.ncbi.nlm.nih.gov/articles/PMC13003211/) measured responses to inhibition of cholesterol export. [Microglial protein changes](https://pmc.ncbi.nlm.nih.gov/articles/PMC13655218/) also warranted review. We found no additional direct functional rescue measurement in those reports that justified adding a paper.
+
+### 4. How to obtain the full text and reproduce the checks
+
+Consult the [journal article](https://doi.org/10.1016/j.stem.2026.08.001), [open text](https://pmc.ncbi.nlm.nih.gov/articles/PMC13528747/) and [published supplement](https://ars.els-cdn.com/content/image/1-s2.0-S1934590926003024-mmc1.pdf). Save the supplement as `supplement.pdf`. Place [algo48](algo48_astrocyte_auc_reconciliation_20261231_140425.py) next to algo55. Run the following command.
+
+```sh
+python algo55_astrocyte_control_tracking_20270102_150534.py supplement.pdf controls.json
+```
+
+The script verifies the PDF digest and extracts the native image on page 8. In S4E, filled circles and squares denote untreated cells. Hollow symbols denote bafilomycin controls. The script compares the earlier colour-centroid method on the two coloured traces with marker templates on all four. For each hour it scores pixels inside, around and just outside the outline. The linked variant finds the highest scoring sequence, rewarding ink along connecting segments and penalizing displacement by 0.012 per vertical pixel. We tested half and 1.5 times the link weight and a one-pixel shift in each horizontal direction. We integrated the 13 visible points with hourly trapezoids and compared the estimates with the separately plotted areas under the curve (AUCs).
+
+Revision 1 mistook lower error caps inside the bars for the bar tops. Revision 2 requires a nearly black horizontal span across 21 pixels for at least four consecutive rows. Thresholds of 8, 12 and 18 on a 0–255 grayscale agreed. Bar centers in the S4E crop were at rows 109, 163, 242 and 217. For S4D read the two pairs separately against the scale from 0 to 1.5. For Fig. 5D use the main paper, page 1469. Keep each treatment paired with the vehicle in the same donor panel. We used the existing [quotation check](algo19_quotation_alignment_20261224_132932.py), [exporter](rebuild.mjs) and [row verification](algo21_release_verification_20261224_132932.py).
+
+### 5. What a human checked
+
+No independent human review is claimed. Codex checked both figures, the control labels, sample counts and statistical comparisons against the captions and Results. Curves and bars are two presentations of the same experiment. The benchmark is retrospective.
+
+### 6. Other decisions and limitations
+
+Across four traces, linking reduced mean absolute percentage disagreement with plotted AUCs from 4.98% to 4.50%. Both methods were within 5% on only two traces. For the untreated pair, colour centroids alone performed slightly better (2.39% vs 2.45%). The linked method could follow the hollow markers even where their black edges overlapped. The time axis stops at 12 h while the caption specifies 24 h. We used the displayed AUC bars for effect estimates and did not extrapolate.
+
+In S4E the treated-to-untreated AUC ratios were approximately 0.22 for APOE3/3 and 0.54 for APOE4/4. The paper reports P below 0.0001 and P = 0.0174, respectively. These tests compare inhibition within each genotype. They do not test a difference in the degree of inhibition between genotypes. LAMP1 staining in S4D varied between the two donor pairs. Protein abundance cannot determine lysosome number or proteolytic function by itself. Fig. 5D provides no separate significance label for the hydroxypropyl compound versus APOE4/4 vehicle. We kept that comparison separate from donor 3 in S5D. None of these controls establishes lipid mediation on its own.
